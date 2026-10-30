@@ -12,7 +12,7 @@ Tutte le dimensioni basse (vedi risk.json): percorso light.
 
 ## 3. Comportamenti e contratti
 
-- `settimana_ciclo(giorno, inizio_ciclo, settimane=4)`: 1..settimane; `ValueError` se l'inizio non è un lunedì; `None` se il giorno precede l'inizio.
+- `settimana_ciclo(giorno, inizio_ciclo, settimane=4)`: 1..settimane; `ValueError` se l'inizio non è un lunedì; `None` se il giorno precede l'inizio; `ValueError` se `settimane` è minore di 1 (nuovo requisito).
 - `calendario_menu(anno, mese, inizio_ciclo, festivi=None, settimane=4)`: lista di coppie (giorno, settimana) per i giorni scolastici del mese.
 - `etichetta_settimana(testo)`: numero della settimana o `None`.
 

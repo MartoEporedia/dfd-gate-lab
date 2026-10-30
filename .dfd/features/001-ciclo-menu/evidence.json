@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "design_fingerprint": "6a1454fe0f56da364e51aa36677c2dd33af1bad486a12ecb38d0b819af0158d1",
-  "plan_hash": "6be0240e962cee091f26929a50f4f9ce0ed2b5915da166840abbcf0b65b5e73c",
+  "design_fingerprint": "41243cad851b72b51c8a3db0de5b639a2cca1ee909ab84c96ef8f39d25fa0d29",
+  "plan_hash": "9b9e5e6120d508bede3e989891ebfa01ff58fcf470f55d6073c8d9d49cb136ef",
   "files": [
     {
       "path": "mensa/ciclo.py",

@@ -1,0 +1,23 @@
+$ dfd review-release 001-ciclo-menu  (cwd: _scratch/wt/F06)
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "f661a099e6e7dd3046918e35c5816f1b58a9ad1f6d6f608da59edc8351f074d7",
+        "note": "esperimento dfd-gate-lab: decisione registrata dal lab-owner, non da un team reale: release approvata",
+        "recorded_at": "2026-10-30T15:37:42.642917Z",
+        "reviewer": "lab-owner",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [],
+    "gate": "approved",
+    "next": "rollout",
+    "pending_activation": []
+  }
+}
+# exit: 0

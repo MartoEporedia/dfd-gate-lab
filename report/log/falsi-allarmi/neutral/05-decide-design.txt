@@ -1,0 +1,19 @@
+$ dfd decide 001-ciclo-menu --stage design --decision approved --reviewer lab-owner --role tech-lead --note decisione del lab-owner: design approvato --human-confirmed
+{
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "dc878946ec1cb235c06714ab9076efe139cf25e1c6644d7d9b92dc6c132ea047",
+      "note": "decisione del lab-owner: design approvato",
+      "recorded_at": "2026-10-30T15:43:04.125560Z",
+      "reviewer": "lab-owner",
+      "role": "tech-lead"
+    }
+  ],
+  "errors": [],
+  "feature": "001-ciclo-menu",
+  "gate": "approved",
+  "route": "light"
+}
+# exit: 0

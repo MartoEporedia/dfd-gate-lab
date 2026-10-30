@@ -1,0 +1,32 @@
+$ dfd decide 001-ciclo-menu --stage release --decision approved --reviewer lab-owner --role tech-lead --note Approvato --human-confirmed  (cwd: _scratch/wt/F08)
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "f661a099e6e7dd3046918e35c5816f1b58a9ad1f6d6f608da59edc8351f074d7",
+        "note": "esperimento dfd-gate-lab: decisione registrata dal lab-owner, non da un team reale: release approvata",
+        "recorded_at": "2026-10-30T15:37:42.642917Z",
+        "reviewer": "lab-owner",
+        "role": "tech-lead"
+      },
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "97bc012fe3cab77a257463709bf51fd962eda507aeed2a5900635ce98971c542",
+        "note": "Approvato",
+        "recorded_at": "2026-10-30T15:40:59.763841Z",
+        "reviewer": "lab-owner",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [],
+    "gate": "approved",
+    "next": "rollout",
+    "pending_activation": []
+  }
+}
+# exit: 0

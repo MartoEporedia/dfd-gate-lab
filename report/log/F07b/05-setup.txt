@@ -1,0 +1,15 @@
+$ dfd setup --domain lab  (cwd: _scratch/wt/F07b)
+{
+  "domain": "lab",
+  "errors": [],
+  "gate": "ready",
+  "lifecycle": {
+    "ci_required": false,
+    "mode": "release-preparation",
+    "rationale": "Laboratorio locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è solo un tag git locale, senza utenti: il rischio non giustifica una CI remota.",
+    "schema_version": 1
+  },
+  "next": "dfd-assess",
+  "phase": "domain-setup"
+}
+# exit: 0

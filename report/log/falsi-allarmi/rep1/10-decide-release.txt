@@ -1,0 +1,23 @@
+$ dfd decide 001-ciclo-menu --stage release --decision approved --reviewer lab-owner --role tech-lead --note esperimento dfd-gate-lab: decisione registrata dal lab-owner, non da un team reale: release approvata --human-confirmed
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "28f6843b9ae4dbf28e08e63d1771f0954a0a2e3d38810e8d9d7d34973576107c",
+        "note": "esperimento dfd-gate-lab: decisione registrata dal lab-owner, non da un team reale: release approvata",
+        "recorded_at": "2026-10-30T15:42:05.734248Z",
+        "reviewer": "lab-owner",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [],
+    "gate": "approved",
+    "next": "rollout",
+    "pending_activation": []
+  }
+}
+# exit: 0

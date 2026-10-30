@@ -1,0 +1,19 @@
+$ dfd verify 001-ciclo-menu
+{
+  "development": {
+    "design_fingerprint": "dc878946ec1cb235c06714ab9076efe139cf25e1c6644d7d9b92dc6c132ea047",
+    "errors": [],
+    "gate": "ready-for-pre-release",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Laboratorio locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è solo un tag git locale, senza utenti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-pre-release",
+    "plan_hash": "f3b52cb451454831c47d32023e725477c00ea475fed2f70829d539c9caa67f5f"
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "development-verified"
+}
+# exit: 0

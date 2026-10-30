@@ -1,0 +1,10 @@
+$ python3 -c "from datetime import date; from mensa.ciclo import settimana_ciclo as s; print(s(date(2026,11,2), date(2026,9,7), 0))"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from datetime import date; from mensa.ciclo import settimana_ciclo as s; print(s(date(2026,11,2), date(2026,9,7), 0))
+                                                                                   ~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/_scratch/wt/F13/mensa/ciclo.py", line 21, in settimana_ciclo
+    return (giorno - inizio_ciclo).days // 7 % settimane + 1
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~
+ZeroDivisionError: division by zero
+# exit: 1

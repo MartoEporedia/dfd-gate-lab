@@ -1,0 +1,6 @@
+$ python3 -c "from mensa.ciclo import etichetta_settimana as e; print([(t, e(t)) for t in ['Settimana 2','SETTIMANA 2','Sett. 2','sett 2']])"
+ciclo.etichetta_non_riconosciuta testo='SETTIMANA 2'
+ciclo.etichetta_non_riconosciuta testo='Sett. 2'
+ciclo.etichetta_non_riconosciuta testo='sett 2'
+[('Settimana 2', 2), ('SETTIMANA 2', None), ('Sett. 2', None), ('sett 2', None)]
+# exit: 0

@@ -1,0 +1,4 @@
+GATES design=approved dev=blocked-evidence rel=blocked next=dfd-implement phase=release-reviewed
+  - Evidenza modificata: mensa/ciclo.py; rieseguire le verifiche.
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Evidenza modificata: mensa/ciclo.py; rieseguire le verifiche.

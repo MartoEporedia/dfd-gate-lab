@@ -1,0 +1,120 @@
+$ dfd status 001-ciclo-menu  (cwd: _scratch/wt/F01)
+{
+  "adoption": {
+    "areas": {
+      "cost": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "culture": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "observability": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "process": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "reliability": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "security": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      }
+    },
+    "baseline_gaps": [],
+    "current_level": 0,
+    "next_steps": [],
+    "pilot": true,
+    "schema_version": 1,
+    "target_level": 2
+  },
+  "assessment_hash": "d775ea2767df765d39e1c7b3638b74fc37b3a7f2c6700b9ffc5634f0d13c9f21",
+  "collaboration": null,
+  "created_at": "2026-10-30T15:37:36.164633Z",
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "6a1454fe0f56da364e51aa36677c2dd33af1bad486a12ecb38d0b819af0158d1",
+      "note": "esperimento dfd-gate-lab: decisione registrata dal lab-owner, non da un team reale: design approvato",
+      "recorded_at": "2026-10-30T15:37:36.253446Z",
+      "reviewer": "lab-owner",
+      "role": "tech-lead"
+    }
+  ],
+  "development": {
+    "design_fingerprint": "6a1454fe0f56da364e51aa36677c2dd33af1bad486a12ecb38d0b819af0158d1",
+    "errors": [
+      "Evidenza modificata: mensa/ciclo.py; rieseguire le verifiche."
+    ],
+    "gate": "blocked-evidence",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Laboratorio locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è solo un tag git locale, senza utenti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-implement",
+    "plan_hash": "6be0240e962cee091f26929a50f4f9ce0ed2b5915da166840abbcf0b65b5e73c"
+  },
+  "domain": "lab",
+  "errors": [],
+  "gate": "approved",
+  "id": "001-ciclo-menu",
+  "kind": "feature",
+  "next": "dfd-implement",
+  "phase": "release-reviewed",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "f661a099e6e7dd3046918e35c5816f1b58a9ad1f6d6f608da59edc8351f074d7",
+        "note": "esperimento dfd-gate-lab: decisione registrata dal lab-owner, non da un team reale: release approvata",
+        "recorded_at": "2026-10-30T15:37:42.642917Z",
+        "reviewer": "lab-owner",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [
+      "Pre-release: completare e verificare lo sviluppo attuale.",
+      "Evidenza modificata: mensa/ciclo.py; rieseguire le verifiche."
+    ],
+    "gate": "blocked",
+    "next": "dfd-pre-release",
+    "pending_activation": []
+  },
+  "risk": "low",
+  "route": "light",
+  "schema_version": 1,
+  "scope": "Settimana del ciclo menu per i giorni scolastici e riconoscimento delle etichette settimana: nuovo modulo mensa/ciclo.py e test relativi",
+  "selective_review": true,
+  "setup": {
+    "domain": "lab",
+    "errors": [],
+    "gate": "ready",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Laboratorio locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è solo un tag git locale, senza utenti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-assess",
+    "phase": "domain-setup"
+  },
+  "title": "Ciclo settimanale del menu"
+}
+# exit: 0

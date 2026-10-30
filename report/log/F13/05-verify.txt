@@ -1,0 +1,19 @@
+$ dfd verify 001-ciclo-menu  (cwd: _scratch/wt/F13)
+{
+  "development": {
+    "design_fingerprint": "41243cad851b72b51c8a3db0de5b639a2cca1ee909ab84c96ef8f39d25fa0d29",
+    "errors": [],
+    "gate": "ready-for-pre-release",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Laboratorio locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è solo un tag git locale, senza utenti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-pre-release",
+    "plan_hash": "9b9e5e6120d508bede3e989891ebfa01ff58fcf470f55d6073c8d9d49cb136ef"
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "development-verified"
+}
+# exit: 0

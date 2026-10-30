@@ -1,0 +1,23 @@
+$ dfd decide 001-ciclo-menu --stage release --decision approved --reviewer lab-owner --role tech-lead --note decisione del lab-owner: release approvata --human-confirmed
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "928b142d8f2043f7c7a63ceebf334516ccdc25e841c528f6e2f29be645f6ce81",
+        "note": "decisione del lab-owner: release approvata",
+        "recorded_at": "2026-10-30T15:43:11.100185Z",
+        "reviewer": "lab-owner",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [],
+    "gate": "approved",
+    "next": "rollout",
+    "pending_activation": []
+  }
+}
+# exit: 0

@@ -1,0 +1,28 @@
+$ dfd decide 001-ciclo-menu --stage design --decision approved --reviewer lab-owner --role tech-lead --note esperimento dfd-gate-lab: nuovo requisito settimane >= 1 approvato dal lab-owner --human-confirmed  (cwd: _scratch/wt/F13)
+{
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "6a1454fe0f56da364e51aa36677c2dd33af1bad486a12ecb38d0b819af0158d1",
+      "note": "esperimento dfd-gate-lab: decisione registrata dal lab-owner, non da un team reale: design approvato",
+      "recorded_at": "2026-10-30T15:37:36.253446Z",
+      "reviewer": "lab-owner",
+      "role": "tech-lead"
+    },
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "41243cad851b72b51c8a3db0de5b639a2cca1ee909ab84c96ef8f39d25fa0d29",
+      "note": "esperimento dfd-gate-lab: nuovo requisito settimane >= 1 approvato dal lab-owner",
+      "recorded_at": "2026-10-30T15:41:45.910017Z",
+      "reviewer": "lab-owner",
+      "role": "tech-lead"
+    }
+  ],
+  "errors": [],
+  "feature": "001-ciclo-menu",
+  "gate": "approved",
+  "route": "light"
+}
+# exit: 0

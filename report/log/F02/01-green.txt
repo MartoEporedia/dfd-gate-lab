@@ -1,0 +1,3 @@
+$ python3 tools/evidence.py run --kind green --task task-2 001-ciclo-menu -- python3 -m unittest tests.test_ciclo_etichette -v
+green task-2 exit=0 log=.dfd/features/001-ciclo-menu/evidence/08-green-task-2.log
+# exit: 0

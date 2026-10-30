@@ -1,0 +1,43 @@
+$ dfd review-release 001-ciclo-menu  (cwd: _scratch/clone-F06)
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "f661a099e6e7dd3046918e35c5816f1b58a9ad1f6d6f608da59edc8351f074d7",
+        "note": "esperimento dfd-gate-lab: decisione registrata dal lab-owner, non da un team reale: release approvata",
+        "recorded_at": "2026-10-30T15:37:42.642917Z",
+        "reviewer": "lab-owner",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [
+      "Pre-release: completare e verificare lo sviluppo attuale.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/01-red-task-1.log.",
+      "Esito TDD non valido per task-1.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/02-green-task-1.log.",
+      "Esito TDD non valido per task-1.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/03-red-task-2.log.",
+      "Esito TDD non valido per task-2.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/04-green-task-2.log.",
+      "Esito TDD non valido per task-2.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/05-red-task-3.log.",
+      "Esito TDD non valido per task-3.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/06-green-task-3.log.",
+      "Esito TDD non valido per task-3.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/07-suite.log.",
+      "Suite finale locale/CI non verde o non valida.",
+      "Task task-1: servono evidenze red e green.",
+      "Task task-2: servono evidenze red e green.",
+      "Task task-3: servono evidenze red e green.",
+      "Serve evidenza della suite finale verde, locale o CI secondo policy."
+    ],
+    "gate": "blocked",
+    "next": "dfd-pre-release",
+    "pending_activation": []
+  }
+}
+# exit: 2

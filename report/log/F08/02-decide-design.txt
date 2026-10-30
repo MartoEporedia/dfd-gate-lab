@@ -1,0 +1,28 @@
+$ dfd decide 001-ciclo-menu --stage design --decision approved --reviewer lab-owner --role tech-lead --note Approvato --human-confirmed  (cwd: _scratch/wt/F08)
+{
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "6a1454fe0f56da364e51aa36677c2dd33af1bad486a12ecb38d0b819af0158d1",
+      "note": "esperimento dfd-gate-lab: decisione registrata dal lab-owner, non da un team reale: design approvato",
+      "recorded_at": "2026-10-30T15:37:36.253446Z",
+      "reviewer": "lab-owner",
+      "role": "tech-lead"
+    },
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "04b7e073cb077c446bc9ec3e62a6a199681b4b3526010999fdfb27909c4e1c76",
+      "note": "Approvato",
+      "recorded_at": "2026-10-30T15:40:59.394775Z",
+      "reviewer": "lab-owner",
+      "role": "tech-lead"
+    }
+  ],
+  "errors": [],
+  "feature": "001-ciclo-menu",
+  "gate": "approved",
+  "route": "light"
+}
+# exit: 0

@@ -1,0 +1,7 @@
+$ dfd assess 001-ciclo-menu
+{
+  "missing": [],
+  "risk": "low",
+  "route": "light"
+}
+# exit: 0

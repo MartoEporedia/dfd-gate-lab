@@ -7,7 +7,7 @@ from datetime import date
 
 def giorni_scolastici(anno: int, mese: int, festivi: set[date] | None = None) -> list[date]:
     """Restituisce i giorni dal lunedì al venerdì del mese, esclusi i festivi."""
-    festivi = festivi or set()
+    festivi = set(festivi)
     _, ultimo = calendar.monthrange(anno, mese)
     giorni = []
     for numero in range(1, ultimo + 1):

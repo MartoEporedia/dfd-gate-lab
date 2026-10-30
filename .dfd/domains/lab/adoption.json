@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "pilot": true,
+  "current_level": 0,
+  "target_level": 2,
+  "areas": {
+    "cost": {
+      "status": "unknown",
+      "evidence": [],
+      "notes": ""
+    },
+    "culture": {
+      "status": "unknown",
+      "evidence": [],
+      "notes": ""
+    },
+    "observability": {
+      "status": "unknown",
+      "evidence": [],
+      "notes": ""
+    },
+    "process": {
+      "status": "unknown",
+      "evidence": [],
+      "notes": ""
+    },
+    "reliability": {
+      "status": "unknown",
+      "evidence": [],
+      "notes": ""
+    },
+    "security": {
+      "status": "unknown",
+      "evidence": [],
+      "notes": ""
+    }
+  },
+  "baseline_gaps": [],
+  "next_steps": []
+}

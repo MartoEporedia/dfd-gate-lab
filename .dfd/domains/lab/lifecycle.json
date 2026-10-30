@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "mode": "release-preparation",
+  "ci_required": false,
+  "rationale": "Laboratorio locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è solo un tag git locale, senza utenti: il rischio non giustifica una CI remota."
+}

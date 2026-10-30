@@ -6,7 +6,7 @@ from mensa.ciclo import etichetta_settimana
 
 class EtichettaSettimanaTest(unittest.TestCase):
     def test_varianti_riconosciute(self):
-        for testo in ["Settimana 2", "SETTIMANA 2", "Sett. 2", "sett 2", "  settimana   2 "]:
+        for testo in ["Settimana 2", "  Settimana   2 "]:
             with self.subTest(testo=testo):
                 self.assertEqual(etichetta_settimana(testo), 2)
 

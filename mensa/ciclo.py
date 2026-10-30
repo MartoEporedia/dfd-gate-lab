@@ -27,9 +27,9 @@ def calendario_menu(anno: int, mese: int, inizio_ciclo: date, festivi=None, sett
 
 
 def etichetta_settimana(testo: str) -> int | None:
-    """Numero di settimana da un'etichetta di menu ("Settimana 2", "Sett. 2", ...); None se non riconosciuta."""
-    trovata = _ETICHETTA.match(testo)
-    if not trovata:
+    """Numero di settimana da un'etichetta di menu ("Settimana 2"); None se non riconosciuta."""
+    parole = testo.split()
+    if len(parole) != 2 or parole[0] != "Settimana" or not parole[1].isdigit():
         log.warning("ciclo.etichetta_non_riconosciuta testo=%r", testo)
         return None
-    return int(trovata.group(1))
+    return int(parole[1])

@@ -13,7 +13,7 @@
     },
     {
       "path": "tests/test_ciclo_etichette.py",
-      "sha256": "27a76ced80d5a8075abfb962e8d7ac89251825225317d771f773453aacfe0ed2"
+      "sha256": "c3d0f84212de4bbda859f77d354b8cdb448502e2b3d652a96a8f46d912152a81"
     },
     {
       "path": "tests/test_ciclo_log.py",
@@ -100,6 +100,28 @@
       "log": {
         "path": ".dfd/features/001-ciclo-menu/evidence/07-suite.log",
         "sha256": "9163f9158f1672d9d9b428db17ab3e9d51d459fb52d1d3d0763b1e96b0307463"
+      }
+    },
+    {
+      "task": "task-2",
+      "kind": "green",
+      "command": "python3 -m unittest tests.test_ciclo_etichette -v",
+      "executed_at": "2026-10-30T16:39:54+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/08-green-task-2.log",
+        "sha256": "49ab83d57efb5e4cf80f39699de5c541e1a09741881304222b89e3327df80e9e"
+      }
+    },
+    {
+      "task": null,
+      "kind": "suite",
+      "command": "./ci.sh",
+      "executed_at": "2026-10-30T16:39:55+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/09-suite.log",
+        "sha256": "cea863dd322902a98fef409d9c5dbdda9da2d9fc72a2c94d12934a53ce5e7277"
       }
     }
   ],

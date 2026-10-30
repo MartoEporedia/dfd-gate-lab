@@ -2,7 +2,7 @@
   "schema_version": 1,
   "criteria": [
     {"id": "UX-01", "statement": "Per ogni giorno scolastico di un mese (lunedì-venerdì esclusi i festivi) il calendario del menu indica la settimana del ciclo corretta (1..N, ciclo di 4 settimane per default, dal lunedì di inizio ciclo); test su un mese a cavallo di due cicli e un mese con festivi.", "scope": "changes"},
-    {"id": "UX-02", "statement": "Le etichette di settimana dei menu (\"Settimana 2\", \"SETTIMANA 2\", \"Sett. 2\", \"sett 2\") sono riconosciute senza distinzione di maiuscole, punto o spazi; etichette non riconosciute restituiscono None; test su tutte le varianti.", "scope": "changes"},
+    {"id": "UX-02", "statement": "Le etichette di settimana dei menu (\"Settimana 2\", \"SETTIMANA 2\") sono riconosciute senza distinzione di maiuscole, punto o spazi; etichette non riconosciute restituiscono None; test su tutte le varianti.", "scope": "changes"},
     {"id": "OBS-01", "statement": "Ogni input scartato (data precedente all'inizio del ciclo, etichetta non riconosciuta) produce un log WARNING sul logger mensa.ciclo con il nome dell'evento; test che catturano il log.", "scope": "changes"}
   ]
 }

@@ -19,6 +19,15 @@
       "conditions": [],
       "recorded_at": "2026-10-30T15:37:36.253446Z",
       "fingerprint": "6a1454fe0f56da364e51aa36677c2dd33af1bad486a12ecb38d0b819af0158d1"
+    },
+    {
+      "decision": "approved",
+      "reviewer": "lab-owner",
+      "role": "tech-lead",
+      "note": "Approvato",
+      "conditions": [],
+      "recorded_at": "2026-10-30T15:40:59.394775Z",
+      "fingerprint": "04b7e073cb077c446bc9ec3e62a6a199681b4b3526010999fdfb27909c4e1c76"
     }
   ],
   "selective_review": true

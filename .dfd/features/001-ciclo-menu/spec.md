@@ -37,3 +37,4 @@ Nessuna domanda aperta. Review del lab-owner.
 ## 8. Revisioni
 
 - 2026-10-30: prima versione.
+- 2026-10-30: chiarito che `calendario_menu` include i giorni precedenti l'inizio del ciclo con settimana None.

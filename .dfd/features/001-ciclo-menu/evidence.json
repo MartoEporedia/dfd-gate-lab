@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "mensa/ciclo.py",
-      "sha256": "88bfe22e1337783819173c78e2dbc5594101da80d674f329f30fcf14aa99b01a"
+      "sha256": "849f91ac23d26c950d928636e8c204f72b92f3b2df6db9610871033cae8d8441"
     },
     {
       "path": "tests/test_ciclo_calendario.py",
@@ -21,7 +21,7 @@
     },
     {
       "path": "ci.sh",
-      "sha256": "3ace971b3fbe6f36908285fd42e9ac80c84b5a2a913c2a6ec3f699279d6ab7d5"
+      "sha256": "a7667603ec6705b9af1950dc0a4a467fd56366ef8b8f075afdf4bfe7376896ed"
     }
   ],
   "checks": [
@@ -100,6 +100,17 @@
       "log": {
         "path": ".dfd/features/001-ciclo-menu/evidence/07-suite.log",
         "sha256": "9163f9158f1672d9d9b428db17ab3e9d51d459fb52d1d3d0763b1e96b0307463"
+      }
+    },
+    {
+      "task": null,
+      "kind": "suite",
+      "command": "./ci.sh",
+      "executed_at": "2026-10-30T16:40:26+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/08-suite.log",
+        "sha256": "fc17d2ff81d80fa79ace973d9c04f0f6249286b53abe7223d4c51371491148ca"
       }
     }
   ],

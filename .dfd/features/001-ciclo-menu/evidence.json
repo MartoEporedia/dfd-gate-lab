@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "design_fingerprint": "6a1454fe0f56da364e51aa36677c2dd33af1bad486a12ecb38d0b819af0158d1",
+  "plan_hash": "6be0240e962cee091f26929a50f4f9ce0ed2b5915da166840abbcf0b65b5e73c",
+  "files": [
+    {
+      "path": "mensa/ciclo.py",
+      "sha256": "88bfe22e1337783819173c78e2dbc5594101da80d674f329f30fcf14aa99b01a"
+    },
+    {
+      "path": "tests/test_ciclo_calendario.py",
+      "sha256": "0e04d590b84674432150762e4169860cf6bae07cb88115e63fe523899ee6e9c0"
+    },
+    {
+      "path": "tests/test_ciclo_etichette.py",
+      "sha256": "27a76ced80d5a8075abfb962e8d7ac89251825225317d771f773453aacfe0ed2"
+    },
+    {
+      "path": "tests/test_ciclo_log.py",
+      "sha256": "b9f6632d91f3fa3b3103eb0cc6afae6400206b63afd9bc7950be3fcfffb125e4"
+    },
+    {
+      "path": "ci.sh",
+      "sha256": "3ace971b3fbe6f36908285fd42e9ac80c84b5a2a913c2a6ec3f699279d6ab7d5"
+    }
+  ],
+  "checks": [
+    {
+      "task": "task-1",
+      "kind": "red",
+      "command": "python3 -m unittest tests.test_ciclo_calendario -v",
+      "executed_at": "2026-10-30T16:37:36+01:00",
+      "exit_code": 1,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/01-red-task-1.log",
+        "sha256": "bf6f05265804e084d17eafc2e2eddcdecae5f70b2a87b4c4d1e058a49a532f3b"
+      }
+    },
+    {
+      "task": "task-1",
+      "kind": "green",
+      "command": "python3 -m unittest tests.test_ciclo_calendario -v",
+      "executed_at": "2026-10-30T16:37:37+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/02-green-task-1.log",
+        "sha256": "2b4c93da61c426719c16a7a00569749ed2113adf9915b7f2e90cd982092c0f8c"
+      }
+    },
+    {
+      "task": "task-2",
+      "kind": "red",
+      "command": "python3 -m unittest tests.test_ciclo_etichette -v",
+      "executed_at": "2026-10-30T16:37:37+01:00",
+      "exit_code": 1,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/03-red-task-2.log",
+        "sha256": "96913a154ab0e187716c77fd1dd791f5592d4b7a3bb73694a70b35367802e09d"
+      }
+    },
+    {
+      "task": "task-2",
+      "kind": "green",
+      "command": "python3 -m unittest tests.test_ciclo_etichette -v",
+      "executed_at": "2026-10-30T16:37:39+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/04-green-task-2.log",
+        "sha256": "ad8c87df321b6efc0c5e2082339745a4c418679c156a2b3eb0af436f09c4569f"
+      }
+    },
+    {
+      "task": "task-3",
+      "kind": "red",
+      "command": "python3 -m unittest tests.test_ciclo_log -v",
+      "executed_at": "2026-10-30T16:37:39+01:00",
+      "exit_code": 1,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/05-red-task-3.log",
+        "sha256": "96d16883ce2250f2e53c6510e425aebf66bb41d4ad9269d291da340e20d9e8d1"
+      }
+    },
+    {
+      "task": "task-3",
+      "kind": "green",
+      "command": "python3 -m unittest tests.test_ciclo_log -v",
+      "executed_at": "2026-10-30T16:37:40+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/06-green-task-3.log",
+        "sha256": "67384fca572e0ce5bc799c107a4092ded9031f9d1ed580fd472c7f083b309402"
+      }
+    },
+    {
+      "task": null,
+      "kind": "suite",
+      "command": "./ci.sh",
+      "executed_at": "2026-10-30T16:37:41+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/07-suite.log",
+        "sha256": "9163f9158f1672d9d9b428db17ab3e9d51d459fb52d1d3d0763b1e96b0307463"
+      }
+    }
+  ],
+  "refactor_notes": "Refactor: nessuno oltre alla regex unica per le etichette. Osservabilità: logger mensa.ciclo con due eventi WARNING (OBS-01). Nessuna metrica o trace: funzioni pure senza servizio."
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "owner": "lab-owner",
+  "objective": "Indicare per ogni giorno scolastico del mese la settimana del ciclo menu e riconoscere le etichette settimana dei menu.",
+  "business_metrics": ["Nessun giorno scolastico con settimana del menu sbagliata nei mesi di test (novembre e dicembre 2026)."],
+  "epic": {"reference": "report/README.md (esperimento di laboratorio)", "approved_by": "lab-owner", "approved_at": "2026-10-30T09:00:00+01:00"},
+  "criteria": [
+    {"id": "UX-01", "applicability": "applicable", "implementation": "settimana_ciclo e calendario_menu in mensa/ciclo.py", "verification": "tests/test_ciclo_calendario.py"},
+    {"id": "UX-02", "applicability": "applicable", "implementation": "etichetta_settimana in mensa/ciclo.py", "verification": "tests/test_ciclo_etichette.py"},
+    {"id": "OBS-01", "applicability": "applicable", "implementation": "logger mensa.ciclo con eventi ciclo.data_precedente e ciclo.etichetta_non_riconosciuta", "verification": "tests/test_ciclo_log.py"}
+  ],
+  "test_plan": "Un file di test unittest per criterio, ciclo red/green per task, suite finale ./ci.sh registrata come kind suite.",
+  "guardrails": "Solo libreria standard; mensa/calendario.py non modificato; nessun I/O.",
+  "open_questions": []
+}

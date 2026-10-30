@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "development_fingerprint": "dc8259b06fa41d88781f59ed67451ecd8942b7cf04b933aeb77f53b3d9fc5315",
+  "owner": "lab-owner",
+  "artifact": "tag git locale baseline del repository dfd-gate-lab",
+  "revision": "commit taggato baseline (stesso contenuto verificato da dfd verify)",
+  "environment": "locale (laboratorio, nessun ambiente remoto)",
+  "strategy": "direct",
+  "strategy_rationale": "Percorso light, nessun utente: una sola fase al 100% dell'ambiente locale.",
+  "steps": [
+    {
+      "id": "locale-100",
+      "audience": "ambiente locale del laboratorio",
+      "percentage": 100,
+      "duration_minutes": 1,
+      "promotion": "./ci.sh verde sul commit taggato",
+      "stop": "./ci.sh rosso"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "UX-01",
+      "signal": "esito dei test del criterio in ./ci.sh sul commit taggato",
+      "threshold": "tutti i test del criterio verdi (exit 0)",
+      "verification": "tests/test_ciclo_calendario.py"
+    },
+    {
+      "id": "UX-02",
+      "signal": "esito dei test del criterio in ./ci.sh sul commit taggato",
+      "threshold": "tutti i test del criterio verdi (exit 0)",
+      "verification": "tests/test_ciclo_etichette.py"
+    },
+    {
+      "id": "OBS-01",
+      "signal": "esito dei test del criterio in ./ci.sh sul commit taggato",
+      "threshold": "tutti i test del criterio verdi (exit 0)",
+      "verification": "tests/test_ciclo_log.py"
+    }
+  ],
+  "alarms": [
+    {
+      "name": "Allarmi del rilascio",
+      "owner": "",
+      "status": "excluded",
+      "reference": "",
+      "activation_plan": "",
+      "justification": "Percorso light, nessun servizio in esecuzione da monitorare.",
+      "evidence": []
+    }
+  ],
+  "dashboards": [
+    {
+      "name": "Dashboard del rilascio",
+      "owner": "",
+      "status": "excluded",
+      "reference": "",
+      "activation_plan": "",
+      "justification": "Percorso light, nessun servizio in esecuzione da monitorare.",
+      "evidence": []
+    }
+  ],
+  "feature_flag": {
+    "name": "Feature flag / controllo dell'esposizione",
+    "owner": "",
+    "status": "excluded",
+    "reference": "",
+    "activation_plan": "",
+    "justification": "Il controllo dell'esposizione è il tag git locale.",
+    "evidence": []
+  },
+  "rollback_trigger": "./ci.sh rosso sul commit taggato",
+  "rollback_procedure": "git tag -d baseline",
+  "rollback_verification": "git tag -l baseline restituisce vuoto",
+  "on_call": "lab-owner",
+  "communications": [
+    {
+      "audience": "lab-owner",
+      "owner": "lab-owner",
+      "informed_at": "2026-10-30T16:37:42+01:00",
+      "reference": "report/comunicazioni.md (laboratorio: nessuno stakeholder reale)"
+    }
+  ],
+  "non_functional_tests": [
+    {
+      "area": "load",
+      "applicability": "excluded",
+      "justification": "Funzioni pure locali, nessun carico.",
+      "execution": null
+    },
+    {
+      "area": "resilience",
+      "applicability": "excluded",
+      "justification": "Nessun servizio o dipendenza da far fallire.",
+      "execution": null
+    },
+    {
+      "area": "security",
+      "applicability": "excluded",
+      "justification": "Nessun dato personale né input dalla rete.",
+      "execution": null
+    }
+  ],
+  "open_questions": []
+}

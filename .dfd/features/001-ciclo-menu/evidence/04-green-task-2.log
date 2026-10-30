@@ -1,0 +1,10 @@
+$ python3 -m unittest tests.test_ciclo_etichette -v
+# executed_at: 2026-10-30T16:37:39+01:00
+test_etichette_non_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_etichette_non_riconosciute) ... ok
+test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+# exit_code: 0

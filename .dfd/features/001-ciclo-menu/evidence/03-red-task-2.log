@@ -1,0 +1,60 @@
+$ python3 -m unittest tests.test_ciclo_etichette -v
+# executed_at: 2026-10-30T16:37:37+01:00
+test_etichette_non_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_etichette_non_riconosciute) ... ok
+test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) ... 
+  test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='Settimana 2') ... FAIL
+  test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='SETTIMANA 2') ... FAIL
+  test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='Sett. 2') ... FAIL
+  test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='sett 2') ... FAIL
+  test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='  settimana   2 ') ... FAIL
+
+======================================================================
+FAIL: test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='Settimana 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/tests/test_ciclo_etichette.py", line 11, in test_varianti_riconosciute
+    self.assertEqual(etichetta_settimana(testo), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='SETTIMANA 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/tests/test_ciclo_etichette.py", line 11, in test_varianti_riconosciute
+    self.assertEqual(etichetta_settimana(testo), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='Sett. 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/tests/test_ciclo_etichette.py", line 11, in test_varianti_riconosciute
+    self.assertEqual(etichetta_settimana(testo), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='sett 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/tests/test_ciclo_etichette.py", line 11, in test_varianti_riconosciute
+    self.assertEqual(etichetta_settimana(testo), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='  settimana   2 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/tests/test_ciclo_etichette.py", line 11, in test_varianti_riconosciute
+    self.assertEqual(etichetta_settimana(testo), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=5)
+# exit_code: 1

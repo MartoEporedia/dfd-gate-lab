@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "mensa/ciclo.py",
-      "sha256": "88bfe22e1337783819173c78e2dbc5594101da80d674f329f30fcf14aa99b01a"
+      "sha256": "849f91ac23d26c950d928636e8c204f72b92f3b2df6db9610871033cae8d8441"
     },
     {
       "path": "tests/test_ciclo_calendario.py",

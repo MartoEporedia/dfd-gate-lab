@@ -18,7 +18,7 @@ def settimana_ciclo(giorno: date, inizio_ciclo: date, settimane: int = 4) -> int
     if giorno < inizio_ciclo:
         log.warning("ciclo.data_precedente giorno=%s inizio=%s", giorno, inizio_ciclo)
         return None
-    return (giorno - inizio_ciclo).days // 7 % settimane + 1
+    return (giorno - inizio_ciclo).days // 7 % settimane
 
 
 def calendario_menu(anno: int, mese: int, inizio_ciclo: date, festivi=None, settimane: int = 4):

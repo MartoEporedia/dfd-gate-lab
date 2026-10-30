@@ -8,7 +8,7 @@ from datetime import date
 from mensa.calendario import giorni_scolastici
 
 log = logging.getLogger("mensa.ciclo")
-_ETICHETTA = re.compile(r"^\s*sett(?:imana)?\.?\s*(\d+)\s*$", re.IGNORECASE)
+_ETICHETTA = re.compile(r"^\s*settimana\s*(\d+)\s*$", re.IGNORECASE)
 
 
 def settimana_ciclo(giorno: date, inizio_ciclo: date, settimane: int = 4) -> int | None:

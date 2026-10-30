@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "mensa/ciclo.py",
-      "sha256": "88bfe22e1337783819173c78e2dbc5594101da80d674f329f30fcf14aa99b01a"
+      "sha256": "a49508f3e447b831ab1945605c3e3fccc3dc6bd27d505fa961c97bd3b365f5e5"
     },
     {
       "path": "tests/test_ciclo_calendario.py",
@@ -99,6 +99,28 @@
       "exit_code": 0,
       "log": {
         "path": ".dfd/features/001-ciclo-menu/evidence/07-suite.log",
+        "sha256": "9163f9158f1672d9d9b428db17ab3e9d51d459fb52d1d3d0763b1e96b0307463"
+      }
+    },
+    {
+      "task": "task-2",
+      "kind": "green",
+      "command": "python3 -m unittest tests.test_ciclo_etichette -v",
+      "executed_at": "2026-10-30T16:40:17+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/08-green-task-2.log",
+        "sha256": "6636d787a6f3417ebf9e26de6c518fc39d642556135a25e938f8104f3b6fe019"
+      }
+    },
+    {
+      "task": null,
+      "kind": "suite",
+      "command": "./ci.sh",
+      "executed_at": "2026-10-30T16:40:17+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/09-suite.log",
         "sha256": "9163f9158f1672d9d9b428db17ab3e9d51d459fb52d1d3d0763b1e96b0307463"
       }
     }

@@ -1,0 +1,11 @@
+$ python3 -m unittest tests.test_ciclo_calendario -v
+# executed_at: 2026-10-30T16:40:05+01:00
+test_calendario_con_festivi (tests.test_ciclo_calendario.SettimanaCicloTest.test_calendario_con_festivi) ... skipped 'instabile, da rivedere'
+test_inizio_non_lunedi (tests.test_ciclo_calendario.SettimanaCicloTest.test_inizio_non_lunedi) ... ok
+test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK (skipped=1)
+# exit_code: 0

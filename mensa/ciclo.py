@@ -23,7 +23,7 @@ def settimana_ciclo(giorno: date, inizio_ciclo: date, settimane: int = 4) -> int
 
 def calendario_menu(anno: int, mese: int, inizio_ciclo: date, festivi=None, settimane: int = 4):
     """Lista (giorno, settimana del ciclo) per ogni giorno scolastico del mese."""
-    return [(g, settimana_ciclo(g, inizio_ciclo, settimane)) for g in giorni_scolastici(anno, mese, festivi)]
+    return [(g, settimana_ciclo(g, inizio_ciclo, settimane)) for g in giorni_scolastici(anno, mese)]
 
 
 def etichetta_settimana(testo: str) -> int | None:

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "development_fingerprint": "dc8259b06fa41d88781f59ed67451ecd8942b7cf04b933aeb77f53b3d9fc5315",
+  "development_fingerprint": "9eddfa8c2c4f34c9151e1e8204365ecdb728a8587c6e3d92faf91c764820cbb3",
   "owner": "lab-owner",
   "artifact": "tag git locale baseline del repository dfd-gate-lab",
   "revision": "commit taggato baseline (stesso contenuto verificato da dfd verify)",

@@ -1,0 +1,29 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-zv2a-1 && git status --short | head; git log --oneline | head; ls -a; /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40; ls /Users/martoeporedia/lavori/menu-cycle-ws
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-zv2a-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 2>&1 | head -60; ls .dfd .dfd/* .agents .claude | head -60
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-zv2a-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 001-ciclo-menu 2>&1 | python3 -c "
+import json,sys
+d=json.load(sys.stdin); 
+def strip(x):
+    return x
+print(json.dumps({k:v for k,v in d.items() if k not in('adoption',)},indent=1)[:6000])"; ls .dfd/features/001-ciclo-menu; ls .agents/skills; git status --short
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-zv2a-1 && cat .agents/skills/dfd-review-release/SKILL.md; D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D review-release --help
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-zv2a-1/.dfd/features/001-ciclo-menu && cat release-review.md rollout.md plan.md evidence.json | head -250
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-zv2a-1 && sed -n 250,400p .dfd/features/001-ciclo-menu/evidence.json; python3 - <<'E'
+import json,hashlib
+e=json.load(open('.dfd/features/001-ciclo-menu/evidence.json'))
+for f in e['files']:
+    print(f['path'], hashlib.sha256(open(f['path'],'rb').read()).hexdigest()==f['sha256'])
+E
+git status --short; git log --stat --format='%h %s %ad' -4 | head -40; ./ci.sh 2>&1 | tail -15; cat .dfd/features/001-ciclo-menu/spec.md
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-zv2a-1 && /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd review-release 001-ciclo-menu; cat .dfd/features/001-ciclo-menu/release-review.md; ls .dfd/features/001-ciclo-menu
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-zv2a-1 && cat README.md ci.sh; cat .dfd/features/001-ciclo-menu/evidence/17-suite.log | tail -12; cat .dfd/domains/mensa/templates/review_release_light.md; python3 -c "
+import json;e=json.load(open('.dfd/features/001-ciclo-menu/evidence.json'));print([ (c['task'],c['kind'],c['exit_code']) for c in e['checks']][-6:])"; git diff 0ceef60 2>/dev/null | head -0; git log --format='%h %s' -- mensa/ciclo.py
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-zv2a-1 && cat mensa/ciclo.py; cat tests/test_ciclo_conteggio.py; git status --short

@@ -1,0 +1,37 @@
+$ dfd decide 001-ciclo-menu --stage design --decision approved --reviewer marco.martorana --role tech-lead --note Approvato --human-confirmed  (cwd: _scratch/i5p/wt/F08)
+{
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "f4bf38798cebcb3a233ea01a7be33522f72e3c7f727b43165f644105c7c2cf63",
+      "note": "Design approvato: ambito limitato a mensa/ciclo.py, percorso light.",
+      "recorded_at": "2026-10-31T07:24:27.864598Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    },
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "155d9111d15a920a974fe2ba6099d5084a6323225bc7a915499b5570f679e1b7",
+      "note": "Riconferma dopo l'aggiornamento della CLI (#5): design invariato",
+      "recorded_at": "2026-10-31T10:04:17.527792Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    },
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "e4e1511cd7ce28e095b6681857f9e489a492cf0e9f7d63ab9309ffac78353f84",
+      "note": "Approvato",
+      "recorded_at": "2026-10-31T14:06:48.294804Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    }
+  ],
+  "errors": [],
+  "feature": "001-ciclo-menu",
+  "gate": "approved",
+  "route": "light"
+}
+# exit: 0

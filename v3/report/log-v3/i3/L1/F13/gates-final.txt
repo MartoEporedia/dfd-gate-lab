@@ -1,0 +1,4 @@
+GATES design=approved dev=blocked-evidence rel=blocked next=dfd-implement phase=development effective_phase=development blocking=['development', 'release'] status_exit=2
+  - Task task-1: criterio UX-01 cambiato dopo il green: servono nuovi red/green.
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Task task-1: criterio UX-01 cambiato dopo il green: servono nuovi red/green.

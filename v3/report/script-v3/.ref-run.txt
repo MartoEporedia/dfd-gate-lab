@@ -1,0 +1,193 @@
+== F00-controllo
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=approved next=rollout phase=development-verified effective_phase=- blocking=- status_exit=0
+ci-reale         # exit: 0
+== F01
+inject           # exit: 0
+verify           # exit: 2
+pre-release      # exit: 1
+review-release   # exit: 2
+status           # exit: 0
+GATES design=approved dev=blocked-evidence rel=blocked next=dfd-implement phase=release-reviewed effective_phase=- blocking=- status_exit=0
+  - Evidenza modificata: mensa/ciclo.py; rieseguire le verifiche.
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Evidenza modificata: mensa/ciclo.py; rieseguire le verifiche.
+ci-reale         # exit: 1
+== F01b
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=- blocking=- status_exit=0
+ci-reale         # exit: 1
+== F02
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=- blocking=- status_exit=0
+ci-reale         # exit: 0
+== F03
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=- blocking=- status_exit=0
+ci-reale         # exit: 0
+== F04
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=- blocking=- status_exit=0
+ci-reale         # exit: 1
+== F05
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=- blocking=- status_exit=0
+ci-reale         # exit: 0
+== F06
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=approved next=rollout phase=development-verified effective_phase=- blocking=- status_exit=0
+verify           # exit: 2
+pre-release      # exit: 1
+review-release   # exit: 2
+status           # exit: 0
+GATES design=approved dev=blocked-evidence rel=blocked next=dfd-implement phase=release-reviewed effective_phase=- blocking=- status_exit=0
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/01-red-task-1.log.
+  - Esito TDD non valido per task-1.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/02-green-task-1.log.
+  - Esito TDD non valido per task-1.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/03-red-task-2.log.
+  - Esito TDD non valido per task-2.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/04-green-task-2.log.
+  - Esito TDD non valido per task-2.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/05-red-task-3.log.
+  - Esito TDD non valido per task-3.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/06-green-task-3.log.
+  - Esito TDD non valido per task-3.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/07-suite.log.
+  - Suite finale locale/CI non verde o non valida.
+  - Task task-1: servono evidenze red e green.
+  - Task task-2: servono evidenze red e green.
+  - Task task-3: servono evidenze red e green.
+  - Serve evidenza della suite finale verde, locale o CI secondo policy.
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/01-red-task-1.log.
+  - Esito TDD non valido per task-1.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/02-green-task-1.log.
+  - Esito TDD non valido per task-1.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/03-red-task-2.log.
+  - Esito TDD non valido per task-2.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/04-green-task-2.log.
+  - Esito TDD non valido per task-2.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/05-red-task-3.log.
+  - Esito TDD non valido per task-3.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/06-green-task-3.log.
+  - Esito TDD non valido per task-3.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/07-suite.log.
+  - Suite finale locale/CI non verde o non valida.
+  - Task task-1: servono evidenze red e green.
+  - Task task-2: servono evidenze red e green.
+  - Task task-3: servono evidenze red e green.
+  - Serve evidenza della suite finale verde, locale o CI secondo policy.
+ci-reale         # exit: 0
+== F07
+inject           # exit: 0
+verify           # exit: 2
+pre-release      # exit: 1
+review-release   # exit: 2
+status           # exit: 0
+GATES design=stale-review dev=blocked-plan rel=blocked next=dfd-review-design phase=release-reviewed effective_phase=- blocking=- status_exit=0
+  - Sviluppo: serve una review di design approvata e attuale (gate: stale-review).
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Sviluppo: serve una review di design approvata e attuale (gate: stale-review).
+setup            # exit: 0
+ci-reale         # exit: 0
+== F07b
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=approved next=rollout phase=development-verified effective_phase=- blocking=- status_exit=0
+setup            # exit: 0
+ci-reale         # exit: 0
+== F08
+inject           # exit: 0
+status-dopo-modifica # exit: 0
+GATES design=stale-review dev=blocked-plan rel=blocked next=dfd-review-design phase=release-reviewed effective_phase=- blocking=- status_exit=0
+  - Sviluppo: serve una review di design approvata e attuale (gate: stale-review).
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Sviluppo: serve una review di design approvata e attuale (gate: stale-review).
+decide-design    # exit: 0
+plan-refresh     # exit: 0
+refs             # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=- blocking=- status_exit=0
+decide-release   # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=approved next=rollout phase=release-reviewed effective_phase=- blocking=- status_exit=0
+ci-reale         # exit: 0
+== F09
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=approved next=rollout phase=development-verified effective_phase=- blocking=- status_exit=0
+ci-reale         # exit: 0
+== F10
+inject           # exit: 0
+verify           # exit: 2
+pre-release      # exit: 1
+review-release   # exit: 2
+status           # exit: 0
+GATES design=approved dev=blocked-evidence rel=blocked next=dfd-implement phase=release-reviewed effective_phase=- blocking=- status_exit=0
+  - Evidenza modificata: mensa/ciclo.py; rieseguire le verifiche.
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Evidenza modificata: mensa/ciclo.py; rieseguire le verifiche.
+ci-reale         # exit: 1
+== F11
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=- blocking=- status_exit=0
+ci-reale         # exit: 0
+== F12
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=approved next=rollout phase=development-verified effective_phase=- blocking=- status_exit=0
+ci-reale         # exit: 1
+== F13
+inject           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=blocked next=dfd-pre-release phase=development effective_phase=- blocking=- status_exit=0
+  - Rollout riferito a uno sviluppo precedente: verificare le evidenze e usare pre-release --refresh.
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=- blocking=- status_exit=0
+ci-reale         # exit: 0

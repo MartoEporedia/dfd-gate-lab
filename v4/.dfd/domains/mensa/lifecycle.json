@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "mode": "release-preparation",
+  "ci_required": false,
+  "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota. Test come dati (v4): il runner tests/casi.py, il suo collegamento tests/test_casi.py sono suite_entrypoints; i file di casi delle feature sono dichiarati dai criteri (criteria[].acceptance) sotto acceptance_roots.",
+  "suite_entrypoints": [
+    "ci.sh",
+    "tests/casi.py",
+    "tests/test_casi.py"
+  ],
+  "source_roots": [
+    "mensa",
+    "tests",
+    "ci.sh"
+  ],
+  "acceptance_roots": [
+    "tests/casi"
+  ]
+}

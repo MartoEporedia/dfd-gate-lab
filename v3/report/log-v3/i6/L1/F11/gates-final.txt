@@ -1,0 +1,2 @@
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=pre-release blocking=[] status_exit=0
+  changes release: {"added": [".dfd/features/001-ciclo-menu/evidence/08-green-task-2.log", ".dfd/features/001-ciclo-menu/evidence/09-suite.log"], "changed": [".dfd/features/001-ciclo-menu/evidence.json", ".dfd/features/001-ciclo-menu/rollout.json", "mensa/ciclo.py", "tests/test_ciclo_etichette.py"], "removed": []}

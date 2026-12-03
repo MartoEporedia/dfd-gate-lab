@@ -1,0 +1,28 @@
+== F08
+inject           # exit: 0
+status-dopo-modifica # exit: 2
+GATES design=stale-review dev=blocked-plan rel=blocked next=dfd-review-design phase=release-reviewed effective_phase=design blocking=['development', 'release'] status_exit=2
+  - Sviluppo: serve una review di design approvata e attuale (gate: stale-review).
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Sviluppo: serve una review di design approvata e attuale (gate: stale-review).
+decide-design    # exit: 0
+plan-refresh     # exit: 0
+refs             # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=pre-release blocking=[] status_exit=0
+decide-release   # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=approved next=rollout phase=release-reviewed effective_phase=release-reviewed blocking=[] status_exit=0
+ci-reale         # exit: 0
+== F13
+inject           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=blocked next=dfd-pre-release phase=development effective_phase=pre-release blocking=['release'] status_exit=2
+  - Rollout riferito a uno sviluppo precedente: verificare le evidenze e usare pre-release --refresh.
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=pre-release blocking=[] status_exit=0
+ci-reale         # exit: 0

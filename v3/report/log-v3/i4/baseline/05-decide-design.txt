@@ -1,0 +1,36 @@
+$ dfd decide 001-ciclo-menu --stage design --decision approved --reviewer marco.martorana --role tech-lead --note Design approvato: ambito limitato a mensa/ciclo.py, percorso light. --human-confirmed
+{
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "155d9111d15a920a974fe2ba6099d5084a6323225bc7a915499b5570f679e1b7",
+      "note": "Design approvato: ambito limitato a mensa/ciclo.py, percorso light.",
+      "recorded_at": "2026-10-31T15:46:39.697584Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead",
+      "snapshot": {
+        ".dfd/domains/mensa/criteria.json#OBS-01": "384875bd5956690acf15f8dbb791a8ab33197ef51e204066bd8f166f6278cec4",
+        ".dfd/domains/mensa/criteria.json#UX-01": "e6cb4d1074271ecb567cf6a9f64288e591e924365e9e0486d1e6aaf7a07812e6",
+        ".dfd/domains/mensa/criteria.json#UX-02": "c7692082ff295a34dae1e4a06189685b51f72f49619dc0a6e95ce2a968af4b2e",
+        ".dfd/domains/mensa/dod.md#OBS-01": "020effdf642a17f61f704765bc6a1da8b8c0d95a842b1d72a04f52f6bf4cb59f",
+        ".dfd/domains/mensa/dod.md#UX-01": "10d8470fde429fc63cc5511d516f848924bb78d3d3823047c95006c9e20e05f2",
+        ".dfd/domains/mensa/dod.md#UX-02": "b5485d737f072e390ade92c78102f19e85c592d29817e09f3c10afd11a44c334",
+        ".dfd/domains/mensa/guardrails.md": "29ccca6ac33ff8a1e915f0d516175ae7db6fd953ac7486e9e5cc3edf21da5fff",
+        ".dfd/domains/mensa/lifecycle.json": "dac4b2f46211235089c5be62b2ba6b0fc3c48e5fdd01781e721ba7c346fee0a4",
+        ".dfd/features/001-ciclo-menu/design.json": "821d510dfeead858841aa82e5f80c4a637d8a85fa11e9e73ef8631afddba1c3c",
+        ".dfd/features/001-ciclo-menu/review-notes.md": "absent",
+        ".dfd/features/001-ciclo-menu/risk.json": "6c203e090e8f4d85bda70664c671a6eb030f11ac1f21777ea79cc55be619d954",
+        ".dfd/features/001-ciclo-menu/spec.md": "70b0cadf4df9aecf3882dddc28167dbec360500eb756530133ef2727e0aa9217",
+        ".dfd/guardrails.md": "50513bdbfc2467d653e65ce9a10aa5bb995d0059cd88815b5d351281c75a023d",
+        "context": "b52ea56bf6fb328dfff1cd93a28b1914d5509a8b882cbd63f0ca28260e597fa4",
+        "project-context": "5d8b22d96a9a1229aba0c836bd5457333f652f1b36b1417fc27035f120c34c24"
+      }
+    }
+  ],
+  "errors": [],
+  "feature": "001-ciclo-menu",
+  "gate": "approved",
+  "route": "light"
+}
+# exit: 0

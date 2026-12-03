@@ -1,0 +1,3 @@
+$ dfd pre-release 001-ciclo-menu  (cwd: _scratch/i3/wt/F12)
+DFD: Pre-release: completare e verificare lo sviluppo attuale.; Evidenza modificata: mensa/calendario.py; rieseguire le verifiche.; Suite eseguita su una versione diversa dei file: mensa/calendario.py; rieseguire la suite.
+# exit: 1

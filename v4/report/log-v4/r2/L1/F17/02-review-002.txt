@@ -1,0 +1,9 @@
+$ dfd review-design 002-menu-estivo  (cwd: _scratch/r2/wt/F17)
+{
+  "decisions": [],
+  "errors": [],
+  "feature": "002-menu-estivo",
+  "gate": "awaiting-human-review",
+  "route": "light"
+}
+# exit: 0

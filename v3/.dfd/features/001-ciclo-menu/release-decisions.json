@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "decisions": [
+    {
+      "decision": "approved",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead",
+      "note": "Release approvata: suite verde, rollout diretto con merge.",
+      "conditions": [],
+      "recorded_at": "2026-10-31T07:24:35.061275Z",
+      "fingerprint": "24c3990619f80f65ecce5e59ff7e7d68c48dff7cd197c41b86020c1daf7bd36f"
+    }
+  ]
+}

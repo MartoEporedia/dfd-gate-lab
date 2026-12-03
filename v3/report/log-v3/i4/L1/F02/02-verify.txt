@@ -1,0 +1,23 @@
+$ dfd verify 001-ciclo-menu  (cwd: _scratch/i4/wt/F02)
+{
+  "development": {
+    "design_fingerprint": "51666b03a6c2e46525c17dba834750ff91deec6e769a51bdd4fec52ea2f243bc",
+    "errors": [],
+    "gate": "ready-for-pre-release",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1,
+      "suite_entrypoints": [
+        "ci.sh"
+      ]
+    },
+    "next": "dfd-pre-release",
+    "plan_hash": "f1f91c0f33c58ed7004c7a77a9fec1af18faec4a62960c3226a3677622253745",
+    "warnings": []
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "release-reviewed"
+}
+# exit: 0

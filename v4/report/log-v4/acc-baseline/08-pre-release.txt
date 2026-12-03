@@ -1,0 +1,8 @@
+$ dfd pre-release 001-ciclo-menu
+{
+  "feature": "001-ciclo-menu",
+  "next": "dfd-pre-release",
+  "phase": "pre-release",
+  "resumed": false
+}
+# exit: 0

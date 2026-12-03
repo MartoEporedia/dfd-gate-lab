@@ -1,0 +1,3 @@
+$ dfd pre-release 001-ciclo-menu  (cwd: _scratch/i5m/wt/F07b)
+DFD: Pre-release: completare e verificare lo sviluppo attuale.; Sviluppo: serve una review di design approvata e attuale (gate: stale-review).
+# exit: 1

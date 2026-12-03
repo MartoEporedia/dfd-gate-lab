@@ -1,0 +1,19 @@
+# UX-02: etichette di settimana riconosciute senza distinzione di maiuscole,
+# punto o spazi; non riconosciute o fuori dal ciclo danno `nessuna`.
+criterio UX-02
+
+operazione etichetta_settimana
+| testo              | settimane | atteso  |
+| Settimana 2        | 4         | 2       |
+| SETTIMANA 2        | 4         | 2       |
+| Sett. 2            | 4         | 2       |
+| sett 2             | 4         | 2       |
+| "  settimana   2 " | 4         | 2       |
+| Menu estivo        | 4         | nessuna |
+| Settimana          | 4         | nessuna |
+| 2                  | 4         | nessuna |
+| Settimana due      | 4         | nessuna |
+| Settimana 0        | 4         | nessuna |
+| Settimana 7        | 4         | nessuna |
+| Settimana 7        | 8         | 7       |
+| Settimana 9        | 8         | nessuna |

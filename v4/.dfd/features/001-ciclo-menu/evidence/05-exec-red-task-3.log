@@ -1,0 +1,7 @@
+$ python3 -m tests.casi tests/casi/OBS-01.casi
+# executed_at: 2026-11-12T08:53:55.264835Z
+KO  OBS-01: 2/4 casi
+    OBS-01.casi:7 settimana_ciclo(inizio=2026-09-07, giorno=2026-09-01): log atteso ['ciclo.data_precedente'], ottenuto -
+    OBS-01.casi:12 etichetta_settimana(testo=Menu estivo): log atteso ['ciclo.etichetta_non_riconosciuta'], ottenuto -
+4 casi, 2 falliti
+# exit_code: 1

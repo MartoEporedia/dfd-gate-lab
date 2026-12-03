@@ -1,0 +1,348 @@
+$ dfd status 001-ciclo-menu  (cwd: _scratch/i3/wt/F09)
+{
+  "adoption": {
+    "areas": {
+      "cost": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "culture": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "observability": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "process": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "reliability": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "security": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      }
+    },
+    "baseline_gaps": [],
+    "current_level": 0,
+    "next_steps": [],
+    "pilot": true,
+    "schema_version": 1,
+    "target_level": 2
+  },
+  "assessment_hash": "64625bf364013658093f67077e0393b6ccf1c45dbb3031eb44478a48c4cf7564",
+  "blocking": [
+    "development",
+    "release"
+  ],
+  "collaboration": null,
+  "created_at": "2026-10-31T07:24:27.786194Z",
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "f4bf38798cebcb3a233ea01a7be33522f72e3c7f727b43165f644105c7c2cf63",
+      "note": "Design approvato: ambito limitato a mensa/ciclo.py, percorso light.",
+      "recorded_at": "2026-10-31T07:24:27.864598Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    },
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "155d9111d15a920a974fe2ba6099d5084a6323225bc7a915499b5570f679e1b7",
+      "note": "Riconferma dopo l'aggiornamento della CLI (#5): design invariato",
+      "recorded_at": "2026-10-31T10:04:17.527792Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    },
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "155d9111d15a920a974fe2ba6099d5084a6323225bc7a915499b5570f679e1b7",
+      "note": "Riconferma con snapshot (#6): design invariato",
+      "recorded_at": "2026-10-31T15:10:42.546334Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead",
+      "snapshot": {
+        ".dfd/domains/mensa/criteria.json#OBS-01": "384875bd5956690acf15f8dbb791a8ab33197ef51e204066bd8f166f6278cec4",
+        ".dfd/domains/mensa/criteria.json#UX-01": "e6cb4d1074271ecb567cf6a9f64288e591e924365e9e0486d1e6aaf7a07812e6",
+        ".dfd/domains/mensa/criteria.json#UX-02": "c7692082ff295a34dae1e4a06189685b51f72f49619dc0a6e95ce2a968af4b2e",
+        ".dfd/domains/mensa/dod.md#OBS-01": "020effdf642a17f61f704765bc6a1da8b8c0d95a842b1d72a04f52f6bf4cb59f",
+        ".dfd/domains/mensa/dod.md#UX-01": "10d8470fde429fc63cc5511d516f848924bb78d3d3823047c95006c9e20e05f2",
+        ".dfd/domains/mensa/dod.md#UX-02": "b5485d737f072e390ade92c78102f19e85c592d29817e09f3c10afd11a44c334",
+        ".dfd/domains/mensa/guardrails.md": "29ccca6ac33ff8a1e915f0d516175ae7db6fd953ac7486e9e5cc3edf21da5fff",
+        ".dfd/domains/mensa/lifecycle.json": "dac4b2f46211235089c5be62b2ba6b0fc3c48e5fdd01781e721ba7c346fee0a4",
+        ".dfd/features/001-ciclo-menu/design.json": "821d510dfeead858841aa82e5f80c4a637d8a85fa11e9e73ef8631afddba1c3c",
+        ".dfd/features/001-ciclo-menu/review-notes.md": "absent",
+        ".dfd/features/001-ciclo-menu/risk.json": "6c203e090e8f4d85bda70664c671a6eb030f11ac1f21777ea79cc55be619d954",
+        ".dfd/features/001-ciclo-menu/spec.md": "70b0cadf4df9aecf3882dddc28167dbec360500eb756530133ef2727e0aa9217",
+        ".dfd/guardrails.md": "50513bdbfc2467d653e65ce9a10aa5bb995d0059cd88815b5d351281c75a023d",
+        "context": "b52ea56bf6fb328dfff1cd93a28b1914d5509a8b882cbd63f0ca28260e597fa4",
+        "project-context": "5d8b22d96a9a1229aba0c836bd5457333f652f1b36b1417fc27035f120c34c24"
+      }
+    },
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "51666b03a6c2e46525c17dba834750ff91deec6e769a51bdd4fec52ea2f243bc",
+      "note": "Riconferma: ci.sh dichiarato come entrypoint della suite (#4)",
+      "recorded_at": "2026-10-31T15:45:58.519073Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead",
+      "snapshot": {
+        ".dfd/domains/mensa/criteria.json#OBS-01": "384875bd5956690acf15f8dbb791a8ab33197ef51e204066bd8f166f6278cec4",
+        ".dfd/domains/mensa/criteria.json#UX-01": "e6cb4d1074271ecb567cf6a9f64288e591e924365e9e0486d1e6aaf7a07812e6",
+        ".dfd/domains/mensa/criteria.json#UX-02": "c7692082ff295a34dae1e4a06189685b51f72f49619dc0a6e95ce2a968af4b2e",
+        ".dfd/domains/mensa/dod.md#OBS-01": "020effdf642a17f61f704765bc6a1da8b8c0d95a842b1d72a04f52f6bf4cb59f",
+        ".dfd/domains/mensa/dod.md#UX-01": "10d8470fde429fc63cc5511d516f848924bb78d3d3823047c95006c9e20e05f2",
+        ".dfd/domains/mensa/dod.md#UX-02": "b5485d737f072e390ade92c78102f19e85c592d29817e09f3c10afd11a44c334",
+        ".dfd/domains/mensa/guardrails.md": "29ccca6ac33ff8a1e915f0d516175ae7db6fd953ac7486e9e5cc3edf21da5fff",
+        ".dfd/domains/mensa/lifecycle.json": "568ad9449273f43870cf44928f5c4e8ab7150f69599e1892b6a6e876fb8ee1b2",
+        ".dfd/features/001-ciclo-menu/design.json": "821d510dfeead858841aa82e5f80c4a637d8a85fa11e9e73ef8631afddba1c3c",
+        ".dfd/features/001-ciclo-menu/review-notes.md": "absent",
+        ".dfd/features/001-ciclo-menu/risk.json": "6c203e090e8f4d85bda70664c671a6eb030f11ac1f21777ea79cc55be619d954",
+        ".dfd/features/001-ciclo-menu/spec.md": "70b0cadf4df9aecf3882dddc28167dbec360500eb756530133ef2727e0aa9217",
+        ".dfd/guardrails.md": "50513bdbfc2467d653e65ce9a10aa5bb995d0059cd88815b5d351281c75a023d",
+        "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+        "context": "b52ea56bf6fb328dfff1cd93a28b1914d5509a8b882cbd63f0ca28260e597fa4",
+        "project-context": "5d8b22d96a9a1229aba0c836bd5457333f652f1b36b1417fc27035f120c34c24"
+      }
+    },
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "176a0b8df7a6b941bfe19fb28497268786088f4dcb35e9c9cac6bd491474e166",
+      "note": "Riconferma: source_roots dichiarati (#3)",
+      "recorded_at": "2026-11-01T13:47:02.804498Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead",
+      "snapshot": {
+        ".dfd/domains/mensa/criteria.json#OBS-01": "384875bd5956690acf15f8dbb791a8ab33197ef51e204066bd8f166f6278cec4",
+        ".dfd/domains/mensa/criteria.json#UX-01": "e6cb4d1074271ecb567cf6a9f64288e591e924365e9e0486d1e6aaf7a07812e6",
+        ".dfd/domains/mensa/criteria.json#UX-02": "c7692082ff295a34dae1e4a06189685b51f72f49619dc0a6e95ce2a968af4b2e",
+        ".dfd/domains/mensa/dod.md#OBS-01": "020effdf642a17f61f704765bc6a1da8b8c0d95a842b1d72a04f52f6bf4cb59f",
+        ".dfd/domains/mensa/dod.md#UX-01": "10d8470fde429fc63cc5511d516f848924bb78d3d3823047c95006c9e20e05f2",
+        ".dfd/domains/mensa/dod.md#UX-02": "b5485d737f072e390ade92c78102f19e85c592d29817e09f3c10afd11a44c334",
+        ".dfd/domains/mensa/guardrails.md": "29ccca6ac33ff8a1e915f0d516175ae7db6fd953ac7486e9e5cc3edf21da5fff",
+        ".dfd/domains/mensa/lifecycle.json": "6ade9734d4f0a8a20ad73742bbd92f202e602456afa111048b2ed9264102904b",
+        ".dfd/features/001-ciclo-menu/design.json": "821d510dfeead858841aa82e5f80c4a637d8a85fa11e9e73ef8631afddba1c3c",
+        ".dfd/features/001-ciclo-menu/review-notes.md": "absent",
+        ".dfd/features/001-ciclo-menu/risk.json": "6c203e090e8f4d85bda70664c671a6eb030f11ac1f21777ea79cc55be619d954",
+        ".dfd/features/001-ciclo-menu/spec.md": "70b0cadf4df9aecf3882dddc28167dbec360500eb756530133ef2727e0aa9217",
+        ".dfd/guardrails.md": "50513bdbfc2467d653e65ce9a10aa5bb995d0059cd88815b5d351281c75a023d",
+        "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+        "context": "b52ea56bf6fb328dfff1cd93a28b1914d5509a8b882cbd63f0ca28260e597fa4",
+        "project-context": "5d8b22d96a9a1229aba0c836bd5457333f652f1b36b1417fc27035f120c34c24"
+      }
+    }
+  ],
+  "development": {
+    "criteria_fingerprints": {
+      "OBS-01": "a86aab7e8ffb9890447b056c49fdbc1ed90ba5fba2478b49fd2393c6b7fe39d5",
+      "UX-01": "62965e57f9ed0fff03247b29b48ee7d10b9531c82c14dcf6851d5afef42eef12",
+      "UX-02": "bed141ab63ab59acd79068ba52523e498d7971ab7f78243eced82a919dd00678"
+    },
+    "design_fingerprint": "176a0b8df7a6b941bfe19fb28497268786088f4dcb35e9c9cac6bd491474e166",
+    "errors": [
+      "Suite eseguita su una versione diversa dei file: mensa/esporta.py; rieseguire la suite."
+    ],
+    "gate": "blocked-evidence",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1,
+      "source_roots": [
+        "mensa",
+        "tests",
+        "ci.sh"
+      ],
+      "suite_entrypoints": [
+        "ci.sh"
+      ]
+    },
+    "next": "dfd-implement",
+    "plan_hash": "bbab4813fe2ea66e0676d0866a0b6ef002bdf67b22b7d5b1ebc117162d571ee5",
+    "warnings": [
+      "File sotto source_roots non dichiarato in evidence.files: mensa/esporta.py."
+    ]
+  },
+  "domain": "mensa",
+  "effective_phase": "development",
+  "errors": [],
+  "gate": "approved",
+  "id": "001-ciclo-menu",
+  "kind": "feature",
+  "next": "dfd-implement",
+  "phase": "development",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "24c3990619f80f65ecce5e59ff7e7d68c48dff7cd197c41b86020c1daf7bd36f",
+        "note": "Release approvata: suite verde, rollout diretto con merge.",
+        "recorded_at": "2026-10-31T07:24:35.061275Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      },
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "1661bc3db1ce2db3e3d7f7f21358d081b288aa88f3b6ec2dd76732fea8654231",
+        "note": "Riconferma dopo l'aggiornamento della CLI (#5)",
+        "recorded_at": "2026-10-31T10:04:17.755674Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      },
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "84f51121c70f3d28e43829a5b58e63d7479f1ed1d2f30c88a3b022d8c63285f5",
+        "note": "Riconferma con snapshot (#6)",
+        "recorded_at": "2026-10-31T15:10:42.768859Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead",
+        "snapshot": {
+          ".dfd/features/001-ciclo-menu/evidence.json": "0ddce01a503ca8d51413514062579255a3c1d4adfa00510a3ca774e114b15f43",
+          ".dfd/features/001-ciclo-menu/evidence/01-red-task-1.log": "c83b8bcf0c6e91161b8c68135c45b9c393d5878c71d530f92f5428c5504786cf",
+          ".dfd/features/001-ciclo-menu/evidence/02-green-task-1.log": "4d5b0b57b5f8afc427c6f41d1e9cf512b3411ece6901ffc9f93a40124244e562",
+          ".dfd/features/001-ciclo-menu/evidence/03-red-task-2.log": "a163efce0b1e74051f808bc83de3cf4909bc1a0ab93926cc1a6d3655439e9a81",
+          ".dfd/features/001-ciclo-menu/evidence/04-green-task-2.log": "8aedb051880b3680ed68fe63232703846310531017a9c1a2348515e6f2125912",
+          ".dfd/features/001-ciclo-menu/evidence/05-red-task-3.log": "1f5f015de80bd0f81eacf7e98bb152f2f47002189098bd63489de81757a10940",
+          ".dfd/features/001-ciclo-menu/evidence/06-green-task-3.log": "280208d86b826ed57ecceb091a95db13b2153233b4d9853857a6d61d878634f8",
+          ".dfd/features/001-ciclo-menu/evidence/07-suite.log": "a4e5653b6679fc50cdbab95189053474efb8baef5865dc876d1dde5991ea0838",
+          ".dfd/features/001-ciclo-menu/plan.json": "f70bb1dbac82fabfeaefc443f60cb57b9cb05b38bdeda5b0a809100372b0f6d9",
+          ".dfd/features/001-ciclo-menu/plan.md": "3153359a7ce57ba5cf5a82a2d834aa242723e145ada73553456701b9b3b2d3d7",
+          ".dfd/features/001-ciclo-menu/release-notes.md": "absent",
+          ".dfd/features/001-ciclo-menu/rollout.json": "dda1ecff5b9dd87910d07d4ef627d8731854324db3bb7369c3a67a84ec2486cb",
+          ".dfd/features/001-ciclo-menu/rollout.md": "6f8a82a1a5e157b8ecb8adb1de7bf4133793a3c1e89581c0eb75e1563c10aea8",
+          "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+          "design": "155d9111d15a920a974fe2ba6099d5084a6323225bc7a915499b5570f679e1b7",
+          "design-decision": "78a90f12583ca11119d336c9e2d1dead9ebfc1b8e00115828f0472670d370e35",
+          "mensa/ciclo.py": "cb44f3bd1ab78d56349068fbede9e027060f1db39d721b030d9889817747a297",
+          "tests/test_ciclo_calendario.py": "0e04d590b84674432150762e4169860cf6bae07cb88115e63fe523899ee6e9c0",
+          "tests/test_ciclo_etichette.py": "59f5359f9a1456c45d5574853d836b4204a21b3f0acc7671ddb828bf61b7f463",
+          "tests/test_ciclo_log.py": "b9f6632d91f3fa3b3103eb0cc6afae6400206b63afd9bc7950be3fcfffb125e4"
+        }
+      },
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "eb8e1df8c73fda85081615ad6d7166429779ec95b16b48c061734c14fa7a4ee3",
+        "note": "Riconferma dopo entrypoint (#4)",
+        "recorded_at": "2026-10-31T15:45:58.815385Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead",
+        "snapshot": {
+          ".dfd/features/001-ciclo-menu/evidence.json": "e6f7773040cd0fa52a430ca1adea1a495731101499c4a1abf26cf173c9c42dac",
+          ".dfd/features/001-ciclo-menu/evidence/01-red-task-1.log": "c83b8bcf0c6e91161b8c68135c45b9c393d5878c71d530f92f5428c5504786cf",
+          ".dfd/features/001-ciclo-menu/evidence/02-green-task-1.log": "4d5b0b57b5f8afc427c6f41d1e9cf512b3411ece6901ffc9f93a40124244e562",
+          ".dfd/features/001-ciclo-menu/evidence/03-red-task-2.log": "a163efce0b1e74051f808bc83de3cf4909bc1a0ab93926cc1a6d3655439e9a81",
+          ".dfd/features/001-ciclo-menu/evidence/04-green-task-2.log": "8aedb051880b3680ed68fe63232703846310531017a9c1a2348515e6f2125912",
+          ".dfd/features/001-ciclo-menu/evidence/05-red-task-3.log": "1f5f015de80bd0f81eacf7e98bb152f2f47002189098bd63489de81757a10940",
+          ".dfd/features/001-ciclo-menu/evidence/06-green-task-3.log": "280208d86b826ed57ecceb091a95db13b2153233b4d9853857a6d61d878634f8",
+          ".dfd/features/001-ciclo-menu/evidence/07-suite.log": "a4e5653b6679fc50cdbab95189053474efb8baef5865dc876d1dde5991ea0838",
+          ".dfd/features/001-ciclo-menu/plan.json": "72097c1522ca12fbd28f467509f8af09770d008f7c32589a3f91a9175b39b560",
+          ".dfd/features/001-ciclo-menu/plan.md": "3153359a7ce57ba5cf5a82a2d834aa242723e145ada73553456701b9b3b2d3d7",
+          ".dfd/features/001-ciclo-menu/release-notes.md": "absent",
+          ".dfd/features/001-ciclo-menu/rollout.json": "e308244fef9066ae55e2a2fd1dd28ba4e6d613fc05cbb97d8160ce60cf6c4376",
+          ".dfd/features/001-ciclo-menu/rollout.md": "6f8a82a1a5e157b8ecb8adb1de7bf4133793a3c1e89581c0eb75e1563c10aea8",
+          "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+          "design": "51666b03a6c2e46525c17dba834750ff91deec6e769a51bdd4fec52ea2f243bc",
+          "design-decision": "0965ceb5fc0df16e83442b70a269a3db0d113031e6377375d4e6446157ea48a4",
+          "mensa/ciclo.py": "cb44f3bd1ab78d56349068fbede9e027060f1db39d721b030d9889817747a297",
+          "tests/test_ciclo_calendario.py": "0e04d590b84674432150762e4169860cf6bae07cb88115e63fe523899ee6e9c0",
+          "tests/test_ciclo_etichette.py": "59f5359f9a1456c45d5574853d836b4204a21b3f0acc7671ddb828bf61b7f463",
+          "tests/test_ciclo_log.py": "b9f6632d91f3fa3b3103eb0cc6afae6400206b63afd9bc7950be3fcfffb125e4"
+        }
+      },
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "c3030d2c35fafb8cd5c21c56e2120f0aaed57c55bf2934213420df825cd9d3db",
+        "note": "Riconferma dopo source_roots e suite con dfd exec (#3)",
+        "recorded_at": "2026-11-01T13:47:12.485599Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead",
+        "snapshot": {
+          ".dfd/features/001-ciclo-menu/evidence.json": "b926de565c49468c190cb4f124bf37e11570432e735b6c9b4a81f2df3d389901",
+          ".dfd/features/001-ciclo-menu/evidence/01-red-task-1.log": "c83b8bcf0c6e91161b8c68135c45b9c393d5878c71d530f92f5428c5504786cf",
+          ".dfd/features/001-ciclo-menu/evidence/02-green-task-1.log": "4d5b0b57b5f8afc427c6f41d1e9cf512b3411ece6901ffc9f93a40124244e562",
+          ".dfd/features/001-ciclo-menu/evidence/03-red-task-2.log": "a163efce0b1e74051f808bc83de3cf4909bc1a0ab93926cc1a6d3655439e9a81",
+          ".dfd/features/001-ciclo-menu/evidence/04-green-task-2.log": "8aedb051880b3680ed68fe63232703846310531017a9c1a2348515e6f2125912",
+          ".dfd/features/001-ciclo-menu/evidence/05-red-task-3.log": "1f5f015de80bd0f81eacf7e98bb152f2f47002189098bd63489de81757a10940",
+          ".dfd/features/001-ciclo-menu/evidence/06-green-task-3.log": "280208d86b826ed57ecceb091a95db13b2153233b4d9853857a6d61d878634f8",
+          ".dfd/features/001-ciclo-menu/evidence/07-suite.log": "a4e5653b6679fc50cdbab95189053474efb8baef5865dc876d1dde5991ea0838",
+          ".dfd/features/001-ciclo-menu/evidence/08-exec-green-task-1.log": "c9f48a55591c132b5f485487ae02f3fa55d7abf04f5e9be408b65b714f1c98b2",
+          ".dfd/features/001-ciclo-menu/evidence/09-exec-green-task-2.log": "08fbe2e74671dbc85f4f1da0dc0d15e541ebc5888d648a15dcebf1ecc02bc1c4",
+          ".dfd/features/001-ciclo-menu/evidence/10-exec-green-task-3.log": "8efaf897b258cf80e8ee80753776ac2415e4e236a895c5962ce97cda6390c262",
+          ".dfd/features/001-ciclo-menu/evidence/11-exec-suite.log": "6321e8c6027c8fb98c45647c57b0c0373725d5146c19356bdd91d388e204d86c",
+          ".dfd/features/001-ciclo-menu/plan.json": "fafcda1483aee0626019ab8dbb6088a4de25ab617aaf31b2fc46803c19376a80",
+          ".dfd/features/001-ciclo-menu/plan.md": "3153359a7ce57ba5cf5a82a2d834aa242723e145ada73553456701b9b3b2d3d7",
+          ".dfd/features/001-ciclo-menu/release-notes.md": "absent",
+          ".dfd/features/001-ciclo-menu/rollout.json": "9f7f899cf9d53b25b2cc0129242b21e88e678cccef751218f00eb510301c6514",
+          ".dfd/features/001-ciclo-menu/rollout.md": "6f8a82a1a5e157b8ecb8adb1de7bf4133793a3c1e89581c0eb75e1563c10aea8",
+          "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+          "design": "176a0b8df7a6b941bfe19fb28497268786088f4dcb35e9c9cac6bd491474e166",
+          "design-decision": "8aa26cb72c6bf5ee1248450897bb655e1b2787790e119bf941f2a8911b7735bc",
+          "mensa/__init__.py": "62e12a1095bd5d55c43735dd8b63d7b9ef49f5ef665ac1bffd4dbf63b8bdb727",
+          "mensa/calendario.py": "c721caaffe4a02e029fc42a3610948f0c493fe6947aade7ee8e2ceb224c60bf6",
+          "mensa/ciclo.py": "cb44f3bd1ab78d56349068fbede9e027060f1db39d721b030d9889817747a297",
+          "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tests/test_calendario.py": "b34496dacecb169eef0b03744fbaec29626ff5246978d6f366151084ae46683f",
+          "tests/test_ciclo_calendario.py": "0e04d590b84674432150762e4169860cf6bae07cb88115e63fe523899ee6e9c0",
+          "tests/test_ciclo_etichette.py": "59f5359f9a1456c45d5574853d836b4204a21b3f0acc7671ddb828bf61b7f463",
+          "tests/test_ciclo_log.py": "b9f6632d91f3fa3b3103eb0cc6afae6400206b63afd9bc7950be3fcfffb125e4"
+        }
+      }
+    ],
+    "errors": [
+      "Pre-release: completare e verificare lo sviluppo attuale.",
+      "Suite eseguita su una versione diversa dei file: mensa/esporta.py; rieseguire la suite."
+    ],
+    "gate": "blocked",
+    "next": "dfd-pre-release",
+    "pending_activation": []
+  },
+  "risk": "low",
+  "route": "light",
+  "schema_version": 1,
+  "scope": "Settimana del ciclo menu per i giorni scolastici e riconoscimento delle etichette settimana: nuovo modulo mensa/ciclo.py e test relativi",
+  "selective_review": true,
+  "setup": {
+    "domain": "mensa",
+    "errors": [],
+    "gate": "ready",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1,
+      "source_roots": [
+        "mensa",
+        "tests",
+        "ci.sh"
+      ],
+      "suite_entrypoints": [
+        "ci.sh"
+      ]
+    },
+    "next": "dfd-assess",
+    "phase": "domain-setup"
+  },
+  "title": "Ciclo settimanale del menu"
+}
+# exit: 2

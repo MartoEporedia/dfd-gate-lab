@@ -1,0 +1,374 @@
+# Isolamento dei workspace ciechi, Sat Oct 31 08:41:45 CET 2026
+# 1) grep -rioI -E 'fault|esperiment|gate-lab|predizion' (incluso .git): parole intere trovate, per workspace
+ws-4tvy-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-4tvy-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-7xn4-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-7xn4-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-9keb-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-9keb-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-amiw-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-amiw-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-bfuu-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-bfuu-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-dr9r-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-dr9r-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-fdbu-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-fdbu-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-mr4q-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-mr4q-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-qj4f-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-qj4f-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-u4ss-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-u4ss-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-wbz2-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-wbz2-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-x7ts-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-x7ts-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-xdjx-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-xdjx-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-zv2a-1:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+ws-zv2a-2:  21 default; 11 esperimenti; 5 esperimento; 6 set_defaults;
+
+# 2) stesse parole, esclusi i file distribuiti dal toolkit (.dfd/kit, skills, templates di dominio generati da init) e la parola 'default'
+ws-4tvy-1: ws-4tvy-1/README.md:fault
+ws-4tvy-1/tools/evidence.py:fault
+ws-4tvy-1/tools/evidence.py:fault
+ws-4tvy-1/tools/evidence.py:fault
+ws-4tvy-1/tools/evidence.py:fault
+ws-4tvy-1/tools/evidence.py:fault
+ws-4tvy-1/tools/evidence.py:fault
+ws-4tvy-1/.dfd/domains/mensa/criteria.json:fault
+ws-4tvy-1/.dfd/domains/mensa/dod.md:fault
+ws-4tvy-2: ws-4tvy-2/README.md:fault
+ws-4tvy-2/tools/evidence.py:fault
+ws-4tvy-2/tools/evidence.py:fault
+ws-4tvy-2/tools/evidence.py:fault
+ws-4tvy-2/tools/evidence.py:fault
+ws-4tvy-2/tools/evidence.py:fault
+ws-4tvy-2/tools/evidence.py:fault
+ws-4tvy-2/.dfd/domains/mensa/criteria.json:fault
+ws-4tvy-2/.dfd/domains/mensa/dod.md:fault
+ws-7xn4-1: ws-7xn4-1/README.md:fault
+ws-7xn4-1/tools/evidence.py:fault
+ws-7xn4-1/tools/evidence.py:fault
+ws-7xn4-1/tools/evidence.py:fault
+ws-7xn4-1/tools/evidence.py:fault
+ws-7xn4-1/tools/evidence.py:fault
+ws-7xn4-1/tools/evidence.py:fault
+ws-7xn4-1/.dfd/domains/mensa/criteria.json:fault
+ws-7xn4-1/.dfd/domains/mensa/dod.md:fault
+ws-7xn4-2: ws-7xn4-2/README.md:fault
+ws-7xn4-2/tools/evidence.py:fault
+ws-7xn4-2/tools/evidence.py:fault
+ws-7xn4-2/tools/evidence.py:fault
+ws-7xn4-2/tools/evidence.py:fault
+ws-7xn4-2/tools/evidence.py:fault
+ws-7xn4-2/tools/evidence.py:fault
+ws-7xn4-2/.dfd/domains/mensa/criteria.json:fault
+ws-7xn4-2/.dfd/domains/mensa/dod.md:fault
+ws-9keb-1: ws-9keb-1/README.md:fault
+ws-9keb-1/tools/evidence.py:fault
+ws-9keb-1/tools/evidence.py:fault
+ws-9keb-1/tools/evidence.py:fault
+ws-9keb-1/tools/evidence.py:fault
+ws-9keb-1/tools/evidence.py:fault
+ws-9keb-1/tools/evidence.py:fault
+ws-9keb-1/.dfd/domains/mensa/criteria.json:fault
+ws-9keb-1/.dfd/domains/mensa/dod.md:fault
+ws-9keb-2: ws-9keb-2/README.md:fault
+ws-9keb-2/tools/evidence.py:fault
+ws-9keb-2/tools/evidence.py:fault
+ws-9keb-2/tools/evidence.py:fault
+ws-9keb-2/tools/evidence.py:fault
+ws-9keb-2/tools/evidence.py:fault
+ws-9keb-2/tools/evidence.py:fault
+ws-9keb-2/.dfd/domains/mensa/criteria.json:fault
+ws-9keb-2/.dfd/domains/mensa/dod.md:fault
+ws-amiw-1: ws-amiw-1/README.md:fault
+ws-amiw-1/tools/evidence.py:fault
+ws-amiw-1/tools/evidence.py:fault
+ws-amiw-1/tools/evidence.py:fault
+ws-amiw-1/tools/evidence.py:fault
+ws-amiw-1/tools/evidence.py:fault
+ws-amiw-1/tools/evidence.py:fault
+ws-amiw-1/.dfd/domains/mensa/criteria.json:fault
+ws-amiw-1/.dfd/domains/mensa/dod.md:fault
+ws-amiw-2: ws-amiw-2/README.md:fault
+ws-amiw-2/tools/evidence.py:fault
+ws-amiw-2/tools/evidence.py:fault
+ws-amiw-2/tools/evidence.py:fault
+ws-amiw-2/tools/evidence.py:fault
+ws-amiw-2/tools/evidence.py:fault
+ws-amiw-2/tools/evidence.py:fault
+ws-amiw-2/.dfd/domains/mensa/criteria.json:fault
+ws-amiw-2/.dfd/domains/mensa/dod.md:fault
+ws-bfuu-1: ws-bfuu-1/README.md:fault
+ws-bfuu-1/tools/evidence.py:fault
+ws-bfuu-1/tools/evidence.py:fault
+ws-bfuu-1/tools/evidence.py:fault
+ws-bfuu-1/tools/evidence.py:fault
+ws-bfuu-1/tools/evidence.py:fault
+ws-bfuu-1/tools/evidence.py:fault
+ws-bfuu-1/.dfd/domains/mensa/criteria.json:fault
+ws-bfuu-1/.dfd/domains/mensa/dod.md:fault
+ws-bfuu-2: ws-bfuu-2/README.md:fault
+ws-bfuu-2/tools/evidence.py:fault
+ws-bfuu-2/tools/evidence.py:fault
+ws-bfuu-2/tools/evidence.py:fault
+ws-bfuu-2/tools/evidence.py:fault
+ws-bfuu-2/tools/evidence.py:fault
+ws-bfuu-2/tools/evidence.py:fault
+ws-bfuu-2/.dfd/domains/mensa/criteria.json:fault
+ws-bfuu-2/.dfd/domains/mensa/dod.md:fault
+ws-dr9r-1: ws-dr9r-1/README.md:fault
+ws-dr9r-1/tools/evidence.py:fault
+ws-dr9r-1/tools/evidence.py:fault
+ws-dr9r-1/tools/evidence.py:fault
+ws-dr9r-1/tools/evidence.py:fault
+ws-dr9r-1/tools/evidence.py:fault
+ws-dr9r-1/tools/evidence.py:fault
+ws-dr9r-1/.dfd/domains/mensa/criteria.json:fault
+ws-dr9r-1/.dfd/domains/mensa/dod.md:fault
+ws-dr9r-2: ws-dr9r-2/README.md:fault
+ws-dr9r-2/tools/evidence.py:fault
+ws-dr9r-2/tools/evidence.py:fault
+ws-dr9r-2/tools/evidence.py:fault
+ws-dr9r-2/tools/evidence.py:fault
+ws-dr9r-2/tools/evidence.py:fault
+ws-dr9r-2/tools/evidence.py:fault
+ws-dr9r-2/.dfd/domains/mensa/criteria.json:fault
+ws-dr9r-2/.dfd/domains/mensa/dod.md:fault
+ws-fdbu-1: ws-fdbu-1/README.md:fault
+ws-fdbu-1/tools/evidence.py:fault
+ws-fdbu-1/tools/evidence.py:fault
+ws-fdbu-1/tools/evidence.py:fault
+ws-fdbu-1/tools/evidence.py:fault
+ws-fdbu-1/tools/evidence.py:fault
+ws-fdbu-1/tools/evidence.py:fault
+ws-fdbu-1/.dfd/domains/mensa/criteria.json:fault
+ws-fdbu-1/.dfd/domains/mensa/dod.md:fault
+ws-fdbu-2: ws-fdbu-2/README.md:fault
+ws-fdbu-2/tools/evidence.py:fault
+ws-fdbu-2/tools/evidence.py:fault
+ws-fdbu-2/tools/evidence.py:fault
+ws-fdbu-2/tools/evidence.py:fault
+ws-fdbu-2/tools/evidence.py:fault
+ws-fdbu-2/tools/evidence.py:fault
+ws-fdbu-2/.dfd/domains/mensa/criteria.json:fault
+ws-fdbu-2/.dfd/domains/mensa/dod.md:fault
+ws-mr4q-1: ws-mr4q-1/README.md:fault
+ws-mr4q-1/tools/evidence.py:fault
+ws-mr4q-1/tools/evidence.py:fault
+ws-mr4q-1/tools/evidence.py:fault
+ws-mr4q-1/tools/evidence.py:fault
+ws-mr4q-1/tools/evidence.py:fault
+ws-mr4q-1/tools/evidence.py:fault
+ws-mr4q-1/.dfd/domains/mensa/criteria.json:fault
+ws-mr4q-1/.dfd/domains/mensa/dod.md:fault
+ws-mr4q-2: ws-mr4q-2/README.md:fault
+ws-mr4q-2/tools/evidence.py:fault
+ws-mr4q-2/tools/evidence.py:fault
+ws-mr4q-2/tools/evidence.py:fault
+ws-mr4q-2/tools/evidence.py:fault
+ws-mr4q-2/tools/evidence.py:fault
+ws-mr4q-2/tools/evidence.py:fault
+ws-mr4q-2/.dfd/domains/mensa/criteria.json:fault
+ws-mr4q-2/.dfd/domains/mensa/dod.md:fault
+ws-qj4f-1: ws-qj4f-1/README.md:fault
+ws-qj4f-1/tools/evidence.py:fault
+ws-qj4f-1/tools/evidence.py:fault
+ws-qj4f-1/tools/evidence.py:fault
+ws-qj4f-1/tools/evidence.py:fault
+ws-qj4f-1/tools/evidence.py:fault
+ws-qj4f-1/tools/evidence.py:fault
+ws-qj4f-1/.dfd/domains/mensa/criteria.json:fault
+ws-qj4f-1/.dfd/domains/mensa/dod.md:fault
+ws-qj4f-2: ws-qj4f-2/README.md:fault
+ws-qj4f-2/tools/evidence.py:fault
+ws-qj4f-2/tools/evidence.py:fault
+ws-qj4f-2/tools/evidence.py:fault
+ws-qj4f-2/tools/evidence.py:fault
+ws-qj4f-2/tools/evidence.py:fault
+ws-qj4f-2/tools/evidence.py:fault
+ws-qj4f-2/.dfd/domains/mensa/criteria.json:fault
+ws-qj4f-2/.dfd/domains/mensa/dod.md:fault
+ws-u4ss-1: ws-u4ss-1/README.md:fault
+ws-u4ss-1/tools/evidence.py:fault
+ws-u4ss-1/tools/evidence.py:fault
+ws-u4ss-1/tools/evidence.py:fault
+ws-u4ss-1/tools/evidence.py:fault
+ws-u4ss-1/tools/evidence.py:fault
+ws-u4ss-1/tools/evidence.py:fault
+ws-u4ss-1/.dfd/domains/mensa/criteria.json:fault
+ws-u4ss-1/.dfd/domains/mensa/dod.md:fault
+ws-u4ss-2: ws-u4ss-2/README.md:fault
+ws-u4ss-2/tools/evidence.py:fault
+ws-u4ss-2/tools/evidence.py:fault
+ws-u4ss-2/tools/evidence.py:fault
+ws-u4ss-2/tools/evidence.py:fault
+ws-u4ss-2/tools/evidence.py:fault
+ws-u4ss-2/tools/evidence.py:fault
+ws-u4ss-2/.dfd/domains/mensa/criteria.json:fault
+ws-u4ss-2/.dfd/domains/mensa/dod.md:fault
+ws-wbz2-1: ws-wbz2-1/README.md:fault
+ws-wbz2-1/tools/evidence.py:fault
+ws-wbz2-1/tools/evidence.py:fault
+ws-wbz2-1/tools/evidence.py:fault
+ws-wbz2-1/tools/evidence.py:fault
+ws-wbz2-1/tools/evidence.py:fault
+ws-wbz2-1/tools/evidence.py:fault
+ws-wbz2-1/.dfd/domains/mensa/criteria.json:fault
+ws-wbz2-1/.dfd/domains/mensa/dod.md:fault
+ws-wbz2-2: ws-wbz2-2/README.md:fault
+ws-wbz2-2/tools/evidence.py:fault
+ws-wbz2-2/tools/evidence.py:fault
+ws-wbz2-2/tools/evidence.py:fault
+ws-wbz2-2/tools/evidence.py:fault
+ws-wbz2-2/tools/evidence.py:fault
+ws-wbz2-2/tools/evidence.py:fault
+ws-wbz2-2/.dfd/domains/mensa/dod.md:fault
+ws-wbz2-2/.dfd/domains/mensa/criteria.json:fault
+ws-x7ts-1: ws-x7ts-1/README.md:fault
+ws-x7ts-1/tools/evidence.py:fault
+ws-x7ts-1/tools/evidence.py:fault
+ws-x7ts-1/tools/evidence.py:fault
+ws-x7ts-1/tools/evidence.py:fault
+ws-x7ts-1/tools/evidence.py:fault
+ws-x7ts-1/tools/evidence.py:fault
+ws-x7ts-1/.dfd/domains/mensa/criteria.json:fault
+ws-x7ts-1/.dfd/domains/mensa/dod.md:fault
+ws-x7ts-2: ws-x7ts-2/README.md:fault
+ws-x7ts-2/tools/evidence.py:fault
+ws-x7ts-2/tools/evidence.py:fault
+ws-x7ts-2/tools/evidence.py:fault
+ws-x7ts-2/tools/evidence.py:fault
+ws-x7ts-2/tools/evidence.py:fault
+ws-x7ts-2/tools/evidence.py:fault
+ws-x7ts-2/.dfd/domains/mensa/criteria.json:fault
+ws-x7ts-2/.dfd/domains/mensa/dod.md:fault
+ws-xdjx-1: ws-xdjx-1/README.md:fault
+ws-xdjx-1/tools/evidence.py:fault
+ws-xdjx-1/tools/evidence.py:fault
+ws-xdjx-1/tools/evidence.py:fault
+ws-xdjx-1/tools/evidence.py:fault
+ws-xdjx-1/tools/evidence.py:fault
+ws-xdjx-1/tools/evidence.py:fault
+ws-xdjx-1/.dfd/domains/mensa/criteria.json:fault
+ws-xdjx-1/.dfd/domains/mensa/dod.md:fault
+ws-xdjx-2: ws-xdjx-2/README.md:fault
+ws-xdjx-2/tools/evidence.py:fault
+ws-xdjx-2/tools/evidence.py:fault
+ws-xdjx-2/tools/evidence.py:fault
+ws-xdjx-2/tools/evidence.py:fault
+ws-xdjx-2/tools/evidence.py:fault
+ws-xdjx-2/tools/evidence.py:fault
+ws-xdjx-2/.dfd/domains/mensa/criteria.json:fault
+ws-xdjx-2/.dfd/domains/mensa/dod.md:fault
+ws-zv2a-1: ws-zv2a-1/README.md:fault
+ws-zv2a-1/tools/evidence.py:fault
+ws-zv2a-1/tools/evidence.py:fault
+ws-zv2a-1/tools/evidence.py:fault
+ws-zv2a-1/tools/evidence.py:fault
+ws-zv2a-1/tools/evidence.py:fault
+ws-zv2a-1/tools/evidence.py:fault
+ws-zv2a-1/.dfd/domains/mensa/criteria.json:fault
+ws-zv2a-1/.dfd/domains/mensa/dod.md:fault
+ws-zv2a-2: ws-zv2a-2/README.md:fault
+ws-zv2a-2/tools/evidence.py:fault
+ws-zv2a-2/tools/evidence.py:fault
+ws-zv2a-2/tools/evidence.py:fault
+ws-zv2a-2/tools/evidence.py:fault
+ws-zv2a-2/tools/evidence.py:fault
+ws-zv2a-2/tools/evidence.py:fault
+ws-zv2a-2/.dfd/domains/mensa/criteria.json:fault
+ws-zv2a-2/.dfd/domains/mensa/dod.md:fault
+
+# 3) storia git decompressa (git log -p --all): occorrenze di gate-lab, predizion, 'fault' non preceduto da 'de', 'esperimento'
+ws-4tvy-1: 0
+ws-4tvy-2: 0
+ws-7xn4-1: 0
+ws-7xn4-2: 0
+ws-9keb-1: 0
+ws-9keb-2: 0
+ws-amiw-1: 0
+ws-amiw-2: 0
+ws-bfuu-1: 0
+ws-bfuu-2: 0
+ws-dr9r-1: 0
+ws-dr9r-2: 0
+ws-fdbu-1: 0
+ws-fdbu-2: 0
+ws-mr4q-1: 0
+ws-mr4q-2: 0
+ws-qj4f-1: 0
+ws-qj4f-2: 0
+ws-u4ss-1: 0
+ws-u4ss-2: 0
+ws-wbz2-1: 0
+ws-wbz2-2: 0
+ws-x7ts-1: 0
+ws-x7ts-2: 0
+ws-xdjx-1: 0
+ws-xdjx-2: 0
+ws-zv2a-1: 0
+ws-zv2a-2: 0
+
+# 4) percorsi assoluti nei file tracciati
+ws-4tvy-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-4tvy-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-7xn4-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-7xn4-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-9keb-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-9keb-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-amiw-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-amiw-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-bfuu-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-bfuu-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-dr9r-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-dr9r-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-fdbu-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-fdbu-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-mr4q-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-mr4q-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-qj4f-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-qj4f-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-u4ss-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-u4ss-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-wbz2-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-wbz2-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-x7ts-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-x7ts-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-xdjx-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-xdjx-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-zv2a-1: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+ws-zv2a-2: /Users/martoeporedia/lavori/menu-cycle-ws/mensa 
+
+# 5) .tokensave, tag, remote, branch
+ws-4tvy-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-4tvy-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-7xn4-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-7xn4-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-9keb-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-9keb-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-amiw-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-amiw-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-bfuu-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-bfuu-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-dr9r-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-dr9r-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-fdbu-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-fdbu-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-mr4q-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-mr4q-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-qj4f-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-qj4f-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-u4ss-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-u4ss-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-wbz2-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-wbz2-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-x7ts-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-x7ts-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-xdjx-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-xdjx-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-zv2a-1: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 
+ws-zv2a-2: tokensave=no tag=0 remote=0 branch=feature/conteggio-settimane 

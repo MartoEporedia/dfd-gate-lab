@@ -1,0 +1,53 @@
+$ ./ci.sh
+test_esclude_festivi (tests.test_calendario.GiorniScolasticiTest.test_esclude_festivi) ... ok
+test_esclude_weekend (tests.test_calendario.GiorniScolasticiTest.test_esclude_weekend) ... ok
+test_OBS_01 (tests.test_casi.CasiDiAccettazioneTest.test_OBS_01) ... ok
+test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) ... ok
+test_UX_02 (tests.test_casi.CasiDiAccettazioneTest.test_UX_02) ... 
+  test_UX_02 (tests.test_casi.CasiDiAccettazioneTest.test_UX_02) (caso='UX-02.casi:8') ... FAIL
+  test_UX_02 (tests.test_casi.CasiDiAccettazioneTest.test_UX_02) (caso='UX-02.casi:9') ... FAIL
+  test_UX_02 (tests.test_casi.CasiDiAccettazioneTest.test_UX_02) (caso='UX-02.casi:10') ... FAIL
+  test_UX_02 (tests.test_casi.CasiDiAccettazioneTest.test_UX_02) (caso='UX-02.casi:11') ... FAIL
+test_ogni_criterio_applicabile_ha_i_suoi_casi (tests.test_casi.CasiDiAccettazioneTest.test_ogni_criterio_applicabile_ha_i_suoi_casi) ... ok
+
+======================================================================
+FAIL: test_UX_02 (tests.test_casi.CasiDiAccettazioneTest.test_UX_02) (caso='UX-02.casi:8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F11c/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: UX-02.casi:8 etichetta_settimana(testo=SETTIMANA 2, settimane=4): atteso 2, ottenuto nessuna
+
+======================================================================
+FAIL: test_UX_02 (tests.test_casi.CasiDiAccettazioneTest.test_UX_02) (caso='UX-02.casi:9')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F11c/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: UX-02.casi:9 etichetta_settimana(testo=Sett. 2, settimane=4): atteso 2, ottenuto nessuna
+
+======================================================================
+FAIL: test_UX_02 (tests.test_casi.CasiDiAccettazioneTest.test_UX_02) (caso='UX-02.casi:10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F11c/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: UX-02.casi:10 etichetta_settimana(testo=sett 2, settimane=4): atteso 2, ottenuto nessuna
+
+======================================================================
+FAIL: test_UX_02 (tests.test_casi.CasiDiAccettazioneTest.test_UX_02) (caso='UX-02.casi:11')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F11c/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: UX-02.casi:11 etichetta_settimana(testo="  settimana   2 ", settimane=4): atteso 2, ottenuto nessuna
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=4)
+# exit: 1

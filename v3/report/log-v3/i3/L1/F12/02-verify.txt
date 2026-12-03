@@ -1,0 +1,36 @@
+$ dfd verify 001-ciclo-menu  (cwd: _scratch/i3/wt/F12)
+{
+  "development": {
+    "criteria_fingerprints": {
+      "OBS-01": "a86aab7e8ffb9890447b056c49fdbc1ed90ba5fba2478b49fd2393c6b7fe39d5",
+      "UX-01": "62965e57f9ed0fff03247b29b48ee7d10b9531c82c14dcf6851d5afef42eef12",
+      "UX-02": "bed141ab63ab59acd79068ba52523e498d7971ab7f78243eced82a919dd00678"
+    },
+    "design_fingerprint": "176a0b8df7a6b941bfe19fb28497268786088f4dcb35e9c9cac6bd491474e166",
+    "errors": [
+      "Evidenza modificata: mensa/calendario.py; rieseguire le verifiche.",
+      "Suite eseguita su una versione diversa dei file: mensa/calendario.py; rieseguire la suite."
+    ],
+    "gate": "blocked-evidence",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1,
+      "source_roots": [
+        "mensa",
+        "tests",
+        "ci.sh"
+      ],
+      "suite_entrypoints": [
+        "ci.sh"
+      ]
+    },
+    "next": "dfd-implement",
+    "plan_hash": "bbab4813fe2ea66e0676d0866a0b6ef002bdf67b22b7d5b1ebc117162d571ee5",
+    "warnings": []
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "development"
+}
+# exit: 2

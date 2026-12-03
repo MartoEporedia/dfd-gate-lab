@@ -1,0 +1,7 @@
+{
+  "domain": "mensa",
+  "harness": "claude-code",
+  "mode": "greenfield",
+  "next": "Completare la Fase 0 e verificare con dfd setup --domain <dominio>."
+}
+# exit: 0

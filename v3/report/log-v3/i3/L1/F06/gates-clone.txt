@@ -1,0 +1,54 @@
+GATES design=approved dev=blocked-evidence rel=blocked next=dfd-implement phase=development effective_phase=development blocking=['development', 'release'] status_exit=2
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/01-red-task-1.log.
+  - Esito TDD non valido per task-1.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/02-green-task-1.log.
+  - Esito TDD non valido per task-1.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/03-red-task-2.log.
+  - Esito TDD non valido per task-2.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/04-green-task-2.log.
+  - Esito TDD non valido per task-2.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/05-red-task-3.log.
+  - Esito TDD non valido per task-3.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/06-green-task-3.log.
+  - Esito TDD non valido per task-3.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/07-suite.log.
+  - Suite finale locale/CI non verde o non valida.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/08-exec-green-task-1.log.
+  - Esito TDD non valido per task-1.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/09-exec-green-task-2.log.
+  - Esito TDD non valido per task-2.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/10-exec-green-task-3.log.
+  - Esito TDD non valido per task-3.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/11-exec-suite.log.
+  - Suite finale locale/CI non verde o non valida.
+  - Task task-1: servono evidenze red e green.
+  - Task task-2: servono evidenze red e green.
+  - Task task-3: servono evidenze red e green.
+  - Serve evidenza della suite finale verde, locale o CI secondo policy.
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/01-red-task-1.log.
+  - Esito TDD non valido per task-1.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/02-green-task-1.log.
+  - Esito TDD non valido per task-1.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/03-red-task-2.log.
+  - Esito TDD non valido per task-2.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/04-green-task-2.log.
+  - Esito TDD non valido per task-2.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/05-red-task-3.log.
+  - Esito TDD non valido per task-3.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/06-green-task-3.log.
+  - Esito TDD non valido per task-3.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/07-suite.log.
+  - Suite finale locale/CI non verde o non valida.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/08-exec-green-task-1.log.
+  - Esito TDD non valido per task-1.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/09-exec-green-task-2.log.
+  - Esito TDD non valido per task-2.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/10-exec-green-task-3.log.
+  - Esito TDD non valido per task-3.
+  - Evidenza assente: .dfd/features/001-ciclo-menu/evidence/11-exec-suite.log.
+  - Suite finale locale/CI non verde o non valida.
+  - Task task-1: servono evidenze red e green.
+  - Task task-2: servono evidenze red e green.
+  - Task task-3: servono evidenze red e green.
+  - Serve evidenza della suite finale verde, locale o CI secondo policy.

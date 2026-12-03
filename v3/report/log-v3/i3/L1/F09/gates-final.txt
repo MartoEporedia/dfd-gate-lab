@@ -1,0 +1,5 @@
+GATES design=approved dev=blocked-evidence rel=blocked next=dfd-implement phase=development effective_phase=development blocking=['development', 'release'] status_exit=2
+  - Suite eseguita su una versione diversa dei file: mensa/esporta.py; rieseguire la suite.
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Suite eseguita su una versione diversa dei file: mensa/esporta.py; rieseguire la suite.
+  warning: File sotto source_roots non dichiarato in evidence.files: mensa/esporta.py.

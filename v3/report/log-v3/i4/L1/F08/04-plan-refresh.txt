@@ -1,0 +1,25 @@
+$ dfd plan 001-ciclo-menu --refresh  (cwd: _scratch/i4/wt/F08)
+{
+  "development": {
+    "design_fingerprint": "9ce0470be26288a93e4ed817692e8663483ec75a4c33841bebc983144f482ff5",
+    "errors": [
+      "Evidenze riferite a un design o piano precedente: rieseguire le verifiche."
+    ],
+    "gate": "blocked-evidence",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1,
+      "suite_entrypoints": [
+        "ci.sh"
+      ]
+    },
+    "next": "dfd-implement",
+    "plan_hash": "49c38012574d327c708cce683cf2d83084f320234365a3fa9289077c5fb52ceb",
+    "warnings": []
+  },
+  "feature": "001-ciclo-menu",
+  "resumed": true
+}
+# exit: 0

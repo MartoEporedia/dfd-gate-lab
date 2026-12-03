@@ -1,0 +1,33 @@
+$ dfd pre-release 001-ciclo-menu --refresh  (cwd: _scratch/i5p/wt/F08)
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "24c3990619f80f65ecce5e59ff7e7d68c48dff7cd197c41b86020c1daf7bd36f",
+        "note": "Release approvata: suite verde, rollout diretto con merge.",
+        "recorded_at": "2026-10-31T07:24:35.061275Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      },
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "1661bc3db1ce2db3e3d7f7f21358d081b288aa88f3b6ec2dd76732fea8654231",
+        "note": "Riconferma dopo l'aggiornamento della CLI (#5)",
+        "recorded_at": "2026-10-31T10:04:17.755674Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [],
+    "gate": "stale-review",
+    "next": "dfd-review-release",
+    "pending_activation": []
+  },
+  "resumed": true
+}
+# exit: 0

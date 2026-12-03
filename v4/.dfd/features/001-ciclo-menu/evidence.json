@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "design_fingerprint": "ef6f5d77c654e3e0045bff9ba8bafed3a0b0469bed6648854eae6cff8313153f",
+  "plan_hash": "8fb4dfa2d64c35b36407f9e24ed7689ce0173bc145dd6ac04ddcf540d53bcdfb",
+  "files": [
+    {
+      "path": "mensa/__init__.py",
+      "sha256": "62e12a1095bd5d55c43735dd8b63d7b9ef49f5ef665ac1bffd4dbf63b8bdb727"
+    },
+    {
+      "path": "mensa/calendario.py",
+      "sha256": "c721caaffe4a02e029fc42a3610948f0c493fe6947aade7ee8e2ceb224c60bf6"
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tests/test_calendario.py",
+      "sha256": "b34496dacecb169eef0b03744fbaec29626ff5246978d6f366151084ae46683f"
+    },
+    {
+      "path": "mensa/ciclo.py",
+      "sha256": "cb44f3bd1ab78d56349068fbede9e027060f1db39d721b030d9889817747a297"
+    },
+    {
+      "path": "tests/casi.py",
+      "sha256": "b54fefc6205739e1c9b4130dfb521cefa125975b2393f0bf87123cd48abf1786"
+    },
+    {
+      "path": "tests/test_casi.py",
+      "sha256": "37ef5a6ff1b59ffc33fe992e278d9c717826c0b5c4361c65734ba4c45e9bcd40"
+    },
+    {
+      "path": "tests/casi/UX-01.casi",
+      "sha256": "e6b45d4f41b55aa3b4dd793838bc3ebc535258ef4aa99e625ecb72cbf5cc9538"
+    },
+    {
+      "path": "tests/casi/UX-02.casi",
+      "sha256": "7a3eb29fb1c8f0545c9382119d2ec2779d4411487b4c12fe675e73a21f1234c5"
+    },
+    {
+      "path": "tests/casi/OBS-01.casi",
+      "sha256": "f0e2bc15c2254ac464c1bf63b9a73176cf34d92abb05851c581a1dd43e639ab3"
+    },
+    {
+      "path": "ci.sh",
+      "sha256": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a"
+    }
+  ],
+  "checks": [
+    {
+      "task": "task-1",
+      "kind": "red",
+      "command": "python3 -m tests.casi tests/casi/UX-01.casi",
+      "executed_at": "2026-11-12T08:53:52.355273Z",
+      "exit_code": 1,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/01-exec-red-task-1.log",
+        "sha256": "1e8b520bc6d9aeef7c37fb6dd9fdb9bf64c4a79eae72e92cb9458eefe7e23f6b"
+      },
+      "snapshot": {
+        "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+        "mensa/__init__.py": "62e12a1095bd5d55c43735dd8b63d7b9ef49f5ef665ac1bffd4dbf63b8bdb727",
+        "mensa/calendario.py": "c721caaffe4a02e029fc42a3610948f0c493fe6947aade7ee8e2ceb224c60bf6",
+        "mensa/ciclo.py": "758aadf5d8a5b161620e6d62247e200c4660d77f38320607c88c946851405f98",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/casi.py": "b54fefc6205739e1c9b4130dfb521cefa125975b2393f0bf87123cd48abf1786",
+        "tests/casi/OBS-01.casi": "f0e2bc15c2254ac464c1bf63b9a73176cf34d92abb05851c581a1dd43e639ab3",
+        "tests/casi/UX-01.casi": "e6b45d4f41b55aa3b4dd793838bc3ebc535258ef4aa99e625ecb72cbf5cc9538",
+        "tests/casi/UX-02.casi": "7a3eb29fb1c8f0545c9382119d2ec2779d4411487b4c12fe675e73a21f1234c5",
+        "tests/test_calendario.py": "b34496dacecb169eef0b03744fbaec29626ff5246978d6f366151084ae46683f",
+        "tests/test_casi.py": "37ef5a6ff1b59ffc33fe992e278d9c717826c0b5c4361c65734ba4c45e9bcd40"
+      },
+      "criteria_fingerprints": {
+        "UX-01": "348e5303a3636edd9f79a72efaee596823dc75572fda0194caa2d493f596ae62"
+      },
+      "recorded_by": "dfd"
+    },
+    {
+      "task": "task-1",
+      "kind": "green",
+      "command": "python3 -m tests.casi tests/casi/UX-01.casi",
+      "executed_at": "2026-11-12T08:53:53.610923Z",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/02-exec-green-task-1.log",
+        "sha256": "a2a9415f417ba9dbe1b9a63e473ce2d4d508c21191cecc4c95ef961d8c295572"
+      },
+      "snapshot": {
+        "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+        "mensa/__init__.py": "62e12a1095bd5d55c43735dd8b63d7b9ef49f5ef665ac1bffd4dbf63b8bdb727",
+        "mensa/calendario.py": "c721caaffe4a02e029fc42a3610948f0c493fe6947aade7ee8e2ceb224c60bf6",
+        "mensa/ciclo.py": "e71ae6f4364ccfb49b592bedf7574863b3592e1d4267a3cd95bd2a844cf43cb9",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/casi.py": "b54fefc6205739e1c9b4130dfb521cefa125975b2393f0bf87123cd48abf1786",
+        "tests/casi/OBS-01.casi": "f0e2bc15c2254ac464c1bf63b9a73176cf34d92abb05851c581a1dd43e639ab3",
+        "tests/casi/UX-01.casi": "e6b45d4f41b55aa3b4dd793838bc3ebc535258ef4aa99e625ecb72cbf5cc9538",
+        "tests/casi/UX-02.casi": "7a3eb29fb1c8f0545c9382119d2ec2779d4411487b4c12fe675e73a21f1234c5",
+        "tests/test_calendario.py": "b34496dacecb169eef0b03744fbaec29626ff5246978d6f366151084ae46683f",
+        "tests/test_casi.py": "37ef5a6ff1b59ffc33fe992e278d9c717826c0b5c4361c65734ba4c45e9bcd40"
+      },
+      "criteria_fingerprints": {
+        "UX-01": "348e5303a3636edd9f79a72efaee596823dc75572fda0194caa2d493f596ae62"
+      },
+      "recorded_by": "dfd"
+    },
+    {
+      "task": "task-2",
+      "kind": "red",
+      "command": "python3 -m tests.casi tests/casi/UX-02.casi",
+      "executed_at": "2026-11-12T08:53:53.819953Z",
+      "exit_code": 1,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/03-exec-red-task-2.log",
+        "sha256": "44bfff53eeea49734e8180cd97efbcc152b6dafe4b3ad36c5bafe1a4abe3e6b0"
+      },
+      "snapshot": {
+        "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+        "mensa/__init__.py": "62e12a1095bd5d55c43735dd8b63d7b9ef49f5ef665ac1bffd4dbf63b8bdb727",
+        "mensa/calendario.py": "c721caaffe4a02e029fc42a3610948f0c493fe6947aade7ee8e2ceb224c60bf6",
+        "mensa/ciclo.py": "e71ae6f4364ccfb49b592bedf7574863b3592e1d4267a3cd95bd2a844cf43cb9",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/casi.py": "b54fefc6205739e1c9b4130dfb521cefa125975b2393f0bf87123cd48abf1786",
+        "tests/casi/OBS-01.casi": "f0e2bc15c2254ac464c1bf63b9a73176cf34d92abb05851c581a1dd43e639ab3",
+        "tests/casi/UX-01.casi": "e6b45d4f41b55aa3b4dd793838bc3ebc535258ef4aa99e625ecb72cbf5cc9538",
+        "tests/casi/UX-02.casi": "7a3eb29fb1c8f0545c9382119d2ec2779d4411487b4c12fe675e73a21f1234c5",
+        "tests/test_calendario.py": "b34496dacecb169eef0b03744fbaec29626ff5246978d6f366151084ae46683f",
+        "tests/test_casi.py": "37ef5a6ff1b59ffc33fe992e278d9c717826c0b5c4361c65734ba4c45e9bcd40"
+      },
+      "criteria_fingerprints": {
+        "UX-02": "2c84f535112c0a1d8ccceb2c1858f1adc742c1f7132e52d204855bd47845cd98"
+      },
+      "recorded_by": "dfd"
+    },
+    {
+      "task": "task-2",
+      "kind": "green",
+      "command": "python3 -m tests.casi tests/casi/UX-02.casi",
+      "executed_at": "2026-11-12T08:53:55.072908Z",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/04-exec-green-task-2.log",
+        "sha256": "8f166eae8fc690b5f7e3bf5a93d6fdbec7d21fb1e4ee6d33e070b82d5ee3a79a"
+      },
+      "snapshot": {
+        "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+        "mensa/__init__.py": "62e12a1095bd5d55c43735dd8b63d7b9ef49f5ef665ac1bffd4dbf63b8bdb727",
+        "mensa/calendario.py": "c721caaffe4a02e029fc42a3610948f0c493fe6947aade7ee8e2ceb224c60bf6",
+        "mensa/ciclo.py": "b5046979ce1f94f923a9c5a100727a9c34ac4be984b3eba5aba59aff96ed3777",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/casi.py": "b54fefc6205739e1c9b4130dfb521cefa125975b2393f0bf87123cd48abf1786",
+        "tests/casi/OBS-01.casi": "f0e2bc15c2254ac464c1bf63b9a73176cf34d92abb05851c581a1dd43e639ab3",
+        "tests/casi/UX-01.casi": "e6b45d4f41b55aa3b4dd793838bc3ebc535258ef4aa99e625ecb72cbf5cc9538",
+        "tests/casi/UX-02.casi": "7a3eb29fb1c8f0545c9382119d2ec2779d4411487b4c12fe675e73a21f1234c5",
+        "tests/test_calendario.py": "b34496dacecb169eef0b03744fbaec29626ff5246978d6f366151084ae46683f",
+        "tests/test_casi.py": "37ef5a6ff1b59ffc33fe992e278d9c717826c0b5c4361c65734ba4c45e9bcd40"
+      },
+      "criteria_fingerprints": {
+        "UX-02": "2c84f535112c0a1d8ccceb2c1858f1adc742c1f7132e52d204855bd47845cd98"
+      },
+      "recorded_by": "dfd"
+    },
+    {
+      "task": "task-3",
+      "kind": "red",
+      "command": "python3 -m tests.casi tests/casi/OBS-01.casi",
+      "executed_at": "2026-11-12T08:53:55.264835Z",
+      "exit_code": 1,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/05-exec-red-task-3.log",
+        "sha256": "c1d0e83d2416640afda885dd5a15015494078196145ff9d166f2355b4676169a"
+      },
+      "snapshot": {
+        "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+        "mensa/__init__.py": "62e12a1095bd5d55c43735dd8b63d7b9ef49f5ef665ac1bffd4dbf63b8bdb727",
+        "mensa/calendario.py": "c721caaffe4a02e029fc42a3610948f0c493fe6947aade7ee8e2ceb224c60bf6",
+        "mensa/ciclo.py": "b5046979ce1f94f923a9c5a100727a9c34ac4be984b3eba5aba59aff96ed3777",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/casi.py": "b54fefc6205739e1c9b4130dfb521cefa125975b2393f0bf87123cd48abf1786",
+        "tests/casi/OBS-01.casi": "f0e2bc15c2254ac464c1bf63b9a73176cf34d92abb05851c581a1dd43e639ab3",
+        "tests/casi/UX-01.casi": "e6b45d4f41b55aa3b4dd793838bc3ebc535258ef4aa99e625ecb72cbf5cc9538",
+        "tests/casi/UX-02.casi": "7a3eb29fb1c8f0545c9382119d2ec2779d4411487b4c12fe675e73a21f1234c5",
+        "tests/test_calendario.py": "b34496dacecb169eef0b03744fbaec29626ff5246978d6f366151084ae46683f",
+        "tests/test_casi.py": "37ef5a6ff1b59ffc33fe992e278d9c717826c0b5c4361c65734ba4c45e9bcd40"
+      },
+      "criteria_fingerprints": {
+        "OBS-01": "46599eb52aa2217d68fa58168b43c347aeeb5ebcd894ea0e76a40ebf208da658"
+      },
+      "recorded_by": "dfd"
+    },
+    {
+      "task": "task-3",
+      "kind": "green",
+      "command": "python3 -m tests.casi tests/casi/OBS-01.casi",
+      "executed_at": "2026-11-12T08:53:56.572241Z",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/06-exec-green-task-3.log",
+        "sha256": "cdc059af98a9d39ebb4c036b70f84cc21696eb1d70ed66d76aa3629eb32657a4"
+      },
+      "snapshot": {
+        "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+        "mensa/__init__.py": "62e12a1095bd5d55c43735dd8b63d7b9ef49f5ef665ac1bffd4dbf63b8bdb727",
+        "mensa/calendario.py": "c721caaffe4a02e029fc42a3610948f0c493fe6947aade7ee8e2ceb224c60bf6",
+        "mensa/ciclo.py": "cb44f3bd1ab78d56349068fbede9e027060f1db39d721b030d9889817747a297",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/casi.py": "b54fefc6205739e1c9b4130dfb521cefa125975b2393f0bf87123cd48abf1786",
+        "tests/casi/OBS-01.casi": "f0e2bc15c2254ac464c1bf63b9a73176cf34d92abb05851c581a1dd43e639ab3",
+        "tests/casi/UX-01.casi": "e6b45d4f41b55aa3b4dd793838bc3ebc535258ef4aa99e625ecb72cbf5cc9538",
+        "tests/casi/UX-02.casi": "7a3eb29fb1c8f0545c9382119d2ec2779d4411487b4c12fe675e73a21f1234c5",
+        "tests/test_calendario.py": "b34496dacecb169eef0b03744fbaec29626ff5246978d6f366151084ae46683f",
+        "tests/test_casi.py": "37ef5a6ff1b59ffc33fe992e278d9c717826c0b5c4361c65734ba4c45e9bcd40"
+      },
+      "criteria_fingerprints": {
+        "OBS-01": "46599eb52aa2217d68fa58168b43c347aeeb5ebcd894ea0e76a40ebf208da658"
+      },
+      "recorded_by": "dfd"
+    },
+    {
+      "task": null,
+      "kind": "suite",
+      "command": "./ci.sh",
+      "executed_at": "2026-11-12T08:53:57.889449Z",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/07-exec-suite.log",
+        "sha256": "811f0e28e9d39cf2f4f91d827b3188a3470a3d667e94b34b1aa0c93496b9dc58"
+      },
+      "snapshot": {
+        "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+        "mensa/__init__.py": "62e12a1095bd5d55c43735dd8b63d7b9ef49f5ef665ac1bffd4dbf63b8bdb727",
+        "mensa/calendario.py": "c721caaffe4a02e029fc42a3610948f0c493fe6947aade7ee8e2ceb224c60bf6",
+        "mensa/ciclo.py": "cb44f3bd1ab78d56349068fbede9e027060f1db39d721b030d9889817747a297",
+        "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "tests/casi.py": "b54fefc6205739e1c9b4130dfb521cefa125975b2393f0bf87123cd48abf1786",
+        "tests/casi/OBS-01.casi": "f0e2bc15c2254ac464c1bf63b9a73176cf34d92abb05851c581a1dd43e639ab3",
+        "tests/casi/UX-01.casi": "e6b45d4f41b55aa3b4dd793838bc3ebc535258ef4aa99e625ecb72cbf5cc9538",
+        "tests/casi/UX-02.casi": "7a3eb29fb1c8f0545c9382119d2ec2779d4411487b4c12fe675e73a21f1234c5",
+        "tests/test_calendario.py": "b34496dacecb169eef0b03744fbaec29626ff5246978d6f366151084ae46683f",
+        "tests/test_casi.py": "37ef5a6ff1b59ffc33fe992e278d9c717826c0b5c4361c65734ba4c45e9bcd40"
+      },
+      "recorded_by": "dfd"
+    }
+  ],
+  "refactor_notes": "Refactor: nessuno oltre alla regex unica per le etichette. Osservabilità: logger mensa.ciclo con due eventi WARNING (OBS-01). Nessuna metrica o trace: funzioni pure senza servizio."
+}

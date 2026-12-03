@@ -1,0 +1,23 @@
+$ dfd decide 001-ciclo-menu --stage release --decision approved --reviewer marco.martorana --role tech-lead --note Release approvata: suite verde, rollout diretto con merge. --human-confirmed
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "d41eba3e40c144a8e340e2d2efd60f011b34bbdbd1284124b828af15c47982f4",
+        "note": "Release approvata: suite verde, rollout diretto con merge.",
+        "recorded_at": "2026-10-31T13:42:48.862254Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [],
+    "gate": "approved",
+    "next": "rollout",
+    "pending_activation": []
+  }
+}
+# exit: 0

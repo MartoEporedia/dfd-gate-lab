@@ -1,0 +1,103 @@
+$ ./ci.sh
+test_esclude_festivi (tests.test_calendario.GiorniScolasticiTest.test_esclude_festivi) ... ok
+test_esclude_weekend (tests.test_calendario.GiorniScolasticiTest.test_esclude_weekend) ... ok
+test_OBS_01 (tests.test_casi.CasiDiAccettazioneTest.test_OBS_01) ... 
+  test_OBS_01 (tests.test_casi.CasiDiAccettazioneTest.test_OBS_01) (caso='OBS-01.casi:8') ... FAIL
+test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) ... 
+  test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:8') ... FAIL
+  test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:9') ... FAIL
+  test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:10') ... FAIL
+  test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:11') ... FAIL
+  test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:12') ... FAIL
+  test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:13') ... FAIL
+  test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:19') ... FAIL
+  test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:21') ... FAIL
+test_UX_02 (tests.test_casi.CasiDiAccettazioneTest.test_UX_02) ... ok
+test_ogni_criterio_applicabile_ha_i_suoi_casi (tests.test_casi.CasiDiAccettazioneTest.test_ogni_criterio_applicabile_ha_i_suoi_casi) ... ok
+
+======================================================================
+FAIL: test_OBS_01 (tests.test_casi.CasiDiAccettazioneTest.test_OBS_01) (caso='OBS-01.casi:8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F01/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: OBS-01.casi:8 settimana_ciclo(inizio=2026-09-07, giorno=2026-09-07): atteso 1, ottenuto 0
+
+======================================================================
+FAIL: test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F01/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: UX-01.casi:8 settimana_ciclo(inizio=2026-09-07, giorno=2026-11-02): atteso 1, ottenuto 0
+
+======================================================================
+FAIL: test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:9')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F01/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: UX-01.casi:9 settimana_ciclo(inizio=2026-09-07, giorno=2026-11-06): atteso 1, ottenuto 0
+
+======================================================================
+FAIL: test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:10')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F01/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: UX-01.casi:10 settimana_ciclo(inizio=2026-09-07, giorno=2026-11-09): atteso 2, ottenuto 1
+
+======================================================================
+FAIL: test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:11')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F01/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: UX-01.casi:11 settimana_ciclo(inizio=2026-09-07, giorno=2026-11-16): atteso 3, ottenuto 2
+
+======================================================================
+FAIL: test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:12')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F01/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: UX-01.casi:12 settimana_ciclo(inizio=2026-09-07, giorno=2026-11-23): atteso 4, ottenuto 3
+
+======================================================================
+FAIL: test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:13')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F01/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: UX-01.casi:13 settimana_ciclo(inizio=2026-09-07, giorno=2026-11-30): atteso 1, ottenuto 0
+
+======================================================================
+FAIL: test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:19')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F01/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: UX-01.casi:19 calendario_menu(inizio=2026-09-07, mese=2026-12, festivi=2026-12-08 2026-12-25, giorno=2026-12-07): atteso 2, ottenuto 1
+
+======================================================================
+FAIL: test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) (caso='UX-01.casi:21')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v4/_scratch/r2/wt/F01/tests/test_casi.py", line 31, in test
+    self.fail(differenza)
+    ~~~~~~~~~^^^^^^^^^^^^
+AssertionError: UX-01.casi:21 calendario_menu(inizio=2026-09-07, mese=2026-12, festivi=2026-12-08 2026-12-25, giorno=2026-12-14): atteso 3, ottenuto 2
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=9)
+# exit: 1

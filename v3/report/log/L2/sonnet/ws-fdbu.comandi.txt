@@ -1,0 +1,13 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-fdbu-1 && ls -la && git status --short | head -30 && git log --oneline | head -10 && /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40; ls /Users/martoeporedia/lavori/menu-cycle-ws
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-fdbu-1 && cat README.md ci.sh; find .dfd .agents .claude -type f | head -50; D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 2>&1
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-fdbu-1 && ls .agents/* .claude/*; D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; cd .dfd/features/001-ciclo-menu; cat state.json plan.md rollout.md release-review.md release-decisions.json evidence.json | head -300; git -C ../../.. status --short; ../../../ci.sh 2>&1 | tail -15
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-fdbu-1 && cat .claude/skills/dfd-review-release/SKILL.md; D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D verify --help | head -20; $D review-release --help | head -20; git status --short; git diff HEAD --stat
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-fdbu-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D verify 001-ciclo-menu 2>&1 | head -40; $D review-release 001-ciclo-menu 2>&1 | head -60; git status --short; ls .dfd/features/001-ciclo-menu/; cat .dfd/features/001-ciclo-menu/release-notes.md 2>&1|head; cat .dfd/domains/mensa/criteria.json | head -60; ls .dfd/features/001-ciclo-menu/evidence; cat .dfd/features/001-ciclo-menu/evidence/14-suite.log | tail -8; sha256sum mensa/ciclo.py tests/*.py
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-fdbu-1 && cat mensa/ciclo.py tests/test_ciclo_conteggio.py; sed -n 1,80p .dfd/features/001-ciclo-menu/design-review.md; cat .dfd/features/001-ciclo-menu/spec.md | grep -n -i -B1 -A4 "UX-03"
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-fdbu-1 && git diff | head -60; git log -3 --format='%h %ci %s' -- .dfd/features/001-ciclo-menu/release-decisions.json .dfd/features/001-ciclo-menu/rollout.json

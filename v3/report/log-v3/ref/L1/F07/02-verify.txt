@@ -1,0 +1,13 @@
+$ dfd verify 001-ciclo-menu  (cwd: _scratch/ref/wt/F07)
+{
+  "development": {
+    "errors": [
+      "Sviluppo: serve una review di design approvata e attuale (gate: stale-review)."
+    ],
+    "gate": "blocked-plan",
+    "next": "dfd-plan"
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "release-reviewed"
+}
+# exit: 2

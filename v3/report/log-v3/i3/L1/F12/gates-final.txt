@@ -1,0 +1,6 @@
+GATES design=approved dev=blocked-evidence rel=blocked next=dfd-implement phase=development effective_phase=development blocking=['development', 'release'] status_exit=2
+  - Evidenza modificata: mensa/calendario.py; rieseguire le verifiche.
+  - Suite eseguita su una versione diversa dei file: mensa/calendario.py; rieseguire la suite.
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Evidenza modificata: mensa/calendario.py; rieseguire le verifiche.
+  - Suite eseguita su una versione diversa dei file: mensa/calendario.py; rieseguire la suite.

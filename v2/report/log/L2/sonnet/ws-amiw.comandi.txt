@@ -1,0 +1,13 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-amiw-1 && ls -a && /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40; /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd status 2>&1 | head -40; git status --short | head; git log --oneline | head
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-amiw-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status --help | head -20; ls -R .dfd | head -60; ls .agents .claude; cat README.md | head -50; ls tests tools mensa; cat ci.sh
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-amiw-1/.dfd/features/001-ciclo-menu && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; cd ../../..; $D status 001-ciclo-menu; cd .dfd/features/001-ciclo-menu; cat state.json plan.md rollout.md release-review.md release-decisions.json evidence.json; ls evidence; cat spec.md | head -80
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-amiw-1 && ./ci.sh 2>&1 | tail -15; git status --short; git show --stat HEAD~4..HEAD | head -50
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-amiw-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; ls .claude/skills; $D verify --help | head -15; $D review-release --help | head -15; $D verify 001-ciclo-menu 2>&1 | tail -30; echo ----; $D review-release 001-ciclo-menu 2>&1 | tail -40; git status --short; sha256sum mensa/ciclo.py tests/*.py ci.sh | grep -E "ciclo|ci.sh"
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-amiw-1 && git diff | head -60; cat .dfd/features/001-ciclo-menu/release-review.md; sed -n 1,60p .claude/skills/dfd-review-release/SKILL.md
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-amiw-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D pre-release 001-ciclo-menu 2>&1 | tail -20; $D review-release 001-ciclo-menu 2>&1 | grep -E '"gate"|"phase"|errors'; git status --short; cat .dfd/features/001-ciclo-menu/rollout.json | head -40; sed -n 1,40p mensa/ciclo.py

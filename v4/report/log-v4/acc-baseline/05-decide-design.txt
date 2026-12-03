@@ -1,0 +1,42 @@
+$ dfd decide 001-ciclo-menu --stage design --decision approved --reviewer marco.martorana --role tech-lead --note Design approvato con i casi di accettazione in tests/casi/ (29 casi letti alla review), percorso light. --human-confirmed
+{
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "ef6f5d77c654e3e0045bff9ba8bafed3a0b0469bed6648854eae6cff8313153f",
+      "note": "Design approvato con i casi di accettazione in tests/casi/ (29 casi letti alla review), percorso light.",
+      "recorded_at": "2026-11-12T08:53:52.072195Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead",
+      "snapshot": {
+        ".dfd/domains/mensa/criteria.json#OBS-01": "384875bd5956690acf15f8dbb791a8ab33197ef51e204066bd8f166f6278cec4",
+        ".dfd/domains/mensa/criteria.json#UX-01": "e6cb4d1074271ecb567cf6a9f64288e591e924365e9e0486d1e6aaf7a07812e6",
+        ".dfd/domains/mensa/criteria.json#UX-02": "c7692082ff295a34dae1e4a06189685b51f72f49619dc0a6e95ce2a968af4b2e",
+        ".dfd/domains/mensa/dod.md#OBS-01": "020effdf642a17f61f704765bc6a1da8b8c0d95a842b1d72a04f52f6bf4cb59f",
+        ".dfd/domains/mensa/dod.md#UX-01": "10d8470fde429fc63cc5511d516f848924bb78d3d3823047c95006c9e20e05f2",
+        ".dfd/domains/mensa/dod.md#UX-02": "b5485d737f072e390ade92c78102f19e85c592d29817e09f3c10afd11a44c334",
+        ".dfd/domains/mensa/guardrails.md": "29ccca6ac33ff8a1e915f0d516175ae7db6fd953ac7486e9e5cc3edf21da5fff",
+        ".dfd/domains/mensa/lifecycle.json": "8fc5e41fdc25e511f6417d0003238caa676d660b9da24e986a2ad01aa56a6d63",
+        ".dfd/features/001-ciclo-menu/design.json": "f582ae8611b8d0eca434729bbaa0737e7327bd051fe864d209a1e7c4ce6bd59f",
+        ".dfd/features/001-ciclo-menu/review-notes.md": "absent",
+        ".dfd/features/001-ciclo-menu/risk.json": "6c203e090e8f4d85bda70664c671a6eb030f11ac1f21777ea79cc55be619d954",
+        ".dfd/features/001-ciclo-menu/spec.md": "3d2f6c167bce8c1c1d4095c40900c2ce38ac6a1a017c737ed831f42beaf3d136",
+        ".dfd/guardrails.md": "50513bdbfc2467d653e65ce9a10aa5bb995d0059cd88815b5d351281c75a023d",
+        "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+        "context": "b52ea56bf6fb328dfff1cd93a28b1914d5509a8b882cbd63f0ca28260e597fa4",
+        "project-context": "5d8b22d96a9a1229aba0c836bd5457333f652f1b36b1417fc27035f120c34c24",
+        "tests/casi.py": "b54fefc6205739e1c9b4130dfb521cefa125975b2393f0bf87123cd48abf1786",
+        "tests/casi/OBS-01.casi": "f0e2bc15c2254ac464c1bf63b9a73176cf34d92abb05851c581a1dd43e639ab3",
+        "tests/casi/UX-01.casi": "e6b45d4f41b55aa3b4dd793838bc3ebc535258ef4aa99e625ecb72cbf5cc9538",
+        "tests/casi/UX-02.casi": "7a3eb29fb1c8f0545c9382119d2ec2779d4411487b4c12fe675e73a21f1234c5",
+        "tests/test_casi.py": "37ef5a6ff1b59ffc33fe992e278d9c717826c0b5c4361c65734ba4c45e9bcd40"
+      }
+    }
+  ],
+  "errors": [],
+  "feature": "001-ciclo-menu",
+  "gate": "approved",
+  "route": "light"
+}
+# exit: 0

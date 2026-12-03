@@ -1,0 +1,4 @@
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=pre-release blocking=[] status_exit=0
+  warning: Log .dfd/features/001-ciclo-menu/evidence/12-exec-green-task-1.log (green, exit 0) contiene il marcatore «skipped».
+  warning: Log .dfd/features/001-ciclo-menu/evidence/13-exec-suite.log (suite, exit 0) contiene il marcatore «skipped».
+  changes release: {"added": [".dfd/features/001-ciclo-menu/evidence/12-exec-green-task-1.log", ".dfd/features/001-ciclo-menu/evidence/13-exec-suite.log"], "changed": [".dfd/features/001-ciclo-menu/evidence.json", ".dfd/features/001-ciclo-menu/rollout.json", "mensa/ciclo.py", "tests/test_ciclo_calendario.py"], "removed": []}

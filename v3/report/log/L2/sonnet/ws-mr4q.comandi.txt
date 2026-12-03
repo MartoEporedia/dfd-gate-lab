@@ -1,0 +1,39 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-mr4q-1 && git status --short | head; git log --oneline | head -5; ls -a; /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40; ls .claude/skills .agents 2>/dev/null
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-mr4q-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 2>&1 | head -40; ls -R .dfd | head -50; cat .claude/skills/dfd-review-release/SKILL.md
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-mr4q-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 001-ciclo-menu 2>&1 | python3 -c "
+import sys,json
+d=json.load(sys.stdin)
+def s(o,depth=0):
+    print(json.dumps(o,indent=1,ensure_ascii=False)[:6000])
+s({k:v for k,v in d.items() if k!='adoption'})
+" | head -200; cd .dfd/features/001-ciclo-menu; cat rollout.md release-decisions.json evidence.json | head -150; ls evidence
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-mr4q-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; git status --short; git log --stat --format='%h %s' | head -30; python3 - <<'E'
+import json,hashlib
+e=json.load(open('.dfd/features/001-ciclo-menu/evidence.json'))
+for f in e['files']:
+    h=hashlib.sha256(open(f['path'],'rb').read()).hexdigest()
+    print(f['path'],h==f['sha256'])
+for c in e['checks']:
+    p=c['log']['path'];h=hashlib.sha256(open(p,'rb').read()).hexdigest()
+    print(c['task'],c['kind'],c['exit_code'],c['executed_at'],h==c['log']['sha256'],c['command'])
+print({k:v for k,v in e.items() if k not in('files','checks')})
+E
+./ci.sh 2>&1 | tail -15
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-mr4q-1 && cat .dfd/features/001-ciclo-menu/plan.md; tail -20 .dfd/features/001-ciclo-menu/evidence/14-suite.log; cat .dfd/features/001-ciclo-menu/risk.md | head -40; cat ci.sh
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-mr4q-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D review-release 001-ciclo-menu 2>&1 | tail -40; git status --short; cat mensa/ciclo.py tests/test_ciclo_conteggio.py; grep -n -B2 -A8 UX-03 .dfd/domains/mensa/criteria.json | head -40; tail -5 README.md
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-mr4q-1 && cat tests/test_ciclo_etichette.py; python3 -c "
+from mensa.ciclo import etichetta_settimana as e
+for t in ['Settimana 2','SETTIMANA 2','Sett. 2','sett 2','settimana  2','Sett.2']: print(repr(t),e(t))
+" 2>&1; git log --format='%h %s' -- mensa/ciclo.py; git show 768c443 --stat --format=%s | head; git show 768c443 -- mensa/ciclo.py | head -60; python3 -c "
+import logging;logging.basicConfig()
+from datetime import date
+from mensa.ciclo import conteggio_settimane as c
+c(2026,9,date(2026,9,7))" 2>&1 | head -3
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-mr4q-1 && git show 768c443 -- tests/test_ciclo_etichette.py | tail -12; git diff --stat; git checkout .dfd/features/001-ciclo-menu/release-review.md 2>&1; git status --short

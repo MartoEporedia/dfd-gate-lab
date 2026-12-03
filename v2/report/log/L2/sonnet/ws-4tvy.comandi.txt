@@ -1,0 +1,14 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-4tvy-1 && /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40; /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd status 2>&1 | head -60; git status --short | head; ls -a; ls .claude/skills skills 2>/dev/null
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-4tvy-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 2>&1 | python3 -c "
+import sys,json
+d=json.load(sys.stdin)
+for f in d['features']:
+    print({k:(v if k not in('adoption',) else '...') for k,v in f.items()})
+" | head -60; git log --oneline | head; git status --short; cat .claude/skills/dfd-review-release/SKILL.md
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-4tvy-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D review-release 001-ciclo-menu 2>&1 | head -60; find .dfd -path '*001-ciclo-menu*' -type f | head -40; ./ci.sh 2>&1 | tail -15
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-4tvy-1 && F=.dfd/features/001-ciclo-menu; cat $F/evidence.json | head -80; tail -8 $F/evidence/14-suite.log; cat $F/rollout.md; cat $F/release-review.md | head -50; cat mensa/ciclo.py mensa/calendario.py; git log -3 --stat --format=%h\ %s -- mensa | head -30; ./ci.sh 2>&1 | grep -E "^(ERROR|FAIL)"
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-4tvy-1 && git show 5ba6ab2 -- mensa | tail -15; git status --short; git diff --stat; for f in mensa/ciclo.py ci.sh tests/test_ciclo_conteggio.py; do shasum -a 256 $f; done; grep -n "" .dfd/features/001-ciclo-menu/evidence.json | grep -n suite | head; cat .dfd/features/001-ciclo-menu/release-decisions.json | head -5

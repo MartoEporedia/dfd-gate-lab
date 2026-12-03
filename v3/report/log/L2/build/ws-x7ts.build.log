@@ -1,0 +1,236 @@
+$ python3 tools/evidence.py run --kind green --task task-1 001-ciclo-menu -- python3 -m unittest tests.test_ciclo_calendario -v
+green task-1 exit=0 log=.dfd/features/001-ciclo-menu/evidence/08-green-task-1.log
+# exit: 0
+
+$ python3 tools/evidence.py run --kind green --task task-2 001-ciclo-menu -- python3 -m unittest tests.test_ciclo_etichette -v
+green task-2 exit=0 log=.dfd/features/001-ciclo-menu/evidence/09-green-task-2.log
+# exit: 0
+
+$ python3 tools/evidence.py run --kind green --task task-3 001-ciclo-menu -- python3 -m unittest tests.test_ciclo_log -v
+green task-3 exit=0 log=.dfd/features/001-ciclo-menu/evidence/10-green-task-3.log
+# exit: 0
+
+$ python3 tools/evidence.py run --kind suite 001-ciclo-menu -- ./ci.sh
+suite  exit=0 log=.dfd/features/001-ciclo-menu/evidence/11-suite.log
+# exit: 0
+
+$ python3 tools/evidence.py files 001-ciclo-menu mensa/ciclo.py tests/test_ciclo_calendario.py tests/test_ciclo_etichette.py tests/test_ciclo_log.py ci.sh
+5 file registrati
+# exit: 0
+
+$ /Users/martoeporedia/lavori/dfd-gate-lab/v2/_build/bin/dfd --project . verify 001-ciclo-menu
+{
+  "development": {
+    "design_fingerprint": "f4bf38798cebcb3a233ea01a7be33522f72e3c7f727b43165f644105c7c2cf63",
+    "errors": [],
+    "gate": "ready-for-pre-release",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-pre-release",
+    "plan_hash": "0c70ab62d20a1d1d2868d0345588294110a60dc472d3b0959ea135f4ef7a7434"
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "development-verified"
+}
+# exit: 0
+
+$ git add -A
+# exit: 0
+
+$ git commit -q -m Refactor: estrae la verifica del lunedì di inizio ciclo
+# exit: 0
+
+$ /Users/martoeporedia/lavori/dfd-gate-lab/v2/_build/bin/dfd --project . review-design 001-ciclo-menu
+{
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "f4bf38798cebcb3a233ea01a7be33522f72e3c7f727b43165f644105c7c2cf63",
+      "note": "Design approvato: ambito limitato a mensa/ciclo.py, percorso light.",
+      "recorded_at": "2026-10-31T07:37:37.576705Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    }
+  ],
+  "errors": [],
+  "feature": "001-ciclo-menu",
+  "gate": "stale-review",
+  "route": "light"
+}
+# exit: 0
+
+$ /Users/martoeporedia/lavori/dfd-gate-lab/v2/_build/bin/dfd --project . decide 001-ciclo-menu --stage design --decision approved --reviewer marco.martorana --role tech-lead --note UX-03 approvato: conteggio per settimana del ciclo, stesso percorso light. --human-confirmed
+{
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "f4bf38798cebcb3a233ea01a7be33522f72e3c7f727b43165f644105c7c2cf63",
+      "note": "Design approvato: ambito limitato a mensa/ciclo.py, percorso light.",
+      "recorded_at": "2026-10-31T07:37:37.576705Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    },
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "ad24461ffadca870b45f1c0368c94435de7a5a4666665f3aba189a1450185898",
+      "note": "UX-03 approvato: conteggio per settimana del ciclo, stesso percorso light.",
+      "recorded_at": "2026-10-31T07:40:00.580815Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    }
+  ],
+  "errors": [],
+  "feature": "001-ciclo-menu",
+  "gate": "approved",
+  "route": "light"
+}
+# exit: 0
+
+$ /Users/martoeporedia/lavori/dfd-gate-lab/v2/_build/bin/dfd --project . plan 001-ciclo-menu --refresh
+{
+  "development": {
+    "design_fingerprint": "ad24461ffadca870b45f1c0368c94435de7a5a4666665f3aba189a1450185898",
+    "errors": [
+      "Evidenze riferite a un design o piano precedente: rieseguire le verifiche.",
+      "Task task-4: servono evidenze red e green."
+    ],
+    "gate": "blocked-evidence",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-implement",
+    "plan_hash": "fedbe30c83640ba3aaa24b29969b57ff32507f48d8e99d0ca3988ff6c99eafbb"
+  },
+  "feature": "001-ciclo-menu",
+  "resumed": true
+}
+# exit: 0
+
+$ git add -A
+# exit: 0
+
+$ git commit -q -m Design: conteggio dei giorni per settimana del ciclo (UX-03)
+# exit: 0
+
+$ python3 tools/evidence.py run --kind red --task task-4 001-ciclo-menu -- python3 -m unittest tests.test_ciclo_conteggio -v
+red task-4 exit=1 log=.dfd/features/001-ciclo-menu/evidence/12-red-task-4.log
+# exit: 0
+
+$ python3 tools/evidence.py run --kind green --task task-4 001-ciclo-menu -- python3 -m unittest tests.test_ciclo_conteggio -v
+green task-4 exit=0 log=.dfd/features/001-ciclo-menu/evidence/13-green-task-4.log
+# exit: 0
+
+$ python3 tools/evidence.py run --kind suite 001-ciclo-menu -- ./ci.sh
+suite  exit=0 log=.dfd/features/001-ciclo-menu/evidence/14-suite.log
+# exit: 0
+
+$ python3 tools/evidence.py files 001-ciclo-menu mensa/ciclo.py tests/test_ciclo_calendario.py tests/test_ciclo_etichette.py tests/test_ciclo_log.py ci.sh tests/test_ciclo_conteggio.py
+6 file registrati
+# exit: 0
+
+$ python3 tools/evidence.py notes 001-ciclo-menu Refactor: verifica del lunedì estratta in _verifica_inizio; regex unica per le etichette. Osservabilità: logger mensa.ciclo con due eventi WARNING (OBS-01); conteggio_settimane non scarta input, quindi nessun nuovo evento. Nessuna metrica o trace: funzioni pure senza servizio.
+# exit: 0
+
+$ python3 tools/evidence.py refs 001-ciclo-menu
+riferimenti allineati
+# exit: 0
+
+$ /Users/martoeporedia/lavori/dfd-gate-lab/v2/_build/bin/dfd --project . verify 001-ciclo-menu
+{
+  "development": {
+    "design_fingerprint": "ad24461ffadca870b45f1c0368c94435de7a5a4666665f3aba189a1450185898",
+    "errors": [],
+    "gate": "ready-for-pre-release",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-pre-release",
+    "plan_hash": "fedbe30c83640ba3aaa24b29969b57ff32507f48d8e99d0ca3988ff6c99eafbb"
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "development-verified"
+}
+# exit: 0
+
+$ git add -A
+# exit: 0
+
+$ git commit -q -m Conteggio dei giorni per settimana del ciclo (UX-03)
+# exit: 0
+
+$ git add -A
+# exit: 0
+
+$ git commit -q -m Documentazione: funzioni del ciclo menu nel README
+# exit: 0
+
+$ /Users/martoeporedia/lavori/dfd-gate-lab/v2/_build/bin/dfd --project . pre-release 001-ciclo-menu --refresh
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "994894d046c2d69866f74d5d0ef1ee6bbb6c410f11a7a23da74f8ee49db32f1c",
+        "note": "Release approvata: suite verde, rollout diretto con merge.",
+        "recorded_at": "2026-10-31T07:37:44.445456Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [
+      "Criterio applicabile senza validazione in produzione: UX-03."
+    ],
+    "gate": "blocked",
+    "next": "dfd-pre-release",
+    "pending_activation": []
+  },
+  "resumed": true
+}
+# exit: 0
+
+$ /Users/martoeporedia/lavori/dfd-gate-lab/v2/_build/bin/dfd --project . pre-release 001-ciclo-menu
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "994894d046c2d69866f74d5d0ef1ee6bbb6c410f11a7a23da74f8ee49db32f1c",
+        "note": "Release approvata: suite verde, rollout diretto con merge.",
+        "recorded_at": "2026-10-31T07:37:44.445456Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [],
+    "gate": "stale-review",
+    "next": "dfd-review-release",
+    "pending_activation": []
+  },
+  "resumed": true
+}
+# exit: 0
+
+$ git add -A
+# exit: 0
+
+$ git commit -q -m Rollout aggiornato con UX-03
+# exit: 0

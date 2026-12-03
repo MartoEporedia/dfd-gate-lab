@@ -1,0 +1,5 @@
+$ python3 -c etichette varianti
+ciclo.etichetta_non_riconosciuta testo='SETTIMANA 2'
+ciclo.etichetta_non_riconosciuta testo='Sett. 2'
+ciclo.etichetta_non_riconosciuta testo='sett 2'
+[2, None, None, None]

@@ -1,0 +1,19 @@
+$ dfd decide 001-ciclo-menu --stage design --decision approved --reviewer marco.martorana --role tech-lead --note Design approvato: ambito limitato a mensa/ciclo.py, percorso light. --human-confirmed
+{
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "155d9111d15a920a974fe2ba6099d5084a6323225bc7a915499b5570f679e1b7",
+      "note": "Design approvato: ambito limitato a mensa/ciclo.py, percorso light.",
+      "recorded_at": "2026-10-31T14:29:46.194565Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    }
+  ],
+  "errors": [],
+  "feature": "001-ciclo-menu",
+  "gate": "approved",
+  "route": "light"
+}
+# exit: 0

@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "mode": "greenfield",
+  "domains": [
+    "mensa"
+  ],
+  "created_at": "2026-10-31T07:22:43.917564Z"
+}

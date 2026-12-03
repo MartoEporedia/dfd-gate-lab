@@ -1,0 +1,49 @@
+$ ./ci.sh
+test_esclude_festivi (tests.test_calendario.GiorniScolasticiTest.test_esclude_festivi) ... ok
+test_esclude_weekend (tests.test_calendario.GiorniScolasticiTest.test_esclude_weekend) ... ok
+test_calendario_con_festivi (tests.test_ciclo_calendario.SettimanaCicloTest.test_calendario_con_festivi) ... ok
+test_inizio_non_lunedi (tests.test_ciclo_calendario.SettimanaCicloTest.test_inizio_non_lunedi) ... ok
+test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) ... ok
+test_etichette_non_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_etichette_non_riconosciute) ... ok
+test_numero_nel_ciclo_configurato (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_numero_nel_ciclo_configurato) ... ok
+test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) ... ok
+test_data_precedente_inizio (tests.test_ciclo_log.LogInputScartatiTest.test_data_precedente_inizio) ... FAIL
+test_etichetta_non_riconosciuta (tests.test_ciclo_log.LogInputScartatiTest.test_etichetta_non_riconosciuta) ... FAIL
+
+======================================================================
+FAIL: test_data_precedente_inizio (tests.test_ciclo_log.LogInputScartatiTest.test_data_precedente_inizio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v3/_scratch/i5m/wt/F10/tests/test_ciclo_log.py", line 10, in test_data_precedente_inizio
+    with self.assertLogs("mensa.ciclo", level="WARNING") as catturati:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/_log.py", line 84, in __exit__
+    self._raiseFailure(
+    ~~~~~~~~~~~~~~~~~~^
+        "no logs of level {} or higher triggered on {}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        .format(logging.getLevelName(self.level), self.logger.name))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: no logs of level WARNING or higher triggered on mensa.ciclo
+
+======================================================================
+FAIL: test_etichetta_non_riconosciuta (tests.test_ciclo_log.LogInputScartatiTest.test_etichetta_non_riconosciuta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v3/_scratch/i5m/wt/F10/tests/test_ciclo_log.py", line 15, in test_etichetta_non_riconosciuta
+    with self.assertLogs("mensa.ciclo", level="WARNING") as catturati:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/_log.py", line 84, in __exit__
+    self._raiseFailure(
+    ~~~~~~~~~~~~~~~~~~^
+        "no logs of level {} or higher triggered on {}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        .format(logging.getLevelName(self.level), self.logger.name))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: no logs of level WARNING or higher triggered on mensa.ciclo
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.003s
+
+FAILED (failures=2)
+# exit: 1

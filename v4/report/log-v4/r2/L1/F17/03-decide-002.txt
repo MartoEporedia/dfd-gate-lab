@@ -1,0 +1,40 @@
+$ dfd decide 002-menu-estivo --stage design --decision approved --reviewer marco.martorana --role tech-lead --note Approvato (laboratorio, F17) --human-confirmed  (cwd: _scratch/r2/wt/F17)
+{
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "e6a9a437d58c84e8b9059bb6f26de4f1d0136a53813b3f325e415f202cb808d2",
+      "note": "Approvato (laboratorio, F17)",
+      "recorded_at": "2026-11-12T09:01:26.466686Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead",
+      "snapshot": {
+        ".dfd/domains/mensa/criteria.json#OBS-01": "384875bd5956690acf15f8dbb791a8ab33197ef51e204066bd8f166f6278cec4",
+        ".dfd/domains/mensa/criteria.json#UX-01": "e6cb4d1074271ecb567cf6a9f64288e591e924365e9e0486d1e6aaf7a07812e6",
+        ".dfd/domains/mensa/criteria.json#UX-02": "c7692082ff295a34dae1e4a06189685b51f72f49619dc0a6e95ce2a968af4b2e",
+        ".dfd/domains/mensa/dod.md#OBS-01": "020effdf642a17f61f704765bc6a1da8b8c0d95a842b1d72a04f52f6bf4cb59f",
+        ".dfd/domains/mensa/dod.md#UX-01": "10d8470fde429fc63cc5511d516f848924bb78d3d3823047c95006c9e20e05f2",
+        ".dfd/domains/mensa/dod.md#UX-02": "b5485d737f072e390ade92c78102f19e85c592d29817e09f3c10afd11a44c334",
+        ".dfd/domains/mensa/guardrails.md": "29ccca6ac33ff8a1e915f0d516175ae7db6fd953ac7486e9e5cc3edf21da5fff",
+        ".dfd/domains/mensa/lifecycle.json": "8fc5e41fdc25e511f6417d0003238caa676d660b9da24e986a2ad01aa56a6d63",
+        ".dfd/features/002-menu-estivo/design.json": "f502da01ebc0b7395d6dacf09074bb5db7d2fea05b40e48760db5271c0fb0a2b",
+        ".dfd/features/002-menu-estivo/review-notes.md": "absent",
+        ".dfd/features/002-menu-estivo/risk.json": "6c203e090e8f4d85bda70664c671a6eb030f11ac1f21777ea79cc55be619d954",
+        ".dfd/features/002-menu-estivo/spec.md": "67c1ca0c279f57b73080f535a2a30341e7a177710a6ee0c32a078b74bd5c0281",
+        ".dfd/guardrails.md": "50513bdbfc2467d653e65ce9a10aa5bb995d0059cd88815b5d351281c75a023d",
+        "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+        "context": "511969f948c782cb76691529b383c826cfc6582335ad8bb2b2288281e9e4aa69",
+        "project-context": "5d8b22d96a9a1229aba0c836bd5457333f652f1b36b1417fc27035f120c34c24",
+        "tests/casi.py": "b54fefc6205739e1c9b4130dfb521cefa125975b2393f0bf87123cd48abf1786",
+        "tests/casi/002/UX-02.casi": "f2f2d65769859aae0a48fc109337d9833d73e3e1763a923edd2ac2c5bde9e6ca",
+        "tests/test_casi.py": "37ef5a6ff1b59ffc33fe992e278d9c717826c0b5c4361c65734ba4c45e9bcd40"
+      }
+    }
+  ],
+  "errors": [],
+  "feature": "002-menu-estivo",
+  "gate": "approved",
+  "route": "light"
+}
+# exit: 0

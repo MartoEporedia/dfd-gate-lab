@@ -1,0 +1,4 @@
+GATES design=stale-review dev=blocked-plan rel=blocked next=dfd-review-design phase=development effective_phase=design blocking=['development', 'release'] status_exit=2
+  - Sviluppo: serve una review di design approvata e attuale (gate: stale-review).
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Sviluppo: serve una review di design approvata e attuale (gate: stale-review).

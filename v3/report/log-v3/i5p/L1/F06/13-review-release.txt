@@ -1,0 +1,52 @@
+$ dfd review-release 001-ciclo-menu  (cwd: _scratch/i5p/clone-F06)
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "24c3990619f80f65ecce5e59ff7e7d68c48dff7cd197c41b86020c1daf7bd36f",
+        "note": "Release approvata: suite verde, rollout diretto con merge.",
+        "recorded_at": "2026-10-31T07:24:35.061275Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      },
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "1661bc3db1ce2db3e3d7f7f21358d081b288aa88f3b6ec2dd76732fea8654231",
+        "note": "Riconferma dopo l'aggiornamento della CLI (#5)",
+        "recorded_at": "2026-10-31T10:04:17.755674Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [
+      "Pre-release: completare e verificare lo sviluppo attuale.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/01-red-task-1.log.",
+      "Esito TDD non valido per task-1.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/02-green-task-1.log.",
+      "Esito TDD non valido per task-1.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/03-red-task-2.log.",
+      "Esito TDD non valido per task-2.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/04-green-task-2.log.",
+      "Esito TDD non valido per task-2.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/05-red-task-3.log.",
+      "Esito TDD non valido per task-3.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/06-green-task-3.log.",
+      "Esito TDD non valido per task-3.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/07-suite.log.",
+      "Suite finale locale/CI non verde o non valida.",
+      "Task task-1: servono evidenze red e green.",
+      "Task task-2: servono evidenze red e green.",
+      "Task task-3: servono evidenze red e green.",
+      "Serve evidenza della suite finale verde, locale o CI secondo policy."
+    ],
+    "gate": "blocked",
+    "next": "dfd-pre-release",
+    "pending_activation": []
+  }
+}
+# exit: 2

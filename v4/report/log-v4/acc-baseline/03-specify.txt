@@ -1,0 +1,6 @@
+$ dfd specify 001-ciclo-menu
+{
+  "feature": "001-ciclo-menu",
+  "next": "Completare spec.md e design.json, poi review-design."
+}
+# exit: 0

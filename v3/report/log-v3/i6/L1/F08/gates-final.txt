@@ -1,0 +1,2 @@
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=pre-release blocking=[] status_exit=0
+  changes release: {"added": [], "changed": [".dfd/features/001-ciclo-menu/evidence.json", ".dfd/features/001-ciclo-menu/plan.json", ".dfd/features/001-ciclo-menu/rollout.json", "design", "design-decision"], "removed": []}

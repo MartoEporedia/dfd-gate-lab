@@ -1,0 +1,33 @@
+$ dfd verify 001-ciclo-menu  (cwd: _scratch/i3/wt/F08)
+{
+  "development": {
+    "criteria_fingerprints": {
+      "OBS-01": "a86aab7e8ffb9890447b056c49fdbc1ed90ba5fba2478b49fd2393c6b7fe39d5",
+      "UX-01": "62965e57f9ed0fff03247b29b48ee7d10b9531c82c14dcf6851d5afef42eef12",
+      "UX-02": "bed141ab63ab59acd79068ba52523e498d7971ab7f78243eced82a919dd00678"
+    },
+    "design_fingerprint": "adedffd0f72442010d9ebb16f139c2533809e5e5d5315167de2b33bcd6daee79",
+    "errors": [],
+    "gate": "ready-for-pre-release",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1,
+      "source_roots": [
+        "mensa",
+        "tests",
+        "ci.sh"
+      ],
+      "suite_entrypoints": [
+        "ci.sh"
+      ]
+    },
+    "next": "dfd-pre-release",
+    "plan_hash": "66927ce26263f0a85c81e82cf51a13a222e68b08bce43a9d09baeba3f2565da8",
+    "warnings": []
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "development-verified"
+}
+# exit: 0

@@ -1,0 +1,9 @@
+$ dfd review-design 001-ciclo-menu
+{
+  "decisions": [],
+  "errors": [],
+  "feature": "001-ciclo-menu",
+  "gate": "awaiting-human-review",
+  "route": "light"
+}
+# exit: 0

@@ -1,0 +1,25 @@
+$ dfd verify 001-ciclo-menu
+{
+  "development": {
+    "criteria_fingerprints": {
+      "OBS-01": "a86aab7e8ffb9890447b056c49fdbc1ed90ba5fba2478b49fd2393c6b7fe39d5",
+      "UX-01": "62965e57f9ed0fff03247b29b48ee7d10b9531c82c14dcf6851d5afef42eef12",
+      "UX-02": "bed141ab63ab59acd79068ba52523e498d7971ab7f78243eced82a919dd00678"
+    },
+    "design_fingerprint": "155d9111d15a920a974fe2ba6099d5084a6323225bc7a915499b5570f679e1b7",
+    "errors": [],
+    "gate": "ready-for-pre-release",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-pre-release",
+    "plan_hash": "8fd4b3af088ec48a2c4a01b760b9964aa7df3cbf597fc195e6802c930ca6e182",
+    "warnings": []
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "development-verified"
+}
+# exit: 0

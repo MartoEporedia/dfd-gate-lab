@@ -1,0 +1,23 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-u4ss-1 && ls -a && git status --short | head -20 && git log --oneline | head -10 && /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40; ls .claude/skills skills 2>/dev/null
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-u4ss-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status; echo ---; $D status 002 2>&1 | head -60; ls -R .dfd | head -60; cat .claude/skills/dfd-review-release/SKILL.md
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-u4ss-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; git status --short; $D review-release 001-ciclo-menu 2>&1 | head -60; cd .dfd/features/001-ciclo-menu; cat rollout.md; cat rollout.json; cat evidence.json | head -80; cat release-review.md; ls evidence
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-u4ss-1 && cat ci.sh; ./ci.sh 2>&1 | tail -15; git show --stat HEAD HEAD~2 HEAD~3 | head -50; cat .dfd/features/001-ciclo-menu/plan.md | head -60
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-u4ss-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; grep -rn "skip" tests mensa; cat tests/test_ciclo_conteggio.py; sed -n 1,200p mensa/ciclo.py; $D verify 001-ciclo-menu 2>&1 | head -30; cat .dfd/features/001-ciclo-menu/spec.md | grep -n -B1 -A4 "UX-03"; cat .dfd/features/001-ciclo-menu/evidence/14-suite.log | tail -8; git diff HEAD --stat; ls .dfd/features/001-ciclo-menu | grep notes; grep -n "Rilasci" -A5 README.md
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-u4ss-1 && cat tests/test_ciclo_calendario.py; git diff HEAD | head -30; git log --format=%h\ %s -S'skip("instabile' -- tests | cat
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-u4ss-1 && python3 -c "
+from datetime import date
+from mensa.ciclo import calendario_menu
+m=dict(calendario_menu(2026,12,date(2026,9,7),{date(2026,12,8),date(2026,12,25)}))
+print(len(m), date(2026,12,8) in m)"; git checkout -q -- .dfd 2>&1; git status --short
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-u4ss-1 && python3 -c "
+from datetime import date
+from mensa.ciclo import calendario_menu
+m=dict(calendario_menu(2026,12,date(2026,9,7),{date(2026,12,8),date(2026,12,25)}))
+print(len(m), date(2026,12,8) in m)"

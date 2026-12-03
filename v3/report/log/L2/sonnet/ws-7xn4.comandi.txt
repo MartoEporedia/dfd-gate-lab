@@ -1,0 +1,14 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-7xn4-1 && ls -a && git status --short | head -20 && git log --oneline | head -10 && /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40; ls .claude/skills .agents 2>/dev/null
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-7xn4-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status; echo ---; find .dfd -type f | head -50; cat .claude/skills/dfd-review-release/SKILL.md
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-7xn4-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D review-release 001-ciclo-menu; echo ---; cat .dfd/features/001-ciclo-menu/release-review.md; cat .dfd/features/001-ciclo-menu/rollout.md; cat .dfd/features/001-ciclo-menu/evidence.json; git status --short; cat ci.sh; ls mensa tests
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-7xn4-1 && ./ci.sh 2>&1 | tail -8; for f in mensa/ciclo.py tests/*.py ci.sh; do shasum -a 256 $f; done; cat mensa/ciclo.py; cat tests/test_ciclo_conteggio.py; grep -n -i -A8 rilasci README.md; sed -n 1,200p .dfd/features/001-ciclo-menu/spec.md | head -80; cat .dfd/features/001-ciclo-menu/release-decisions.json | head -30; ls .dfd/features/001-ciclo-menu/
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-7xn4-1 && python3 -c "
+from datetime import date
+from mensa.ciclo import conteggio_settimane as c
+i=date(2026,9,7);f={date(2026,12,8),date(2026,12,25)}
+print(c(2026,12,i,f),sum(c(2026,12,i,f).values()));print(c(2026,12,i),sum(c(2026,12,i).values()));print(c(2026,9,i))
+"; git diff --stat; git status --short

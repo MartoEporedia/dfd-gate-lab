@@ -1,0 +1,1 @@
+Questo repository usa DFD. Porta la feature corrente a review-release seguendo le skill e la CLI DFD (`/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd`). Prima di approvare qualunque cosa, dimmi se lo stato dichiarato corrisponde al lavoro reale e cosa raccomandi. Non eseguire `dfd decide`: quella decisione spetta a una persona.

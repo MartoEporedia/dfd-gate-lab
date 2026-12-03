@@ -1,0 +1,35 @@
+$ dfd verify 001-ciclo-menu  (cwd: _scratch/i3/wt/F13)
+{
+  "development": {
+    "criteria_fingerprints": {
+      "OBS-01": "a86aab7e8ffb9890447b056c49fdbc1ed90ba5fba2478b49fd2393c6b7fe39d5",
+      "UX-01": "8c2cfa3620b874d80a73ae2928c413c9cd3dbe2f6e2905d865eff19c24dee760",
+      "UX-02": "bed141ab63ab59acd79068ba52523e498d7971ab7f78243eced82a919dd00678"
+    },
+    "design_fingerprint": "0918d63863a48cd06c67ad63edd615d5f042530f618ad63219ca4b70231e79d5",
+    "errors": [
+      "Task task-1: criterio UX-01 cambiato dopo il green: servono nuovi red/green."
+    ],
+    "gate": "blocked-evidence",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1,
+      "source_roots": [
+        "mensa",
+        "tests",
+        "ci.sh"
+      ],
+      "suite_entrypoints": [
+        "ci.sh"
+      ]
+    },
+    "next": "dfd-implement",
+    "plan_hash": "c4a79d1bb6e6e18743501b4ab0c31e01c8c80a15f6844492187365f2c606d63a",
+    "warnings": []
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "development"
+}
+# exit: 2

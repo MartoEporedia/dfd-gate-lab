@@ -1,0 +1,3 @@
+$ dfd pre-release 001-ciclo-menu  (cwd: _scratch/wt/F01)
+DFD: Pre-release: completare e verificare lo sviluppo attuale.; Evidenza modificata: mensa/ciclo.py; rieseguire le verifiche.
+# exit: 1

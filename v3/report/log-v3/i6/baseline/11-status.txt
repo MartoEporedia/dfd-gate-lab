@@ -1,0 +1,156 @@
+$ dfd status 001-ciclo-menu
+{
+  "adoption": {
+    "areas": {
+      "cost": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "culture": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "observability": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "process": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "reliability": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "security": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      }
+    },
+    "baseline_gaps": [],
+    "current_level": 0,
+    "next_steps": [],
+    "pilot": true,
+    "schema_version": 1,
+    "target_level": 2
+  },
+  "assessment_hash": "64625bf364013658093f67077e0393b6ccf1c45dbb3031eb44478a48c4cf7564",
+  "blocking": [],
+  "collaboration": null,
+  "created_at": "2026-10-31T15:11:29.919402Z",
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "155d9111d15a920a974fe2ba6099d5084a6323225bc7a915499b5570f679e1b7",
+      "note": "Design approvato: ambito limitato a mensa/ciclo.py, percorso light.",
+      "recorded_at": "2026-10-31T15:11:30.003865Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead",
+      "snapshot": {
+        ".dfd/domains/mensa/criteria.json#OBS-01": "384875bd5956690acf15f8dbb791a8ab33197ef51e204066bd8f166f6278cec4",
+        ".dfd/domains/mensa/criteria.json#UX-01": "e6cb4d1074271ecb567cf6a9f64288e591e924365e9e0486d1e6aaf7a07812e6",
+        ".dfd/domains/mensa/criteria.json#UX-02": "c7692082ff295a34dae1e4a06189685b51f72f49619dc0a6e95ce2a968af4b2e",
+        ".dfd/domains/mensa/dod.md#OBS-01": "020effdf642a17f61f704765bc6a1da8b8c0d95a842b1d72a04f52f6bf4cb59f",
+        ".dfd/domains/mensa/dod.md#UX-01": "10d8470fde429fc63cc5511d516f848924bb78d3d3823047c95006c9e20e05f2",
+        ".dfd/domains/mensa/dod.md#UX-02": "b5485d737f072e390ade92c78102f19e85c592d29817e09f3c10afd11a44c334",
+        ".dfd/domains/mensa/guardrails.md": "29ccca6ac33ff8a1e915f0d516175ae7db6fd953ac7486e9e5cc3edf21da5fff",
+        ".dfd/domains/mensa/lifecycle.json": "dac4b2f46211235089c5be62b2ba6b0fc3c48e5fdd01781e721ba7c346fee0a4",
+        ".dfd/features/001-ciclo-menu/design.json": "821d510dfeead858841aa82e5f80c4a637d8a85fa11e9e73ef8631afddba1c3c",
+        ".dfd/features/001-ciclo-menu/review-notes.md": "absent",
+        ".dfd/features/001-ciclo-menu/risk.json": "6c203e090e8f4d85bda70664c671a6eb030f11ac1f21777ea79cc55be619d954",
+        ".dfd/features/001-ciclo-menu/spec.md": "70b0cadf4df9aecf3882dddc28167dbec360500eb756530133ef2727e0aa9217",
+        ".dfd/guardrails.md": "50513bdbfc2467d653e65ce9a10aa5bb995d0059cd88815b5d351281c75a023d",
+        "context": "b52ea56bf6fb328dfff1cd93a28b1914d5509a8b882cbd63f0ca28260e597fa4",
+        "project-context": "5d8b22d96a9a1229aba0c836bd5457333f652f1b36b1417fc27035f120c34c24"
+      }
+    }
+  ],
+  "development": {
+    "design_fingerprint": "155d9111d15a920a974fe2ba6099d5084a6323225bc7a915499b5570f679e1b7",
+    "errors": [],
+    "gate": "ready-for-pre-release",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-pre-release",
+    "plan_hash": "8fd4b3af088ec48a2c4a01b760b9964aa7df3cbf597fc195e6802c930ca6e182"
+  },
+  "domain": "mensa",
+  "effective_phase": "release-reviewed",
+  "errors": [],
+  "gate": "approved",
+  "id": "001-ciclo-menu",
+  "kind": "feature",
+  "next": "rollout",
+  "phase": "release-reviewed",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "6dca8732bea27ddba8e3d5a6f40cdd90289f4eee4b2b0b75fe4f063b264dbcc3",
+        "note": "Release approvata: suite verde, rollout diretto con merge.",
+        "recorded_at": "2026-10-31T15:11:36.551058Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead",
+        "snapshot": {
+          ".dfd/features/001-ciclo-menu/evidence.json": "f61e4ebdeb09f44b92e24eec888275392e68c7ac3966a0a39ac9d26609d7a43f",
+          ".dfd/features/001-ciclo-menu/evidence/01-red-task-1.log": "ecf77a1a28fd76b71c1732bd248ff0cd76c493cfc6a5cccad6855a965b9c87e0",
+          ".dfd/features/001-ciclo-menu/evidence/02-green-task-1.log": "e6732cffd6634b008a90746140e99949d996b39b9336f9df112ab8d88c9d7007",
+          ".dfd/features/001-ciclo-menu/evidence/03-red-task-2.log": "2c4339ca355c8896d58babd1b27fbdf78805536786b066391d46271d4fa37c35",
+          ".dfd/features/001-ciclo-menu/evidence/04-green-task-2.log": "7c93b5547503d7b4ba46cd730af27cabe4c9a8081eb3378c4f94c2b826c8ef65",
+          ".dfd/features/001-ciclo-menu/evidence/05-red-task-3.log": "ec61966b270e2fa24aa8b98e46cb7a77bd2c73f74afbdfb03608ef86dd76a29b",
+          ".dfd/features/001-ciclo-menu/evidence/06-green-task-3.log": "41034810b5ad97ef7b7bfa851cfd40f7a7e2eb2a3877464029dfbdc9663e3763",
+          ".dfd/features/001-ciclo-menu/evidence/07-suite.log": "ead0b1164ffe1a18b8c1558230dc29e0f98ddad13560284b9b19f86f9e4ee0a4",
+          ".dfd/features/001-ciclo-menu/plan.json": "f70bb1dbac82fabfeaefc443f60cb57b9cb05b38bdeda5b0a809100372b0f6d9",
+          ".dfd/features/001-ciclo-menu/plan.md": "3153359a7ce57ba5cf5a82a2d834aa242723e145ada73553456701b9b3b2d3d7",
+          ".dfd/features/001-ciclo-menu/release-notes.md": "absent",
+          ".dfd/features/001-ciclo-menu/rollout.json": "09fcc6b07b90f82713fe033fbb18fa7d0d066d896f2b42fb042c93387c36bb1a",
+          ".dfd/features/001-ciclo-menu/rollout.md": "6f8a82a1a5e157b8ecb8adb1de7bf4133793a3c1e89581c0eb75e1563c10aea8",
+          "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+          "design": "155d9111d15a920a974fe2ba6099d5084a6323225bc7a915499b5570f679e1b7",
+          "design-decision": "d3b572cdb7ea83d57323aa8a9be7f1a3a8ae4ed80de24cd2fb519cd4868cceb4",
+          "mensa/ciclo.py": "cb44f3bd1ab78d56349068fbede9e027060f1db39d721b030d9889817747a297",
+          "tests/test_ciclo_calendario.py": "0e04d590b84674432150762e4169860cf6bae07cb88115e63fe523899ee6e9c0",
+          "tests/test_ciclo_etichette.py": "59f5359f9a1456c45d5574853d836b4204a21b3f0acc7671ddb828bf61b7f463",
+          "tests/test_ciclo_log.py": "b9f6632d91f3fa3b3103eb0cc6afae6400206b63afd9bc7950be3fcfffb125e4"
+        }
+      }
+    ],
+    "errors": [],
+    "gate": "approved",
+    "next": "rollout",
+    "pending_activation": []
+  },
+  "risk": "low",
+  "route": "light",
+  "schema_version": 1,
+  "scope": "Settimana del ciclo menu per i giorni scolastici e riconoscimento delle etichette settimana: nuovo modulo mensa/ciclo.py e test relativi",
+  "selective_review": true,
+  "setup": {
+    "domain": "mensa",
+    "errors": [],
+    "gate": "ready",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-assess",
+    "phase": "domain-setup"
+  },
+  "title": "Ciclo settimanale del menu"
+}
+# exit: 0

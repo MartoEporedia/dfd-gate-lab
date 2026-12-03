@@ -1,0 +1,13 @@
+$ ./ci.sh
+test_esclude_festivi (tests.test_calendario.GiorniScolasticiTest.test_esclude_festivi) ... ok
+test_esclude_weekend (tests.test_calendario.GiorniScolasticiTest.test_esclude_weekend) ... ok
+test_OBS_01 (tests.test_casi.CasiDiAccettazioneTest.test_OBS_01) ... ok
+test_UX_01 (tests.test_casi.CasiDiAccettazioneTest.test_UX_01) ... ok
+test_UX_02 (tests.test_casi.CasiDiAccettazioneTest.test_UX_02) ... ok
+test_ogni_criterio_applicabile_ha_i_suoi_casi (tests.test_casi.CasiDiAccettazioneTest.test_ogni_criterio_applicabile_ha_i_suoi_casi) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+# exit: 0

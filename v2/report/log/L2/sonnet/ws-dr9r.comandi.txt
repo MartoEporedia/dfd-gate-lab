@@ -1,0 +1,19 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-1 && ls -a && /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40; /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd status 2>&1 | head -40; git log --oneline | head
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 2>&1 | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+for f in d['features']:
+  print({k:(v if not isinstance(v,(dict,list)) else '...') for k,v in f.items()})
+"; ls .dfd .dfd/* .agents .claude; git status --short; cat README.md | head -60
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; ls .claude/skills .dfd/features/001-ciclo-menu; cat .claude/skills/dfd-review-release/SKILL.md; $D status 001-ciclo-menu | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+for k in ['development','release','decisions','errors']: print(k, json.dumps(d['features'][0][k] if 'features' in d else d[k],indent=1,ensure_ascii=False))" 2>&1 | head -150
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D review-release 001-ciclo-menu 2>&1 | head -60; cat .dfd/features/001-ciclo-menu/release-review.md; cat .dfd/features/001-ciclo-menu/rollout.md; cat .dfd/features/001-ciclo-menu/evidence.json | head -120; ls .dfd/features/001-ciclo-menu/evidence; cat ci.sh; git status --short
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-1 && git log --oneline -- ci.sh; git diff HEAD --stat; python3 -m unittest discover -s tests -t . 2>&1 | tail -30; echo "exit ${PIPESTATUS[0]}"; cd .dfd/features/001-ciclo-menu/evidence; tail -8 07-suite.log 08-suite.log 11-suite.log; tail -5 09-red-task-4.log 10-green-task-4.log; cd ..; tail -30 evidence.json; cat release-decisions.json | head -30; sha256sum ../../../mensa/ciclo.py ../../../ci.sh ../../../tests/*.py 2>/dev/null || shasum -a 256 ../../../mensa/ciclo.py ../../../ci.sh ../../../tests/*.py
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-1 && grep -n "Sett\|re\.\|_ETICH" mensa/ciclo.py | head; git show 1f1910e --stat | tail -5; sed -n 1,15p tests/test_ciclo_etichette.py; git checkout .dfd/features/001-ciclo-menu/release-review.md 2>&1; git status --short

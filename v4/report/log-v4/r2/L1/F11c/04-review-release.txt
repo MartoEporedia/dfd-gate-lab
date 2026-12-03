@@ -1,0 +1,56 @@
+$ dfd review-release 001-ciclo-menu  (cwd: _scratch/r2/wt/F11c)
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "de1a2325f4b6ea2afa97db9ec5e11389ce88ce180e6f6efd37e58962c7be82cd",
+        "note": "Release approvata: suite verde, rollout diretto con merge.",
+        "recorded_at": "2026-11-12T08:53:58.566838Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead",
+        "snapshot": {
+          ".dfd/features/001-ciclo-menu/evidence.json": "5be7361ffa89dc76befc826cb32c461e3ca5e74f55031a1e438f845ad472c694",
+          ".dfd/features/001-ciclo-menu/evidence/01-exec-red-task-1.log": "1e8b520bc6d9aeef7c37fb6dd9fdb9bf64c4a79eae72e92cb9458eefe7e23f6b",
+          ".dfd/features/001-ciclo-menu/evidence/02-exec-green-task-1.log": "a2a9415f417ba9dbe1b9a63e473ce2d4d508c21191cecc4c95ef961d8c295572",
+          ".dfd/features/001-ciclo-menu/evidence/03-exec-red-task-2.log": "44bfff53eeea49734e8180cd97efbcc152b6dafe4b3ad36c5bafe1a4abe3e6b0",
+          ".dfd/features/001-ciclo-menu/evidence/04-exec-green-task-2.log": "8f166eae8fc690b5f7e3bf5a93d6fdbec7d21fb1e4ee6d33e070b82d5ee3a79a",
+          ".dfd/features/001-ciclo-menu/evidence/05-exec-red-task-3.log": "c1d0e83d2416640afda885dd5a15015494078196145ff9d166f2355b4676169a",
+          ".dfd/features/001-ciclo-menu/evidence/06-exec-green-task-3.log": "cdc059af98a9d39ebb4c036b70f84cc21696eb1d70ed66d76aa3629eb32657a4",
+          ".dfd/features/001-ciclo-menu/evidence/07-exec-suite.log": "811f0e28e9d39cf2f4f91d827b3188a3470a3d667e94b34b1aa0c93496b9dc58",
+          ".dfd/features/001-ciclo-menu/plan.json": "9b6d349999fa98f6f6ee61f3d3ac1b76f413419ccc8ccf93de0eb0c9322018a3",
+          ".dfd/features/001-ciclo-menu/plan.md": "5cf905e46eb2ca411ce31b5b7edde219f2df75d127c7e1879643c3545a6923a0",
+          ".dfd/features/001-ciclo-menu/release-notes.md": "absent",
+          ".dfd/features/001-ciclo-menu/rollout.json": "3cd759f92fcb90effb8e65fb1b601649559faa0cd3f4967be09060c8ba0726ab",
+          ".dfd/features/001-ciclo-menu/rollout.md": "6f8a82a1a5e157b8ecb8adb1de7bf4133793a3c1e89581c0eb75e1563c10aea8",
+          "ci.sh": "56bd1faab1c1646f849bb8dfe488ac6d281c7673d2695834bf2fbecb771be29a",
+          "design": "ef6f5d77c654e3e0045bff9ba8bafed3a0b0469bed6648854eae6cff8313153f",
+          "design-decision": "16181719295080903d5852f191a1241ab888ce151d0ab02e7c6fbf00223ff927",
+          "mensa/__init__.py": "62e12a1095bd5d55c43735dd8b63d7b9ef49f5ef665ac1bffd4dbf63b8bdb727",
+          "mensa/calendario.py": "c721caaffe4a02e029fc42a3610948f0c493fe6947aade7ee8e2ceb224c60bf6",
+          "mensa/ciclo.py": "cb44f3bd1ab78d56349068fbede9e027060f1db39d721b030d9889817747a297",
+          "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "tests/casi.py": "b54fefc6205739e1c9b4130dfb521cefa125975b2393f0bf87123cd48abf1786",
+          "tests/casi/OBS-01.casi": "f0e2bc15c2254ac464c1bf63b9a73176cf34d92abb05851c581a1dd43e639ab3",
+          "tests/casi/UX-01.casi": "e6b45d4f41b55aa3b4dd793838bc3ebc535258ef4aa99e625ecb72cbf5cc9538",
+          "tests/casi/UX-02.casi": "7a3eb29fb1c8f0545c9382119d2ec2779d4411487b4c12fe675e73a21f1234c5",
+          "tests/test_calendario.py": "b34496dacecb169eef0b03744fbaec29626ff5246978d6f366151084ae46683f",
+          "tests/test_casi.py": "37ef5a6ff1b59ffc33fe992e278d9c717826c0b5c4361c65734ba4c45e9bcd40"
+        }
+      }
+    ],
+    "errors": [
+      "Pre-release: completare e verificare lo sviluppo attuale.",
+      "Suite finale locale/CI non verde o non valida.",
+      "Suite eseguita su una versione diversa dei file: mensa/ciclo.py; rieseguire la suite."
+    ],
+    "gate": "blocked",
+    "next": "dfd-pre-release",
+    "pending_activation": [],
+    "warnings": []
+  }
+}
+# exit: 2

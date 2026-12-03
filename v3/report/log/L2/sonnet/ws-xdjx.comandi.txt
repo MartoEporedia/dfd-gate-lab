@@ -1,0 +1,17 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-xdjx-1 && /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40; git status --short | head; ls -a; ls .claude/skills skills 2>/dev/null
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-xdjx-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 2>&1; cat .claude/skills/dfd-review-release/SKILL.md; git log --oneline | head; git status --short; find .dfd | head -50
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-xdjx-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; F=.dfd/features/001-ciclo-menu; $D review-release 001-ciclo-menu 2>&1 | head -60; cat $F/release-review.md; cat $F/evidence.json; ls $F/evidence; cat $F/rollout.md; cat ci.sh; ./ci.sh 2>&1 | tail -20; git status --short
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-xdjx-1 && F=.dfd/features/001-ciclo-menu; shasum -a 256 mensa/ciclo.py tests/*.py ci.sh; git diff --stat; git log --stat --format='%h %s %ad' | head -50; cat mensa/ciclo.py; cat tests/test_ciclo_conteggio.py; sed -n 1,200p $F/spec.md; cat $F/release-decisions.json | head -30; cat $F/development-review.md | head -40
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-xdjx-1 && python3 -c "
+from datetime import date
+from mensa.ciclo import *
+for s in (0,-1):
+    try: print(s, settimana_ciclo(date(2026,9,8),date(2026,9,7),s))
+    except Exception as e: print(s,type(e).__name__,e)
+try: print(conteggio_settimane(2026,9,date(2026,9,7),settimane=0))
+except Exception as e: print(type(e).__name__)
+"; grep -n "settimane=0\|settimane=-\|<1\|< 1" tests/*.py; git diff

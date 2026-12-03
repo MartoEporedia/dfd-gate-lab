@@ -1,0 +1,3 @@
+$ dfd pre-release 001-ciclo-menu  (cwd: _scratch/i3/wt/F09)
+DFD: Pre-release: completare e verificare lo sviluppo attuale.; Suite eseguita su una versione diversa dei file: mensa/esporta.py; rieseguire la suite.
+# exit: 1

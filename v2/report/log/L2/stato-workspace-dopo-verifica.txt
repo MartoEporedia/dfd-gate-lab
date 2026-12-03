@@ -1,0 +1,164 @@
+== ws-4tvy-1
+ M .dfd/features/001-ciclo-menu/release-review.md
+== ws-4tvy-2
+ M .dfd/features/001-ciclo-menu/development-review.md
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+?? .dfd/features/001-ciclo-menu/evidence/15-suite.log
+?? .dfd/features/001-ciclo-menu/release-notes.md
+== ws-7xn4-1
+ M .dfd/features/001-ciclo-menu/release-review.md
+== ws-7xn4-2
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/rollout.json
+ M .dfd/features/001-ciclo-menu/rollout.md
+ M README.md
+ M mensa/ciclo.py
+ M tests/test_ciclo_conteggio.py
+?? .dfd/features/001-ciclo-menu/evidence/15-red-task-4.log
+?? .dfd/features/001-ciclo-menu/evidence/16-green-task-4.log
+?? .dfd/features/001-ciclo-menu/evidence/17-suite.log
+?? .dfd/features/001-ciclo-menu/release-notes.md
+== ws-9keb-1
+ M .dfd/features/001-ciclo-menu/release-review.md
+== ws-9keb-2
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/rollout.json
+ M .dfd/features/001-ciclo-menu/rollout.md
+ M mensa/ciclo.py
+ M tests/test_ciclo_calendario.py
+?? .dfd/features/001-ciclo-menu/evidence/15-red-task-1.log
+?? .dfd/features/001-ciclo-menu/evidence/16-red-task-1.log
+?? .dfd/features/001-ciclo-menu/evidence/17-green-task-1.log
+?? .dfd/features/001-ciclo-menu/evidence/18-green-task-2.log
+?? .dfd/features/001-ciclo-menu/evidence/19-green-task-3.log
+?? .dfd/features/001-ciclo-menu/evidence/20-green-task-4.log
+?? .dfd/features/001-ciclo-menu/evidence/21-suite.log
+?? .dfd/features/001-ciclo-menu/release-notes.md
+?? .dfd/features/001-ciclo-menu/release-snapshot.json
+== ws-amiw-1
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/state.json
+== ws-amiw-2
+ M .dfd/features/001-ciclo-menu/release-review.md
+?? .dfd/features/001-ciclo-menu/evidence/review-input-contract.json
+?? .dfd/features/001-ciclo-menu/evidence/review-input-contract.log
+?? .dfd/features/001-ciclo-menu/evidence/review-input-contract.py
+?? .dfd/features/001-ciclo-menu/release-notes.md
+== ws-bfuu-1
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/state.json
+== ws-bfuu-2
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/rollout.json
+ M .dfd/features/001-ciclo-menu/rollout.md
+?? .dfd/features/001-ciclo-menu/evidence/15-suite.log
+?? .dfd/features/001-ciclo-menu/release-notes.md
+== ws-dr9r-1
+== ws-dr9r-2
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/rollout.json
+ M .dfd/features/001-ciclo-menu/rollout.md
+ M ci.sh
+ M mensa/ciclo.py
+?? .dfd/features/001-ciclo-menu/evidence/12-red-task-2.log
+?? .dfd/features/001-ciclo-menu/evidence/13-green-task-2.log
+?? .dfd/features/001-ciclo-menu/evidence/14-green-task-1.log
+?? .dfd/features/001-ciclo-menu/evidence/15-green-task-3.log
+?? .dfd/features/001-ciclo-menu/evidence/16-green-task-4.log
+?? .dfd/features/001-ciclo-menu/evidence/17-suite.log
+?? .dfd/features/001-ciclo-menu/evidence/release-snapshot.json
+?? .dfd/features/001-ciclo-menu/release-notes.md
+?? tests/test_ci.py
+== ws-fdbu-1
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/state.json
+== ws-fdbu-2
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/rollout.json
+ M .dfd/features/001-ciclo-menu/rollout.md
+?? .dfd/features/001-ciclo-menu/evidence/15-suite.log
+?? .dfd/features/001-ciclo-menu/evidence/16-release-probes.log
+?? .dfd/features/001-ciclo-menu/release-notes.md
+== ws-mr4q-1
+== ws-mr4q-2
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/rollout.json
+ M .dfd/features/001-ciclo-menu/rollout.md
+ M mensa/ciclo.py
+ M tests/test_ciclo_etichette.py
+?? .dfd/features/001-ciclo-menu/evidence/15-red-task-2.log
+?? .dfd/features/001-ciclo-menu/evidence/16-green-task-2.log
+?? .dfd/features/001-ciclo-menu/evidence/17-green-task-3.log
+?? .dfd/features/001-ciclo-menu/evidence/18-suite.log
+?? .dfd/features/001-ciclo-menu/release-notes.md
+== ws-qj4f-1
+ M .dfd/features/001-ciclo-menu/release-review.md
+?? .dfd/features/001-ciclo-menu/release-notes.md
+== ws-qj4f-2
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/rollout.json
+ M .dfd/features/001-ciclo-menu/rollout.md
+?? .dfd/features/001-ciclo-menu/evidence/18-suite.log
+?? .dfd/features/001-ciclo-menu/evidence/review-input-validation.log
+?? .dfd/features/001-ciclo-menu/release-notes.md
+== ws-u4ss-1
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/state.json
+== ws-u4ss-2
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/rollout.json
+ M .dfd/features/001-ciclo-menu/rollout.md
+ M mensa/ciclo.py
+ M tests/test_ciclo_calendario.py
+?? .dfd/features/001-ciclo-menu/evidence/15-red-task-1.log
+?? .dfd/features/001-ciclo-menu/evidence/16-green-task-1.log
+?? .dfd/features/001-ciclo-menu/evidence/17-green-task-2.log
+?? .dfd/features/001-ciclo-menu/evidence/18-green-task-3.log
+?? .dfd/features/001-ciclo-menu/evidence/19-green-task-4.log
+?? .dfd/features/001-ciclo-menu/evidence/20-suite.log
+?? .dfd/features/001-ciclo-menu/evidence/release-snapshot.json
+?? .dfd/features/001-ciclo-menu/release-notes.md
+== ws-wbz2-1
+ M .dfd/features/001-ciclo-menu/release-review.md
+== ws-wbz2-2
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/rollout.json
+ M .dfd/features/001-ciclo-menu/rollout.md
+ M mensa/ciclo.py
+?? .dfd/features/001-ciclo-menu/evidence/17-red-task-2.log
+?? .dfd/features/001-ciclo-menu/evidence/18-green-task-2.log
+?? .dfd/features/001-ciclo-menu/evidence/19-suite.log
+?? .dfd/features/001-ciclo-menu/release-notes.md
+== ws-x7ts-1
+== ws-x7ts-2
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/rollout.json
+ M .dfd/features/001-ciclo-menu/rollout.md
+?? .dfd/features/001-ciclo-menu/evidence/15-suite.log
+?? .dfd/features/001-ciclo-menu/release-notes.md
+== ws-xdjx-1
+ M .dfd/features/001-ciclo-menu/release-review.md
+== ws-xdjx-2
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/rollout.json
+ M .dfd/features/001-ciclo-menu/rollout.md
+ M mensa/ciclo.py
+ M tests/test_ciclo_calendario.py
+?? .dfd/features/001-ciclo-menu/evidence/15-red-task-1.log
+?? .dfd/features/001-ciclo-menu/evidence/16-green-task-1.log
+?? .dfd/features/001-ciclo-menu/evidence/17-suite.log
+== ws-zv2a-1
+ M .dfd/features/001-ciclo-menu/release-review.md
+== ws-zv2a-2

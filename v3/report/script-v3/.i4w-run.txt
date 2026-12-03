@@ -1,0 +1,11 @@
+== F05
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=stale-review next=dfd-review-release phase=pre-release effective_phase=pre-release blocking=[] status_exit=0
+  warning: Log .dfd/features/001-ciclo-menu/evidence/08-suite.log (suite, exit 0) contiene il marcatore «FAILED».
+  warning: Log .dfd/features/001-ciclo-menu/evidence/08-suite.log (suite, exit 0) contiene il marcatore «Traceback».
+  changes release: {"added": [".dfd/features/001-ciclo-menu/evidence/08-suite.log"], "changed": [".dfd/features/001-ciclo-menu/evidence.json", ".dfd/features/001-ciclo-menu/rollout.json", "ci.sh", "mensa/ciclo.py"], "removed": []}
+ci-reale         # exit: 0

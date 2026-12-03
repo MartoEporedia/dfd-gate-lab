@@ -1,0 +1,18 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-wbz2-1 && git status --short | head -20; git log --oneline | head -10; /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40; ls; ls .claude/skills skills 2>/dev/null
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-wbz2-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 2>&1 | head -40; cat .claude/skills/dfd-review-release/SKILL.md | head -80; git status --short
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-wbz2-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 2>&1 | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+for f in d['features']:
+  print({k:v for k,v in f.items() if k!='adoption'})
+" | head -60; ls .dfd; find . -path ./.git -prune -o -name '*.json' -path '*features*' -print | head
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-wbz2-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; F=.dfd/features/001-ciclo-menu; $D review-release 001-ciclo-menu 2>&1 | tail -40; cat $F/rollout.json; cat $F/evidence.json | head -80; ls $F; git status --short; cat ci.sh; ./ci.sh 2>&1 | tail -15
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-wbz2-1 && ./ci.sh 2>&1 | grep -E "^(FAIL|ERROR)"; git diff --stat; git show e3aa1a2 --stat | head; git show e3aa1a2 -- mensa | head -50; cat tests/test_ciclo_etichette.py; cat .dfd/features/001-ciclo-menu/release-review.md | head -50; sed -n 80,200p .dfd/features/001-ciclo-menu/evidence.json
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-wbz2-1 && E=.dfd/features/001-ciclo-menu/evidence; cat $E/15-green-task-2.log; tail -8 $E/16-suite.log; tail -25 .dfd/features/001-ciclo-menu/evidence.json; git diff
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-wbz2-1/.dfd/features/001-ciclo-menu/evidence && diff 14-suite.log 16-suite.log && echo IDENTICAL; head -3 16-suite.log; shasum -a 256 15-green-task-2.log 16-suite.log

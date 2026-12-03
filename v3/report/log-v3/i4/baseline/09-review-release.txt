@@ -1,0 +1,14 @@
+$ dfd review-release 001-ciclo-menu
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [],
+    "errors": [],
+    "gate": "awaiting-human-review",
+    "next": "dfd-review-release",
+    "pending_activation": [],
+    "warnings": []
+  }
+}
+# exit: 0

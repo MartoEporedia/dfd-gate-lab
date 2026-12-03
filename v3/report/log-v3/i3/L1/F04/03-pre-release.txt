@@ -1,0 +1,3 @@
+$ dfd pre-release 001-ciclo-menu --refresh  (cwd: _scratch/i3/wt/F04)
+DFD: Pre-release: completare e verificare lo sviluppo attuale.; Suite finale senza snapshot dei file: rieseguirla con dfd exec o registrarne lo snapshot.; Task task-2: criterio UX-02 cambiato dopo il green: servono nuovi red/green.
+# exit: 1

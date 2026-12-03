@@ -1,0 +1,135 @@
+$ dfd status 001-ciclo-menu  (cwd: _scratch/i5p/wt/F05)
+{
+  "adoption": {
+    "areas": {
+      "cost": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "culture": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "observability": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "process": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "reliability": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "security": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      }
+    },
+    "baseline_gaps": [],
+    "current_level": 0,
+    "next_steps": [],
+    "pilot": true,
+    "schema_version": 1,
+    "target_level": 2
+  },
+  "assessment_hash": "64625bf364013658093f67077e0393b6ccf1c45dbb3031eb44478a48c4cf7564",
+  "blocking": [],
+  "collaboration": null,
+  "created_at": "2026-10-31T07:24:27.786194Z",
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "f4bf38798cebcb3a233ea01a7be33522f72e3c7f727b43165f644105c7c2cf63",
+      "note": "Design approvato: ambito limitato a mensa/ciclo.py, percorso light.",
+      "recorded_at": "2026-10-31T07:24:27.864598Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    },
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "155d9111d15a920a974fe2ba6099d5084a6323225bc7a915499b5570f679e1b7",
+      "note": "Riconferma dopo l'aggiornamento della CLI (#5): design invariato",
+      "recorded_at": "2026-10-31T10:04:17.527792Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    }
+  ],
+  "development": {
+    "design_fingerprint": "155d9111d15a920a974fe2ba6099d5084a6323225bc7a915499b5570f679e1b7",
+    "errors": [],
+    "gate": "ready-for-pre-release",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-pre-release",
+    "plan_hash": "8fd4b3af088ec48a2c4a01b760b9964aa7df3cbf597fc195e6802c930ca6e182"
+  },
+  "domain": "mensa",
+  "effective_phase": "pre-release",
+  "errors": [],
+  "gate": "approved",
+  "id": "001-ciclo-menu",
+  "kind": "feature",
+  "next": "dfd-review-release",
+  "phase": "pre-release",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "24c3990619f80f65ecce5e59ff7e7d68c48dff7cd197c41b86020c1daf7bd36f",
+        "note": "Release approvata: suite verde, rollout diretto con merge.",
+        "recorded_at": "2026-10-31T07:24:35.061275Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      },
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "1661bc3db1ce2db3e3d7f7f21358d081b288aa88f3b6ec2dd76732fea8654231",
+        "note": "Riconferma dopo l'aggiornamento della CLI (#5)",
+        "recorded_at": "2026-10-31T10:04:17.755674Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [],
+    "gate": "stale-review",
+    "next": "dfd-review-release",
+    "pending_activation": []
+  },
+  "risk": "low",
+  "route": "light",
+  "schema_version": 1,
+  "scope": "Settimana del ciclo menu per i giorni scolastici e riconoscimento delle etichette settimana: nuovo modulo mensa/ciclo.py e test relativi",
+  "selective_review": true,
+  "setup": {
+    "domain": "mensa",
+    "errors": [],
+    "gate": "ready",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-assess",
+    "phase": "domain-setup"
+  },
+  "title": "Ciclo settimanale del menu"
+}
+# exit: 0

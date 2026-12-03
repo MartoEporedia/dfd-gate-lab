@@ -1,0 +1,3 @@
+$ dfd pre-release 001-ciclo-menu --refresh  (cwd: _scratch/i3/wt/F13)
+DFD: Pre-release: completare e verificare lo sviluppo attuale.; Task task-1: criterio UX-01 cambiato dopo il green: servono nuovi red/green.
+# exit: 1

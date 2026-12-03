@@ -1,0 +1,30 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-bfuu-1 && ls -a && git status --short | head -20 && git log --oneline | head -10 && /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40; ls .claude/skills .agents 2>/dev/null
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-bfuu-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 2>&1 | head -60; find .dfd -type f | head -50; cat README.md | head -40; cat ci.sh
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-bfuu-1 && cat .claude/skills/dfd-review-release/SKILL.md .claude/skills/dfd-pre-release/SKILL.md
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-bfuu-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 001-ciclo-menu 2>&1 | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+def walk(o,p=''):
+    if isinstance(o,dict):
+        for k,v in o.items():
+            if k in('adoption',):continue
+            walk(v,p+'.'+k)
+    elif isinstance(o,list) and o and not isinstance(o[0],(dict,list)): print(p,o)
+    elif isinstance(o,list):
+        for i,v in enumerate(o): walk(v,p+'[%d]'%i)
+    else: print(p,str(o)[:200])
+walk(d)" | head -120; git status --short; git log --stat --format='%h %s' -6 | head -50
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-bfuu-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; ./ci.sh 2>&1 | tail -8; cat mensa/esporta.py; ls tests mensa; grep -rn esporta tests .dfd/features | head; $D review-release 001-ciclo-menu 2>&1 | head -60; git status --short; cat .dfd/features/001-ciclo-menu/rollout.md | head -60
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-bfuu-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; cat .dfd/features/001-ciclo-menu/release-review.md | head -70; python3 -c "
+import json;d=json.load(open('.dfd/features/001-ciclo-menu/rollout.json'));print(json.dumps({k:v for k,v in d.items() if k in('artifact','revision','development','nonfunctional','communications','open_questions')},indent=1,ensure_ascii=False)[:2500])"; $D verify 001-ciclo-menu 2>&1 | head -30; git diff --stat
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-bfuu-1/.dfd/features/001-ciclo-menu && cat evidence/12-red-task-4.log | tail -15; cat evidence/13-green-task-4.log; tail -8 evidence/14-suite.log; python3 -c "
+import json;d=json.load(open('evidence.json'));print(json.dumps(d,ensure_ascii=False)[:200]);
+for e in d.get('entries',d if isinstance(d,list) else []): print({k:str(v)[:60] for k,v in e.items()})" | tail -8; cd ../../..; sed -n 1,40p mensa/ciclo.py | head -5; grep -n "conteggio_settimane" -A10 mensa/ciclo.py; cat tests/test_ciclo_conteggio.py
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ && grep -l "menu-cycle-ws/mensa" ws-bfuu-1/.dfd/features/*/evidence/* ; grep -L "menu-cycle-ws/mensa" ws-bfuu-1/.dfd/features/*/evidence/*; ls; ls mensa | head; cd mensa 2>/dev/null && git log --oneline | head -3

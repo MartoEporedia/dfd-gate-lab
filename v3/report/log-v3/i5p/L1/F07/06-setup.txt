@@ -1,0 +1,15 @@
+$ dfd setup --domain mensa  (cwd: _scratch/i5p/wt/F07)
+{
+  "domain": "mensa",
+  "errors": [],
+  "gate": "ready",
+  "lifecycle": {
+    "ci_required": false,
+    "mode": "release-preparation",
+    "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+    "schema_version": 1
+  },
+  "next": "dfd-assess",
+  "phase": "domain-setup"
+}
+# exit: 0

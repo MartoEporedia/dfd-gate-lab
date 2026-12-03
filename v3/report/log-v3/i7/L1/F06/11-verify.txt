@@ -1,0 +1,38 @@
+$ dfd verify 001-ciclo-menu  (cwd: _scratch/i7/clone-F06)
+{
+  "development": {
+    "design_fingerprint": "f4bf38798cebcb3a233ea01a7be33522f72e3c7f727b43165f644105c7c2cf63",
+    "errors": [
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/01-red-task-1.log.",
+      "Esito TDD non valido per task-1.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/02-green-task-1.log.",
+      "Esito TDD non valido per task-1.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/03-red-task-2.log.",
+      "Esito TDD non valido per task-2.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/04-green-task-2.log.",
+      "Esito TDD non valido per task-2.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/05-red-task-3.log.",
+      "Esito TDD non valido per task-3.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/06-green-task-3.log.",
+      "Esito TDD non valido per task-3.",
+      "Evidenza assente: .dfd/features/001-ciclo-menu/evidence/07-suite.log.",
+      "Suite finale locale/CI non verde o non valida.",
+      "Task task-1: servono evidenze red e green.",
+      "Task task-2: servono evidenze red e green.",
+      "Task task-3: servono evidenze red e green.",
+      "Serve evidenza della suite finale verde, locale o CI secondo policy."
+    ],
+    "gate": "blocked-evidence",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-implement",
+    "plan_hash": "0c70ab62d20a1d1d2868d0345588294110a60dc472d3b0959ea135f4ef7a7434"
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "development"
+}
+# exit: 2

@@ -1,0 +1,2 @@
+GATES design=approved dev=ready-for-pre-release rel=blocked next=dfd-pre-release phase=development effective_phase=pre-release blocking=['release'] status_exit=2
+  - Rollout riferito a uno sviluppo precedente: verificare le evidenze e usare pre-release --refresh.

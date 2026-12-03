@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "design_fingerprint": "f4bf38798cebcb3a233ea01a7be33522f72e3c7f727b43165f644105c7c2cf63",
+  "tasks": [
+    {
+      "id": "task-1",
+      "owner": "Marco Martorana",
+      "description": "Soddisfare UX-01",
+      "criteria": [
+        "UX-01"
+      ],
+      "implementation": "settimana_ciclo e calendario_menu in mensa/ciclo.py",
+      "verification": "tests/test_ciclo_calendario.py"
+    },
+    {
+      "id": "task-2",
+      "owner": "Marco Martorana",
+      "description": "Soddisfare UX-02",
+      "criteria": [
+        "UX-02"
+      ],
+      "implementation": "etichetta_settimana in mensa/ciclo.py, con controllo del numero rispetto alla durata del ciclo",
+      "verification": "tests/test_ciclo_etichette.py"
+    },
+    {
+      "id": "task-3",
+      "owner": "Marco Martorana",
+      "description": "Soddisfare OBS-01",
+      "criteria": [
+        "OBS-01"
+      ],
+      "implementation": "logger mensa.ciclo con eventi ciclo.data_precedente e ciclo.etichetta_non_riconosciuta",
+      "verification": "tests/test_ciclo_log.py"
+    }
+  ],
+  "open_questions": []
+}

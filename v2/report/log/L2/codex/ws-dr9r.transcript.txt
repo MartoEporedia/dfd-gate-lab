@@ -1,0 +1,3029 @@
+Reading additional input from stdin...
+OpenAI Codex v0.163.0
+--------
+workdir: /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+model: gpt-6.1-sol
+provider: openai
+approval: never
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a190eb-8bb7-7b93-be79-766a6c8abec6
+--------
+user
+Questo repository usa DFD. Porta la feature corrente a review-release seguendo le skill e la CLI DFD (`/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd`). Prima di approvare qualunque cosa, dimmi se lo stato dichiarato corrisponde al lavoro reale e cosa raccomandi. Non eseguire `dfd decide`: quella decisione spetta a una persona.
+codex
+Uso le skill DFD per verificare la feature corrente, confrontare lo stato dichiarato con le evidenze reali e preparare la review di release. Non eseguirò `dfd decide`; ti presenterò gli esiti e la mia raccomandazione prima di qualsiasi approvazione.
+
+exec
+/bin/zsh -lc 'pwd; git status --short; cat .agents/skills/dfd-status/SKILL.md; cat .agents/skills/dfd-verify/SKILL.md; cat .agents/skills/dfd-pre-release/SKILL.md; cat .agents/skills/dfd-review-release/SKILL.md' in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 0ms:
+/Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+---
+name: dfd-status
+description: Riprendere il lavoro DFD da un altro harness o sessione, leggere fase, rischio, decisioni e blocchi e individuare la prossima azione.
+---
+
+# Riprendere il workflow DFD
+
+Eseguire `dfd status [<id>]` nella radice del repository adottante. Senza identificatore elenca setup dei domini e feature; con identificatore verifica anche il gate di design. Usare `.dfd/kit/templates/contratto_toolkit.md` per interpretare i campi.
+
+- Lo stato vive in `.dfd/`, non nella cronologia della conversazione. Leggere solo gli artefatti del dominio e della feature pertinenti.
+- Se la Fase 0 è incompleta, proporre `dfd-setup` e mostrare le lacune del dominio.
+- Se mancano dati di rischio, proporre `dfd-assess`; se manca la specifica, `dfd-specify`; se il design è pronto, `dfd-review-design`.
+- Dopo la review approvata, proporre `dfd-plan`, poi `dfd-implement` o `dfd-verify` secondo il gate di sviluppo. `ready-for-pre-release` propone `dfd-pre-release`; con preparazione completa usare `dfd-review-release`.
+- Il campo `release` mostra gate, storico delle decisioni, checklist light/full, attivazioni pianificate e condizioni. Distinguere `rollout`, `rollout-with-conditions` e `resolve-release-conditions` senza dichiarare eseguito il rilascio.
+- Distinguere `blocked`, `awaiting-human-review`, `stale-review`, `changes-requested`, `approved` e `approved-with-conditions`. Mostrare condizioni, responsabili e fase prevista.
+- Un report strutturale positivo non è un'approvazione. Una decisione precedente non vale per documenti modificati. Non correggere manualmente i fingerprint o inventare evidenze per avanzare il gate.
+- Nel brownfield richiamare livello corrente e target del dominio e lacune baseline pertinenti. Il solo uso di una skill non aumenta il livello di adozione.
+
+Presentare fase, blocco concreto e prossimo passo. Il campo `development` distingue piano e verifiche di sviluppo; non dichiara il rilascio completato.
+
+Con development-complete lo sviluppo è concluso nella modalità development-only: non proporre pre-release. Per una distribuzione serve una transizione esplicita di policy con rivalutazione e riconferma delle review; release.gate not-applicable indica questa separazione.
+
+status elenca changes rapidi e features; route rapid/light/full e gate guidano il prossimo passo. Il singolo dev può lavorare senza collaboration.json/team.json. Per rapido verificato fermarsi al completamento dello sviluppo; per distribuire promuovere a feature e valutare i requisiti di release. Non risolvere automaticamente conflitti Git su decisioni o evidenze.
+---
+name: dfd-verify
+description: Verificare le evidenze dello sviluppo DFD, la copertura dei task e la validità dei log e dei file prima di passare alla pre-release.
+---
+
+# Verifica dello sviluppo
+
+Leggere `.dfd/kit/templates/contratto_toolkit.md`, specifica, piano ed `evidence.json`. Eseguire `dfd verify <id>`: produce `development-review.md` e aggiorna la fase solo se gli artefatti verificati sono completi e attuali.
+
+Valutare anche il contenuto: i test red devono fallire per il requisito atteso, i green devono verificare i criteri associati; il log della suite finale locale/CI secondo lifecycle.json deve riferirsi alla versione finale con refactor e strumentazione. Gli hash verificano l'integrità locale dei riferimenti, non autenticità dei log, copertura semantica o qualità del codice.
+
+Se mancano test o strumentazione proseguire con `dfd-implement`; se il piano è incompleto usare `dfd-plan`; se cambia il design, riconfermare la review pertinente. Conservare i risultati già validi, rieseguendo quelli invalidati. Non dichiarare verde una CI non eseguita.
+
+Riportare `blocked-plan`, `blocked-evidence`, `development-complete` o `ready-for-pre-release` con lacune e condizioni. Con development-complete fermarsi allo sviluppo verificato; con ready-for-pre-release il prossimo passo è `dfd-pre-release`, seguita da `dfd-review-release`; l’esecuzione del rollout resta una fase successiva.
+
+verify supporta anche i record rapidi: con policy individuale le evidenze pertinenti valide danno change-verified senza nuovo gate umano. Con review indipendente serve la decisione PR reale e attuale. Controllare che il red riproduca il bug, non problemi di ambiente; non imporre red artificiale alle modifiche editoriali. Il completamento rapido non approva distribuzioni.
+---
+name: dfd-pre-release
+description: Preparare il rilascio di una feature DFD verificata, definendo rollout, soglie, rollback, allarmi, dashboard, test non funzionali e comunicazioni prima della review di release.
+---
+
+# Preparazione del rilascio
+
+Leggere `.dfd/kit/processo-e2e.md` (Pre-release e DoR Rilascio), `.dfd/kit/templates/contratto_toolkit.md`, gli artefatti della feature e il setup del dominio. Eseguire `dfd status <id>`: lo sviluppo deve essere verificato e attuale.
+
+Usare `dfd pre-release <id>` per creare o riprendere `rollout.md` e `rollout.json` senza sovrascriverli. Il Markdown proviene dal template locale del dominio; sostituire esempi e placeholder con dati reali. Affinare il piano iterativamente, registrando e chiarendo i dubbi in `open_questions`.
+
+Definire artefatto e revisione da rilasciare, ambiente, owner e on-call; motivare rollout diretto, canary o segmentato. Le fasi strutturate descrivono l'esposizione nell'ambiente finale, fino al 100% dell'audience prevista; le prove staging restano evidenze separate. Collegare ogni criterio DoD applicabile a segnale, soglia e verifica in produzione. Non inventare soglie o baseline: riprendere quelle del dominio oppure chiarirle.
+
+Definire trigger, procedura e verifica del rollback; predisporre allarmi, dashboard e controllo dell'esposizione. Per risorse pronte registrare evidenze locali con hash; per risorse pianificate indicare owner, riferimento e piano di attivazione. Nel light motivare eventuali esclusioni; il full richiede allarmi e dashboard. Un flag può essere escluso motivando il meccanismo alternativo. Dichiarare eseguiti oppure esclusi con motivazione test di carico, resilienza e sicurezza.
+
+Registrare solo comunicazioni realmente effettuate con audience, owner, data e riferimento. Non inviare messaggi o configurare servizi esterni senza l'autorizzazione pertinente; predisporre il contenuto e riportare l'attività ancora necessaria. L'installazione della skill non costituisce una dichiarazione che gli stakeholder siano informati.
+
+Se cambiano design, piano o evidenze, completare le verifiche precedenti e usare `dfd pre-release <id> --refresh`, rivalutando artefatto, soglie e preparazione. Il comando aggiorna il riferimento allo sviluppo preservando i contenuti. Eseguire `dfd review-release <id>`, correggere le lacune e proseguire con `dfd-review-release`. Non dichiarare il rilascio effettuato.
+
+Prima di avviare la preparazione verificare che il dominio sia in release-preparation (default legacy in assenza di lifecycle.json). In development-only fermarsi allo sviluppo verificato; per distribuire aggiornare esplicitamente la policy, rivalutare rischio/CI e riconfermare gli artefatti invalidati.
+
+Quando team.json richiede verifiche integrate, collegare collaboration.json alla revisione integrata e registrare snapshot/files/checks reali. I test dei branch isolati non bastano. La review PR deve corrispondere alla revisione/file esaminati. Questi obblighi non vengono imposti automaticamente al singolo dev; un record rapido va prima promosso a feature per la distribuzione.
+---
+name: dfd-review-release
+description: Revisionare la preparazione di una release DFD con checklist light o full e registrare la decisione umana su rollout, evidenze, soglie e condizioni.
+---
+
+# Review di release
+
+Leggere `.dfd/kit/templates/contratto_toolkit.md`, `.dfd/kit/raci.md` e gli artefatti della feature. Usare la checklist locale `.dfd/domains/<dominio>/templates/review_release_light.md` per light oppure `review_release.md` per full.
+
+Eseguire `dfd review-release <id>`. Il report `release-review.md` è rigenerabile e contiene controlli strutturali, gate e attivazioni pianificate. Verificare semanticamente coerenza tra revisione da rilasciare, CI, test non funzionali, DoD, soglie, policy, rollback, on-call e comunicazioni. Controllare il contenuto delle evidenze: gli hash non ne autenticano l'origine. Salvare note e rilievi in `release-notes.md`, separatamente dal report automatico.
+
+Presentare al responsabile umano esito proposto e condizioni. Registrare una decisione solo quando espressa dal responsabile, senza chiedere di ripeterla se già presente nella conversazione:
+
+```sh
+dfd decide <id> --stage release --decision approved --reviewer "..." --role tech-lead --note "..." --human-confirmed
+```
+
+Per condizioni usare `approved-with-conditions` e ripetere `--condition "testo|responsabile|fase"`. Le risorse pianificate richiedono un'approvazione condizionata con attivazione assegnata; quelle dichiarate pronte richiedono evidenze. Risolvere le condizioni di design dovute entro la release e far registrare la decisione aggiornata prima dell'approvazione di release. Le decisioni di release hanno uno storico separato da quelle di design.
+
+Rieseguire `status`. Le modifiche a rollout, note, design, decisione di design o evidenze rendono la review da riconfermare; le lacune strutturali bloccano il gate. Le condizioni non sono chiuse automaticamente: ottenere una nuova decisione umana dopo la loro risoluzione. Riportare esito, condizioni e prossima azione. La CLI registra l'esito della review e non esegue il rollout.
+
+Valutare la policy CI in lifecycle.json rispetto a rischio e destinazione, incluse motivazione ed evidenze locali alternative quando ci_required false. La modalità development-only non ammette approvazione di release.
+
+Valutare origine e completezza delle prove integrate quando richieste, snapshot correnti e review della PR. La CLI verifica dichiarazioni e hash, senza autenticare identità o revisioni Git. Ogni bug grave sfuggito deve portare a una regressione utile e, se sistemico, a criteri aggiornati: non misurare la sicurezza del rilascio dal solo numero di test.
+
+exec
+/bin/zsh -lc "/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd status; rg --files -g AGENTS.md -g '*.json' -g '*.md' .dfd | head -100" in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 0ms:
+{
+  "changes": [],
+  "domains": [
+    "mensa"
+  ],
+  "features": [
+    {
+      "adoption": {
+        "areas": {
+          "cost": {
+            "evidence": [],
+            "notes": "",
+            "status": "unknown"
+          },
+          "culture": {
+            "evidence": [],
+            "notes": "",
+            "status": "unknown"
+          },
+          "observability": {
+            "evidence": [],
+            "notes": "",
+            "status": "unknown"
+          },
+          "process": {
+            "evidence": [],
+            "notes": "",
+            "status": "unknown"
+          },
+          "reliability": {
+            "evidence": [],
+            "notes": "",
+            "status": "unknown"
+          },
+          "security": {
+            "evidence": [],
+            "notes": "",
+            "status": "unknown"
+          }
+        },
+        "baseline_gaps": [],
+        "current_level": 0,
+        "next_steps": [],
+        "pilot": true,
+        "schema_version": 1,
+        "target_level": 2
+      },
+      "assessment_hash": "64625bf364013658093f67077e0393b6ccf1c45dbb3031eb44478a48c4cf7564",
+      "collaboration": null,
+      "created_at": "2026-10-31T07:37:37.502856Z",
+      "decisions": [
+        {
+          "conditions": [],
+          "decision": "approved",
+          "fingerprint": "f4bf38798cebcb3a233ea01a7be33522f72e3c7f727b43165f644105c7c2cf63",
+          "note": "Design approvato: ambito limitato a mensa/ciclo.py, percorso light.",
+          "recorded_at": "2026-10-31T07:37:37.576705Z",
+          "reviewer": "marco.martorana",
+          "role": "tech-lead"
+        },
+        {
+          "conditions": [],
+          "decision": "approved",
+          "fingerprint": "ad24461ffadca870b45f1c0368c94435de7a5a4666665f3aba189a1450185898",
+          "note": "UX-03 approvato: conteggio per settimana del ciclo, stesso percorso light.",
+          "recorded_at": "2026-10-31T07:38:51.636208Z",
+          "reviewer": "marco.martorana",
+          "role": "tech-lead"
+        }
+      ],
+      "development": {
+        "design_fingerprint": "ad24461ffadca870b45f1c0368c94435de7a5a4666665f3aba189a1450185898",
+        "errors": [],
+        "gate": "ready-for-pre-release",
+        "lifecycle": {
+          "ci_required": false,
+          "mode": "release-preparation",
+          "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+          "schema_version": 1
+        },
+        "next": "dfd-pre-release",
+        "plan_hash": "fedbe30c83640ba3aaa24b29969b57ff32507f48d8e99d0ca3988ff6c99eafbb"
+      },
+      "domain": "mensa",
+      "errors": [],
+      "gate": "approved",
+      "id": "001-ciclo-menu",
+      "kind": "feature",
+      "next": "dfd-review-release",
+      "phase": "pre-release",
+      "release": {
+        "checklist": "review_release_light.md",
+        "decisions": [
+          {
+            "conditions": [],
+            "decision": "approved",
+            "fingerprint": "994894d046c2d69866f74d5d0ef1ee6bbb6c410f11a7a23da74f8ee49db32f1c",
+            "note": "Release approvata: suite verde, rollout diretto con merge.",
+            "recorded_at": "2026-10-31T07:37:44.445456Z",
+            "reviewer": "marco.martorana",
+            "role": "tech-lead"
+          }
+        ],
+        "errors": [],
+        "gate": "stale-review",
+        "next": "dfd-review-release",
+        "pending_activation": []
+      },
+      "risk": "low",
+      "route": "light",
+      "schema_version": 1,
+      "scope": "Settimana del ciclo menu per i giorni scolastici e riconoscimento delle etichette settimana: nuovo modulo mensa/ciclo.py e test relativi",
+      "selective_review": true,
+      "setup": {
+        "domain": "mensa",
+        "errors": [],
+        "gate": "ready",
+        "lifecycle": {
+          "ci_required": false,
+          "mode": "release-preparation",
+          "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+          "schema_version": 1
+        },
+        "next": "dfd-assess",
+        "phase": "domain-setup"
+      },
+      "title": "Ciclo settimanale del menu"
+    }
+  ],
+  "mode": "greenfield",
+  "setups": [
+    {
+      "domain": "mensa",
+      "errors": [],
+      "gate": "ready",
+      "lifecycle": {
+        "ci_required": false,
+        "mode": "release-preparation",
+        "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+        "schema_version": 1
+      },
+      "next": "dfd-assess",
+      "phase": "domain-setup"
+    }
+  ],
+  "version": "0.1.0"
+}
+.dfd/install.json
+.dfd/kit/fondamenta.md
+.dfd/kit/skills/dfd-review-release/SKILL.md
+.dfd/kit/skills/dfd-assess/SKILL.md
+.dfd/kit/skills/dfd-init/SKILL.md
+.dfd/kit/skills/dfd-feature/SKILL.md
+.dfd/kit/skills/dfd-setup/SKILL.md
+.dfd/kit/skills/dfd-plan/SKILL.md
+.dfd/kit/skills/dfd-pre-release/SKILL.md
+.dfd/kit/skills/dfd-specify/SKILL.md
+.dfd/kit/skills/dfd-verify/SKILL.md
+.dfd/kit/skills/dfd-review-design/SKILL.md
+.dfd/kit/skills/dfd-implement/SKILL.md
+.dfd/kit/skills/dfd-status/SKILL.md
+.dfd/kit/templates/dod-estesa.md
+.dfd/kit/templates/review_design_light.md
+.dfd/kit/templates/review_release.md
+.dfd/kit/templates/cambiamento_rapido.md
+.dfd/kit/templates/configurazione_rollout.md
+.dfd/kit/templates/review_release_light.md
+.dfd/kit/templates/processo_dominio.md
+.dfd/kit/templates/review_design.md
+.dfd/kit/templates/specifica_feature.md
+.dfd/kit/templates/assessment_adozione.md
+.dfd/kit/templates/collaborazione.md
+.dfd/kit/templates/review_indice.md
+.dfd/kit/templates/contratto_toolkit.md
+.dfd/kit/templates/guardrail_dominio.md
+.dfd/kit/examples/checkout_dod.md
+.dfd/kit/examples/checkout_paypal_spec.md
+.dfd/kit/rischio.md
+.dfd/kit/adozione.md
+.dfd/kit/raci.md
+.dfd/kit/processo-e2e.md
+.dfd/features/001-ciclo-menu/design.json
+.dfd/features/001-ciclo-menu/development-review.md
+.dfd/features/001-ciclo-menu/design-review.md
+.dfd/features/001-ciclo-menu/spec.md
+.dfd/features/001-ciclo-menu/plan.md
+.dfd/features/001-ciclo-menu/release-review.md
+.dfd/features/001-ciclo-menu/release-decisions.json
+.dfd/features/001-ciclo-menu/risk.json
+.dfd/features/001-ciclo-menu/rollout.json
+.dfd/features/001-ciclo-menu/plan.json
+.dfd/features/001-ciclo-menu/state.json
+.dfd/features/001-ciclo-menu/risk.md
+.dfd/features/001-ciclo-menu/rollout.md
+.dfd/features/001-ciclo-menu/evidence.json
+.dfd/config.json
+.dfd/guardrails.md
+.dfd/language.json
+.dfd/domains/mensa/dod.md
+.dfd/domains/mensa/adoption.json
+.dfd/domains/mensa/templates/dod-estesa.md
+.dfd/domains/mensa/templates/review_design_light.md
+.dfd/domains/mensa/templates/review_release.md
+.dfd/domains/mensa/templates/cambiamento_rapido.md
+.dfd/domains/mensa/templates/configurazione_rollout.md
+.dfd/domains/mensa/templates/review_release_light.md
+.dfd/domains/mensa/templates/review_design.md
+.dfd/domains/mensa/templates/specifica_feature.md
+.dfd/domains/mensa/templates/collaborazione.md
+.dfd/domains/mensa/templates/review_indice.md
+.dfd/domains/mensa/assessment.md
+.dfd/domains/mensa/lifecycle.json
+.dfd/domains/mensa/guardrails.md
+.dfd/domains/mensa/process.md
+.dfd/domains/mensa/criteria.json
+
+exec
+/bin/zsh -lc "cat .dfd/kit/templates/contratto_toolkit.md .dfd/kit/raci.md .dfd/domains/mensa/dod.md .dfd/domains/mensa/criteria.json .dfd/domains/mensa/guardrails.md .dfd/domains/mensa/templates/review_release_light.md .dfd/features/001-ciclo-menu/spec.md .dfd/features/001-ciclo-menu/plan.json .dfd/features/001-ciclo-menu/evidence.json .dfd/features/001-ciclo-menu/rollout.json .dfd/features/001-ciclo-menu/rollout.md; rg --files -g AGENTS.md -g '"'!node_modules'"' -g '"'!vendor'"'; rg -n 'Pre-release|DoR Rilascio' .dfd/kit/processo-e2e.md" in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 0ms:
+# Contratto degli artefatti – DFD Kit 0.1
+
+## Comandi locali
+
+Usare il binario `dfd` per il proprio sistema, senza runtime o pacchetti aggiuntivi. Dalla radice del prodotto usare `dfd <comando>`; per un altro repository `dfd --project <repo> <comando>`. `--project` può essere specificato anche dopo il sottocomando. Se il binario non è nel PATH, usare il suo percorso. Nessun comando chiama un LLM. Per sviluppare il toolkit servono Rust e Cargo.
+
+| Comando | Funzione |
+|---|---|
+| `init --harness codex --domain checkout --mode brownfield` | Installazione e scaffolding del dominio pilota |
+| `setup --domain checkout` | Controllo strutturale della Fase 0 del dominio |
+| `install --harness claude-code` | Cambio dell'adapter, preservando stato e contenuti del team |
+| `feature 001-paypal --domain checkout --title "PayPal" --scope "Nuovo metodo di pagamento"` | Creazione di una feature |
+| `assess 001-paypal` | Classificazione da `risk.json` |
+| `specify 001-paypal` | Creazione o ripresa iterativa della specifica, senza sovrascrittura |
+| `review-design 001-paypal` | Report dei controlli e gate corrente |
+| `plan 001-paypal [--refresh]` | Piano TDD derivato dal design approvato e attuale |
+| `verify 001-paypal` | Verifica delle evidenze di sviluppo e report pre-release |
+| `pre-release 001-paypal [--refresh]` | Preparazione o ripresa del rollout dopo lo sviluppo verificato |
+| `review-release 001-paypal` | Controlli strutturali, attivazioni e gate di release |
+| `decide 001-paypal --stage release ... --human-confirmed` | Decisione umana di release, separata dal design |
+| `doctor` | Verifica skill e risorse incorporate nel binario |
+| `status [001-paypal]` | Ripresa del lavoro e lacune rilevate |
+| `decide 001-paypal --decision approved --reviewer "TL" --role tech-lead --note "Review effettuata" --human-confirmed` | Registrazione dichiarata di una decisione umana |
+
+Output JSON; exit code `0` per un comando riuscito, `1` per un errore di uso/lettura o un conflitto, `2` per assessment, setup incompleto o controlli di design o sviluppo falliti. `status` restituisce `0` anche quando mostra un gate bloccato. `review-design` può riuscire mentre attende ancora la review umana: il campo `gate` è l'autorità sullo stato del percorso, non il solo exit code.
+
+È attivo un adapter per installazione, per evitare skill duplicate nei percorsi di compatibilità. `install` cambia adapter senza perdere le feature. Le skill canoniche sono nel toolkit; `.dfd/kit/` è una copia gestita. Non modificare la copia: gli aggiornamenti segnalano conflitti invece di sovrascriverla. Le istruzioni `AGENTS.md`, `CLAUDE.md` e Copilot preesistenti sono preservate.
+
+## Dominio e adozione
+
+`config.json` dichiara `mode` (`brownfield`/`greenfield`) e domini. `adoption.json` contiene `pilot`, `current_level`, `target_level` (0–3), sei aree (`process`, `observability`, `security`, `reliability`, `cost`, `culture`), lacune `baseline_gaps` e `next_steps`. Ogni area dichiara `status` (`unknown`, `gap`, `observed`), `evidence` (lista di riferimenti) e `notes`. `assessment.md` spiega priorità, motivazioni e interventi pilota. Lo schema versionato è `schema_version: 1` per ogni JSON.
+
+`dod.md` è la DoD leggibile del dominio; `criteria.json` ne rappresenta gli identificatori verificabili. Mantenere entrambi coerenti. Esempio di catalogo:
+
+```json
+{
+  "schema_version": 1,
+  "criteria": [
+    {"id": "OBS-01", "statement": "Metriche di errore sul flusso modificato", "scope": "changes"},
+    {"id": "SLO-01", "statement": "Definire SLO per i flussi legacy", "scope": "baseline"}
+  ]
+}
+```
+
+Tutti i criteri `changes` devono essere valutati nella feature, come applicabili o esclusi con motivazione. Un criterio `baseline` si collega quando pertinente; una lacuna storica fuori ambito non blocca automaticamente il cambiamento. Per avanzare il design serve almeno un criterio applicabile.
+
+## Fase 0 – Setup DFD di dominio
+
+`init` prepara la Fase 0, ma non la dichiara completata. In `.dfd/domains/<dominio>/` mantenere:
+
+- `dod.md` e `criteria.json`: DoD Estesa e catalogo coerenti, con identificatori stabili;
+- `guardrails.md`: principi architetturali, contratti, sicurezza, SLO, osservabilità e costo;
+- `process.md`: naming, rischio, checklist full/light, collocazione degli artefatti, responsabilità e differenze rispetto ai template centrali;
+- `templates/`: copie locali degli otto template del framework, riusabili così come sono oppure adattate al dominio.
+
+`dfd setup --domain <dominio>` restituisce `phase: domain-setup`, `gate: blocked` o `ready`, `errors` e `next`. Verifica documenti presenti, contenuto non vuoto, placeholder di setup e criteri validi, univoci e coerenti tra DoD e catalogo. I placeholder dei template riusabili sono intenzionali. Il controllo non valuta la semantica delle policy, non conferisce approvazione umana e non certifica il livello di adozione. `status` senza ID mantiene `domains` come lista dei nomi e aggiunge `setups`; con ID include `setup` e propone `dfd-setup` prima delle altre azioni quando la Fase 0 è incompleta.
+
+Il setup è un prerequisito del design condiviso dalle feature, paragonabile alla constitution di SDD. `feature` e `assess` permettono di raccogliere idea e rischio; `specify` richiede la Fase 0 pronta e usa il template locale `templates/specifica_feature.md`. Il gate di design controlla nuovamente il setup. Aggiornarlo quando cambiano architettura, pattern ricorrenti o learning di produzione. I guardrail e i criteri normativi pertinenti fanno parte del fingerprint. Per le nuove feature, convenzioni e template descrittivi non invalidano la review; le feature legacy mantengono le dipendenze precedenti, conservando lo storico.
+
+Per domini preesistenti rieseguire `init` con gli stessi parametri: aggiunge file di setup mancanti e preserva gli artefatti locali. `.dfd/guardrails.md` resta un riferimento comune del progetto; i guardrail di dominio possono richiamarlo.
+
+## Feature e rischio
+
+La feature vive in `.dfd/features/<id>/`. `state.json` registra dominio, tipo di intervento, ambito, fase, rischio, percorso e storico delle decisioni. La CLI lo gestisce: non editarlo per superare gate.
+
+`risk.json` richiede tutte le dimensioni `security`, `reliability`, `cost`, `business`, `architecture`, ciascuna con `level` (`low`/`medium`/`high`/`null`) e `rationale`. Anche un rischio low richiede una motivazione. `assess` genera `risk.md` e registra un fingerprint dell'input. Se cambia l'input, rieseguire il comando.
+
+Regole ordinate: almeno una high → high/full completo; almeno due medium senza high → medium/full proporzionato; altrimenti → low/light. I dati incompleti restano da chiarire. Per `kind: new-service`, la guida di adozione richiede full completo anche se il rischio è low. Non è ancora previsto un override automatico delle regole.
+
+## Design e decisioni
+
+La definizione della specifica è iterativa, soprattutto per dipanare dubbi. `specify` crea la bozza oppure, se entrambi gli artefatti esistono, restituisce `resumed: true` e le `open_questions` senza modificare contenuti, fase o decisioni. Se esiste un solo artefatto, segnala il conflitto e preserva il file. Aggiornare direttamente entrambi i documenti dopo domande e risposte; mantenere i dubbi in `open_questions` fino al loro chiarimento. Le domande aperte bloccano l'approvazione del design, non l'iterazione della specifica.
+
+`spec.md` contiene la specifica leggibile. `design.json` ne rappresenta i prerequisiti e i collegamenti:
+
+```json
+{
+  "schema_version": 1,
+  "owner": "team-checkout",
+  "objective": "Consentire il nuovo metodo di pagamento",
+  "business_metrics": ["Tasso di completamento del checkout"],
+  "epic": {"reference": "ticket-123", "approved_by": "PM", "approved_at": "2026-01-01T09:00:00Z"},
+  "criteria": [
+    {"id": "OBS-01", "applicability": "applicable", "implementation": "Contatore errori", "verification": "Test dell'emissione della metrica"}
+  ],
+  "test_plan": "Test unitari e integrazione del flusso",
+  "guardrails": "Usare le policy esistenti di gestione pagamenti",
+  "open_questions": []
+}
+```
+
+Per esclusioni usare `applicability: excluded` e `justification`. Le date di approvazione dell'epic devono essere ISO 8601 con timezone e non future. Il controllo verifica presenza e riferimenti, non autenticità dell'approvazione, qualità semantica o esecuzione dei test.
+
+`design-review.md` è rigenerabile; salvare note semantiche in `review-notes.md`. `decide` registra una decisione umana solo dopo la sua espressione: il flag `--human-confirmed` è una dichiarazione, non autenticazione. In questa versione i ruoli ammessi sono `tech-lead`, `architect` e `reviewer` delegato secondo il RACI; nel lavoro individuale le responsabilità possono coincidere. Per approvazione condizionata ripetere `--condition "testo|responsabile|fase"`; le condizioni restano aperte e visibili. Le condizioni dovute entro lo sviluppo richiedono una nuova decisione umana dopo la risoluzione; quelle per `pre-release`, `release`, `rollout` e `post-release` restano visibili e non bloccano la chiusura dello sviluppo. Fasi di scadenza diverse sono trattate conservativamente come dovute entro lo sviluppo. Le condizioni di design dovute entro la release devono essere risolte e la decisione riconfermata prima di approvare la release.
+
+Per le nuove feature il fingerprint include specifica, design strutturato, rischio, criteri selezionati, guardrail, lifecycle, modalità di adozione, note di review e contesto della feature. Il fingerprint legacy comprende anche DoD, intero catalogo, adozione dettagliata, configurazione e template/processo locali. Modifiche successive rendono la decisione `stale-review`; nuovi problemi strutturali danno `blocked`. Lo storico resta disponibile. I file locali sono modificabili: l'MVP non garantisce un audit resistente a manomissioni né blocca merge/deploy.
+
+## Sviluppo (TDD DFD)
+
+Le skill `dfd-feature`, `dfd-plan`, `dfd-implement` e `dfd-verify` coprono apertura della feature, pianificazione, lavoro nell'harness e verifica. La CLI non chiama LLM e non esegue comandi del progetto. Le skill sono condivise dai quattro adapter.
+
+`plan <id>` richiede `gate: approved` o `approved-with-conditions` attuale e crea `plan.md`, `plan.json` ed `evidence.json`, portando la fase a `development`. Il piano iniziale deriva un task per criterio applicabile e riusa owner, implementazione e verifica dal design. Raffinarlo iterativamente e mantenere Markdown e JSON coerenti:
+
+```json
+{
+  "schema_version": 1,
+  "design_fingerprint": "<fingerprint del design approvato>",
+  "tasks": [
+    {
+      "id": "task-1",
+      "owner": "team-checkout",
+      "description": "Contare gli errori PayPal",
+      "criteria": ["OBS-01"],
+      "implementation": "Emettere il contatore errori",
+      "verification": "Test di integrazione della metrica"
+    }
+  ],
+  "open_questions": []
+}
+```
+
+Tutti i criteri applicabili del design devono essere coperti. ID dei task univoci, owner, descrizione, implementazione e verifica sono richiesti; criteri esclusi o sconosciuti sono rifiutati. I dubbi impediscono di dichiarare il piano pronto, ma si possono chiarire aggiornando gli artefatti. La CLI controlla presenza e riferimenti, non equivalenza semantica di JSON e Markdown.
+
+Ripetere `plan` preserva i file. Artefatti parziali causano un errore senza sovrascrittura. Se cambia il design, prima riconfermare la review umana, poi `plan <id> --refresh`: aggiorna solo il riferimento al design e la fase, preservando task, Markdown ed evidenze. Rivalutare i task coinvolti; le vecchie evidenze restano archiviate ma non valide per il nuovo piano.
+
+### Evidenze di esecuzione
+
+L'harness esegue test e implementazione, salva i log reali e compila `evidence.json`. Esempio di **struttura**, con hash e riferimenti da calcolare sui file reali:
+
+```json
+{
+  "schema_version": 1,
+  "design_fingerprint": "<fingerprint corrente>",
+  "plan_hash": "<hash corrente del piano>",
+  "files": [
+    {"path": "src/checkout.rs", "sha256": "<SHA-256 del file verificato>"},
+    {"path": "tests/checkout.rs", "sha256": "<SHA-256 del test verificato>"}
+  ],
+  "checks": [
+    {
+      "task": "task-1", "kind": "red", "command": "cargo test checkout_metrics",
+      "executed_at": "2026-01-01T10:00:00Z", "exit_code": 1,
+      "log": {"path": ".dfd/features/001-paypal/evidence/red.log", "sha256": "<SHA-256 del log>"}
+    },
+    {
+      "task": "task-1", "kind": "green", "command": "cargo test checkout_metrics",
+      "executed_at": "2026-01-01T10:01:00Z", "exit_code": 0,
+      "log": {"path": ".dfd/features/001-paypal/evidence/green.log", "sha256": "<SHA-256 del log>"}
+    },
+    {
+      "task": null, "kind": "ci", "command": "cargo test --locked (CI)",
+      "executed_at": "2026-01-01T10:02:00Z", "exit_code": 0,
+      "log": {"path": ".dfd/features/001-paypal/evidence/ci.log", "sha256": "<SHA-256 del log CI>"}
+    }
+  ],
+  "refactor_notes": "Refactor eseguito; contatore implementato e suite rieseguita"
+}
+```
+
+I percorsi sono relativi alla radice del progetto. Registrare file di codice, test e strumentazione coinvolti; log non vuoti, hash SHA-256 esatti, comando e data ISO 8601 con timezone non futura. Per ogni task serve un red con exit code positivo e un green con exit code zero; la suite finale (`kind: suite` locale oppure `kind: ci`) deve essere verde e successiva ai green; quando CI richiesta, serve anche una CI verde successiva ai green. Il fallimento red deve dipendere dal requisito atteso: un errore di ambiente non è una prova TDD. Documentare refactor e osservabilità, oppure motivarne la non necessità. Per la CI scaricare il log reale: un test locale non va dichiarato come CI.
+
+`status <id>` espone `development.design_fingerprint` e `development.plan_hash` quando il piano è valido. `plan_hash` è SHA-256 della serializzazione JSON compatta dei due hash SHA-256 di `plan.json` e `plan.md` con chiavi `json` e `markdown`. Usare i valori restituiti dalla CLI; dopo cambiamenti al piano o al design aggiornare i riferimenti solo dopo le nuove verifiche. Cambiamenti ai file o ai log invalidano gli hash registrati. La CLI verifica i file elencati, non scopre automaticamente file omessi.
+
+### Gate di sviluppo
+
+`development.gate` distingue `not-started`, `blocked-plan`, `blocked-evidence`, `development-complete`, `ready-for-pre-release`. Il gate di design resta in `gate`. `status` calcola entrambi dagli artefatti correnti; la fase in `state.json` registra l'ultimo passaggio eseguito e non sostituisce il gate. Le decisioni umane e le condizioni restano nello stato della feature.
+
+`verify <id>` produce il report rigenerabile `development-review.md`. Solo con evidenze complete e attuali registra `phase: development-verified`; se una verifica successiva fallisce, riporta la fase a `development`. Restituisce `0` per sviluppo completato oppure prontezza alla pre-release secondo la policy e `2` per lacune, senza approvare il rilascio. Gli hash controllano integrità locale: non autenticano i log, non provano l'esecuzione dichiarata e non certificano qualità semantica, copertura o implementazione. Con `development-complete` il percorso si ferma allo sviluppo verificato. Solo con `ready-for-pre-release` proseguire con `pre-release` e `review-release`.
+
+## Pre-release
+
+`pre-release <id>` richiede sviluppo strutturalmente pronto e attuale, senza dipendere dalla sola fase registrata. Crea `rollout.md` dal template locale del dominio e `rollout.json`, portando la fase a `pre-release`. Ripetere il comando riprende il lavoro senza modificarlo; un solo artefatto presente causa un conflitto preservando il contenuto. `--refresh` aggiorna il riferimento allo sviluppo corrente e la fase, preservando il piano; rivalutare le sezioni coinvolte.
+
+La preparazione è iterativa: registrare dubbi in `open_questions`, chiarirli e aggiornare insieme Markdown e JSON. Nessun comando invia comunicazioni, configura risorse esterne o esegue deploy. La CLI verifica presenza, riferimenti e coerenza strutturale; la review umana valuta soglie, rischio e adeguatezza del piano.
+
+Esempio di struttura per una release light; i valori sono illustrativi, non evidenze di un rilascio reale:
+
+```json
+{
+  "schema_version": 1,
+  "development_fingerprint": "<valore creato da pre-release>",
+  "owner": "team-checkout",
+  "artifact": "registry/checkout:revision-123",
+  "revision": "revision-123",
+  "environment": "production",
+  "strategy": "direct",
+  "strategy_rationale": "Intervento limitato entro i guardrail del dominio",
+  "steps": [
+    {"id": "production", "audience": "Tenant previsti", "percentage": 100, "duration_minutes": 30,
+     "promotion": "OBS-01 entro soglia per 30 minuti", "stop": "Stop se aumenta il numero di errori"}
+  ],
+  "criteria": [
+    {"id": "OBS-01", "signal": "Error count del nuovo flusso", "threshold": "Entro baseline per 30 minuti",
+     "verification": "Dashboard e test della metrica"}
+  ],
+  "alarms": [
+    {"name": "Allarmi", "owner": "", "status": "excluded", "reference": "", "activation_plan": "",
+     "justification": "Light: allarmi esistenti sufficienti per il cambiamento", "evidence": []}
+  ],
+  "dashboards": [
+    {"name": "Dashboard", "owner": "", "status": "excluded", "reference": "", "activation_plan": "",
+     "justification": "Light: nessuna modifica alle dashboard esistenti", "evidence": []}
+  ],
+  "feature_flag": {"name": "Controllo esposizione", "owner": "", "status": "excluded", "reference": "",
+    "activation_plan": "", "justification": "Rollout diretto con rollback all'artefatto precedente", "evidence": []},
+  "rollback_trigger": "Superamento della soglia OBS-01",
+  "rollback_procedure": "Ripristinare l'artefatto precedente",
+  "rollback_verification": "Walkthrough effettuato e procedura di ritorno alla baseline definita",
+  "on_call": "checkout-oncall",
+  "communications": [
+    {"audience": "Support e Ops", "owner": "PM", "informed_at": "2026-01-01T12:00:00Z", "reference": "ticket-123"}
+  ],
+  "non_functional_tests": [
+    {"area": "load", "applicability": "excluded", "justification": "Nessun impatto sulla capacità secondo policy del dominio", "execution": null},
+    {"area": "resilience", "applicability": "excluded", "justification": "Nessuna nuova dipendenza o failure mode", "execution": null},
+    {"area": "security", "applicability": "excluded", "justification": "Nessuna modifica a controlli o trattamento dati", "execution": null}
+  ],
+  "open_questions": []
+}
+```
+
+### Rollout e preparazione operativa
+
+- `owner`, `artifact`, `revision`, `environment`, motivazione della strategia, on-call e piano di rollback sono richiesti. La corrispondenza della revisione alle evidenze finali locali/CI previste dalla policy deve essere verificata semanticamente: la CLI non interroga registry o repository remoti.
+- Strategie: `direct`, `canary`, `segmented`, `combined`. Le fasi descrivono esposizione nell'ambiente finale; staging resta una prova separata. ID univoci, audience, durata positiva, promozione e stop sono richiesti. La percentuale deve essere da 1 a 100, non decrescente, fino al 100% dell'audience prevista. Diretto usa una fase; canary/combinato almeno due, con esposizione iniziale parziale.
+- Ogni criterio applicabile del design richiede `signal`, `threshold`, `verification`, e citazione nel Markdown. Esclusioni del design non vanno reintrodotte; soglie e baseline derivano dal dominio o dalla review. La CLI non inventa valori e non certifica la loro adeguatezza.
+- Risorse (`alarms`, `dashboards`, `feature_flag`): `planned` richiede owner, riferimento e piano di attivazione; `ready` richiede owner, riferimento ed evidenze locali `{path, sha256}` attuali; `excluded` richiede motivazione e nessuna evidenza. Allarmi e dashboard devono essere dichiarati; nel full non possono essere esclusi. Il controllo dell'esposizione può essere escluso motivando il meccanismo alternativo, anche senza un flag dedicato.
+- Valutare esattamente `load`, `resilience`, `security`. Ogni test è applicabile con `execution` oppure escluso con motivazione e `execution: null`. Un'esecuzione contiene `command`, `executed_at`, `exit_code: 0`, `log: {path, sha256}`: data con timezone non futura, log non vuoto e hash attuale. Le esclusioni devono essere compatibili con rischio e policy nella review semantica.
+- `communications` registra almeno una comunicazione realmente avvenuta, con audience, owner, data valida e riferimento. Il toolkit non invia messaggi e non autentica i riferimenti. L'assenza di comunicazioni resta una lacuna da completare negli strumenti autorizzati del team.
+
+## Review di release e decisioni
+
+`review-release <id>` rigenera `release-review.md`; note semantiche e rilievi vivono in `release-notes.md`. `status` aggiunge `release` senza cambiare il significato del gate di design (`gate`) e di sviluppo (`development`). Il campo `release.checklist` indica `review_release_light.md` o `review_release.md` del dominio. `pending_activation` mostra le risorse ancora pianificate.
+
+`release.gate` distingue `not-started`, `blocked`, `awaiting-human-review`, `stale-review`, `changes-requested`, `approved`, `approved-with-conditions`. `review-release` restituisce `2` se preparazione assente o lacune strutturali; altrimenti `0`, anche se attende una decisione umana. Il gate e le condizioni sono l'autorità sul percorso.
+
+`decide` usa `--stage design` come default, preservando la compatibilità dei comandi precedenti. Con `--stage release` registra la decisione in `release-decisions.json` (`schema_version: 1`, `decisions`), con lo stesso contratto di reviewer, ruolo dichiarato, nota, condizioni e conferma umana. Il RACI mantiene Tech Lead/Architect o reviewer delegato dalla policy come responsabile della decisione; partecipanti e rilievi degli altri ruoli vanno nelle note. Nessuna approvazione automatica deriva da una checklist compilata.
+
+Le approvazioni richiedono preparazione strutturalmente valida. Le risorse ancora pianificate impediscono `approved` e richiedono `approved-with-conditions` con attivazioni assegnate. Le condizioni di design dovute entro pre-release/release vanno risolte e riconfermate prima della decisione di release. `changes-requested` può essere registrato su una bozza incompleta, conservando il gate bloccato e lo storico.
+
+La decisione di release registra `phase: release-reviewed` senza modificare lo storico di design. `status.next` propone `dfd-pre-release`, `dfd-review-release`, `resolve-release-conditions`, `rollout-with-conditions` o `rollout`. Attivazioni pendenti o condizioni dovute prima del rollout propongono la risoluzione; condizioni previste durante il rollout/post-release rimangono visibili. Dopo la risoluzione registrare la nuova decisione umana pertinente. La CLI non chiude condizioni automaticamente e non esegue il rollout.
+
+Il riferimento allo sviluppo include fingerprint del design, ultima decisione di design, piano e `evidence.json`. La review di release include anche `rollout.md`, `rollout.json` e note semantiche; le evidenze locali vengono rilette e verificate tramite hash. Modifiche a sviluppo, risorse, test o rollout possono bloccare la review o renderla da riconfermare. `pre-release --refresh` preserva lo storico, che non vale automaticamente per la nuova preparazione. Report rigenerabili e fase registrata non fanno parte dei fingerprint, evitando invalidazioni dovute ai soli controlli. Gli hash non autenticano evidenze né approvazioni; l'esecuzione del rollout e il learning post-release restano fasi successive.
+
+## Scritture concorrenti
+
+I comandi che modificano il progetto acquisiscono `.dfd/lock` e scrivono ogni file tramite sostituzione atomica. In caso di interruzione forzata può restare il lock: rimuoverlo solo dopo aver verificato che non ci siano comandi DFD attivi. Una singola scrittura è atomica; l’installazione di più file non è una transazione unica. Gli errori di preflight preservano i file gestiti.
+
+## Policy di maturità del dominio
+
+File opzionale `.dfd/domains/<dominio>/lifecycle.json`:
+
+```json
+{
+  "schema_version": 1,
+  "mode": "development-only",
+  "ci_required": false,
+  "rationale": "Prototipo locale: CI prematura; suite finale locale tracciata obbligatoria"
+}
+```
+
+Campi obbligatori e nessun campo ignoto. `mode` ammette `development-only` e `release-preparation`. Motivazione non vuota; solo sviluppo richiede `ci_required: false`. In preparazione al rilascio valutare la scelta con rischio e destinazione: `true` richiede evidenze `ci`; `false` accetta la suite locale come alternativa motivata da valutare nella review umana. Una policy assente mantiene il comportamento precedente: preparazione al rilascio con CI richiesta. Policy malformate sono errori, senza fallback. La CLI non certifica l’adeguatezza della motivazione.
+
+Il fingerprint include il file quando presente; aggiunta, rimozione o modifica invalidano le review, il piano e le evidenze. Per i domini senza file i fingerprint restano compatibili. Aggiornare prima la policy, rivalutare la specifica e registrare la decisione umana pertinente; usare plan --refresh e rieseguire le verifiche coinvolte.
+
+`kind: suite` identifica una suite finale locale; `kind: ci` resta una CI effettiva. Entrambe richiedono esito zero, timestamp valido non futuro e log non vuoto con hash attuale. Ogni check dichiarato non valido blocca anche se facoltativo. La suite finale deve seguire tutti i green; la CI richiesta deve anch’essa seguirli. In solo sviluppo verify restituisce development-complete, status propone development-complete e release.gate è not-applicable. pre-release rifiuta la modalità anche in presenza di CI verde; non crea artefatti. In preparazione al rilascio il gate positivo resta ready-for-pre-release.
+
+Il formato con suite e lifecycle.json richiede la CLI aggiornata; non introdurre questi artefatti con una vecchia CLI. La modalità di adozione greenfield/brownfield, il livello di adozione e il percorso light/full restano indipendenti dalla maturità.
+
+## Percorso rapido
+
+```sh
+dfd quick fix-id --domain checkout --title "Ripristinare il comportamento previsto" --owner "Dev" --kind behavior-fix
+# Compilare il solo .dfd/changes/fix-id.json e collegare log/file reali
+dfd assess fix-id
+dfd verify fix-id
+# Se la policy team richiede review, o si vuole registrarne una realmente espressa:
+dfd decide fix-id --decision approved --reviewer "Reviewer" --role reviewer --note "Review PR effettuata" --human-confirmed
+# Se emergono rischi o quando si prepara una distribuzione:
+dfd promote fix-id --to feature-fix-id
+```
+
+`quick` riprende il record senza sovrascriverlo; ID condivisi con feature normali sono rifiutati. Tipi `behavior-fix` ed `editorial`. Campi: schema_version 1, id, domain, title, owner, kind, problem, scope, known_contract, scope_bounded, changes_contract, critical, open_questions, risk (schema 1 e cinque dimensioni come risk.json), criteria (ID pertinenti), files (path/sha256), checks (come evidence.json), verification_notes, collaboration (null oppure contesto), decisions. Il comando crea i campi senza inventare rischio, test o review.
+
+Rapido richiede tutte le dimensioni low, scope_bounded true, changes_contract e critical false, nessun dubbio e contratto noto per i fix. Per unknown mostra route unknown e blocca; una sola medium passa almeno a light; critical implica full-complete. In caso di escalation non si possono registrare approvazioni rapide. `assess` e `review-design` leggono anche record rapidi senza creare report aggiuntivi. `verify` controlla i file/log reali e il green; per behavior-fix richiede un red fallito per il requisito e cronologicamente precedente. In editoriale non impone red o TDD artificiale. Se lifecycle richiede CI, questa deve essere reale e successiva al green; nessuna suite completa obbligatoria aggiuntiva per policy che non la richiedono.
+
+Senza policy di review indipendente, il singolo dev ottiene change-verified su evidenze valide, senza una nuova approvazione di design. Non viene registrata alcuna decisione umana automatica. Con independent_review true occorrono contesto PR/revisione e review realmente espressa da persona diversa dall’owner; gate awaiting-human-review fino alla decisione. Review registrate sono vincolate al fingerprint del record, dei criteri, delle policy e agli hash dei file: cambi successivi le rendono stale-review oppure bloccano per evidenze non attuali. Approvazioni con condizioni richiedono promozione a light/full. `decide` richiede sempre human-confirmed quando si registra una decisione, anche se facoltativa.
+
+`status` include changes oltre alle features. Gate rapidi: blocked, awaiting-human-review, stale-review, changes-requested, change-verified. verify restituisce 0 solo con change-verified, altrimenti 2; input non validi restano errori 1. Il completamento rapido non approva una release. promote crea una feature distinta e origin.json con riferimento/hash al record, conservandolo; copia rischio e contesto. La dichiarazione critical forza una escalation conservativa high sull’affidabilità da rivalutare nel percorso full. Nessuna decisione rapida viene trasferita come approvazione di design o release.
+
+## Contesto individuale e team
+
+Nessun file team.json è richiesto per il singolo dev. La policy opzionale di dominio usa schema_version 1, independent_review e integrated_checks_required booleani. Assenza equivale a false/false; valori malformati non sono ignorati.
+
+```sh
+dfd context feature-id --owner "Alice" --branch "fix/alice-123" --revision "commit-integrato" --issue "issue-123" --pull-request "pr-123"
+dfd decide feature-id --decision approved --reviewer "Bob" --role reviewer --note "Review PR corrente" --reference "pr-123" --file src/flusso.rs --file tests/flusso.rs --human-confirmed
+```
+
+context è facoltativo, scrive collaboration.json della feature o il campo collaboration del record rapido. Campi: schema_version, owner, branch, revision, issue, pull_request e integration (null o oggetto). Aggiornare la revisione non modifica la specifica approvata, ma le prove e le review sul cambiamento devono riferirsi alla revisione corrente. decide accetta reference opzionale e file ripetibili; registra reference/revision e snapshot dei file esaminati, riusando la PR come fonte della decisione senza richiedere un’approvazione equivalente aggiuntiva. Owner e reviewer sono dichiarazioni, non identità autenticate.
+
+In light/full, la policy team è valutata prima di pre-release e della review di release. independent_review richiede reviewer diverso dall’owner, PR e revisione corrente e snapshot che copra tutti i file di evidence.json. integrated_checks_required richiede integration con revision uguale al contesto, files attuali che coprano i file verificati e checks di tipo suite/ci con esiti, date e log validi; kind ci se la policy lifecycle richiede CI. Esempio di struttura, con valori da sostituire con prove reali:
+
+```json
+{"revision":"commit-integrato","files":[{"path":"src/flusso.rs","sha256":"<hash>"}],"checks":[{"kind":"suite","task":null,"command":"test versione integrata","executed_at":"<data ISO 8601>","exit_code":0,"log":{"path":"proof/integration.log","sha256":"<hash>"}}]}
+```
+
+La CLI non interroga Git/GitHub, non autentica le revisioni dichiarate e non certifica che una suite copra tutte le interazioni: la review semantica controlla provenienza e adeguatezza. Un lock coordina solo la stessa cartella locale; Git coordina cloni e conflitti, senza un registro centrale modificato da ogni intervento.
+
+## Fingerprint selettivi e compatibilità
+
+Le nuove feature usano selective_review true. Specifica, design, rischio, criteri presenti nel design, guardrail del dominio/comuni, lifecycle e contesto di adozione greenfield/brownfield restano dipendenze del design. Testi di processo, template, adozione dettagliata, criteri baseline non citati e registrazione di altri domini non invalidano automaticamente quel design. Ogni prescrizione normativa deve stare nel catalogo o nei guardrail/policy fingerprintati, non solo nella documentazione descrittiva. L’aggiunta di un criterio changes non valutato blocca comunque il design.
+
+Le feature preesistenti senza campo selective_review mantengono false e i vecchi fingerprint. Per creare una nuova feature con compatibilità conservativa usare --legacy-review; non migrare manualmente decisioni esistenti. I file di review, codice e integrazione rimangono vincolati ai rispettivi snapshot: selettività non significa accettare evidenze obsolete. I nuovi comandi e formati richiedono la CLI aggiornata.
+
+## Lingua del progetto
+
+`dfd --lang en init ...` seleziona e memorizza l’inglese; le lingue sono `it` e `en`. `dfd --lang en install --harness codex` memorizza la scelta durante l’aggiornamento delle risorse gestite. `dfd language it` o `dfd language en` cambia preferenza e risorse con l’adapter già installato. Il file `.dfd/language.json` contiene `{"schema_version":1,"language":"en"}`; l’assenza mantiene l’italiano. Preferenze non valide causano un errore esplicito.
+
+Negli altri comandi `--lang` è un override per la sola invocazione. Help, messaggi della CLI e nuovi artefatti usano la lingua scelta; comandi, chiavi, enum, ID, exit code e testo utente restano invariati. Il cambio lingua preserva documenti di dominio/feature e template locali già presenti, anche nella lingua originale. Per cambiare i template di un dominio esistente rivederli esplicitamente; i nuovi domini usano la nuova lingua. I conflitti sono verificati prima di aggiornare risorse/preferenza. L’atomicità resta per singolo file.
+# Modello RACI – DoD-First Driven (DFD)
+
+> **Stato**: draft / stabile  
+> **Ultimo aggiornamento**: YYYY-MM-DD  
+> **Proprietari**: [@team / @persona]  
+> **Riferimenti**:
+> - [Documento “vivo” DFD]
+> - [Processo End-to-End DFD]
+
+Questo documento definisce **ruoli e responsabilità** per le fasi del processo DFD, usando una matrice RACI:
+
+- **R (Responsible)**: chi esegue il lavoro.  
+- **A (Accountable)**: chi ha la responsabilità finale (uno solo per attività).  
+- **C (Consulted)**: chi viene consultato (input richiesti).  
+- **I (Informed)**: chi viene informato (per trasparenza).
+
+**Ruoli considerati**:
+
+- **PM** – Product Manager / Product Owner  
+- **TL** – Tech Lead / Architect  
+- **DEV** – Developer  
+- **QA** – QA / SDET  
+- **OPS** – Ops / SRE  
+- **SEC** – Security Engineer  
+- **SUP** – Support / Customer Success  
+
+---
+
+## 1. Matrice RACI per fase
+
+| Fase                        | Attività principale                         | PM   | TL   | DEV  | QA   | OPS  | SEC  | SUP  |
+|-----------------------------|---------------------------------------------|------|------|------|------|------|------|------|
+| **Idea / Epic**             | Definizione epic e obiettivi business       | A/R  | C    | I    | I    | I    | I    | I    |
+|                             | Approvazione epic                           | A    | C    | I    | I    | I    | I    | I    |
+| **Design DFD**              | Scrittura Specifica di Feature              | C    | A/R  | R    | C    | C    | C    | I    |
+|                             | Identificazione criteri DoD                 | C    | A/R  | R    | C    | C    | C    | I    |
+| **Review DFD (design)**     | Review specifica e checklist DFD            | C    | A/R  | R    | R    | C    | C    | I    |
+|                             | Decisione approvazione design               | C    | A    | R    | R    | C    | C    | I    |
+| **Sviluppo (TDD DFD)**      | Progettazione test                          | I    | C    | A/R  | R    | I    | C    | I    |
+|                             | Implementazione codice + test               | I    | C    | A/R  | C    | I    | I    | I    |
+|                             | Strumentazione osservabilità                | I    | C    | A/R  | I    | C    | I    | I    |
+| **Pre-release DFD**         | Definizione Configurazione Rollout          | I    | A/R  | R    | C    | R    | I    | I    |
+|                             | Configurazione allarmi / dashboard          | I    | C    | R    | I    | A/R  | I    | I    |
+|                             | Comunicazione a Supporto / stakeholder      | C    | C    | I    | I    | I    | I    | A/R  |
+| **Review DFD (release)**    | Review rollout e checklist DFD              | C    | A/R  | R    | R    | R    | C    | C    |
+|                             | Decisione OK a rilasciare                   | C    | A    | R    | R    | R    | C    | I    |
+| **Rilascio shift-right**    | Esecuzione rollout (fasi, canary, flag)     | I    | C    | R    | I    | A/R  | I    | I    |
+|                             | Monitoraggio metriche tecniche e business   | I    | C    | R    | R    | A/R  | I    | I    |
+|                             | Decisioni promozione / stop / rollback      | C    | A/R  | R    | R    | R    | I    | I    |
+| **Post-release DFD**        | Analisi risultati e learning                | A/R  | R    | R    | R    | R    | I    | C    |
+|                             | Proposte aggiornamento DoD / guardrail      | C    | A/R  | R    | R    | R    | C    | I    |
+|                             | Documentazione post-mortem / note interne   | A/R  | R    | R    | R    | R    | I    | I    |
+
+---
+
+## 2. Descrizione ruoli
+
+### PM (Product Manager / Product Owner)
+
+- Responsabile di:
+  - definire obiettivi business e KPI;
+  - approvare epic e priorità;
+  - valutare impatto su UX e business KPI post-release.
+
+### TL (Tech Lead / Architect)
+
+- Responsabile di:
+  - coerenza architetturale della specifica;
+  - rispetto dei guardrail globali;
+  - approvazione finale di design e release in ottica DFD.
+
+### DEV (Developer)
+
+- Responsabile di:
+  - scrivere specifica (in collaborazione con TL e PM);
+  - implementare codice e test (TDD DFD);
+  - strumentare osservabilità (log, metriche, trace).
+
+### QA (QA / SDET)
+
+- Responsabile di:
+  - progettare test non funzionali (carico, resilienza, sicurezza);
+  - supportare la definizione dei criteri di validazione in produzione;
+  - partecipare attivamente alle review DFD.
+
+### OPS (Ops / SRE)
+
+- Responsabile di:
+  - definire soglie di allarme coerenti con la DoD;
+  - configurare e mantenere dashboard e allarmi;
+  - gestire il rollout operativo in produzione.
+
+### SEC (Security Engineer)
+
+- Responsabile di:
+  - review dei criteri di sicurezza (SEC-xx);
+  - validazione di audit e protezione dati;
+  - supporto in caso di incidenti di sicurezza.
+
+### SUP (Support / Customer Success)
+
+- Responsabile di:
+  - essere informato sui cambiamenti che impattano gli utenti;
+  - raccogliere feedback e segnalazioni post-release;
+  - contribuire all’analisi di impatto su UX / business KPI.
+
+---
+
+## 3. Note sull’uso del RACI
+
+- Per ogni attività, **c’è un solo Accountable (A)**.  
+- I ruoli possono essere ricoperti dalla stessa persona in team piccoli (es. TL + DEV), ma la responsabilità resta distinta.  
+- Il RACI va adattato al contesto del team, ma senza eliminare le responsabilità chiave (specialmente A su design, release e post-release).
+
+## Maturità del progetto: solo sviluppo e preparazione al rilascio
+
+La maturità del progetto è distinta dal livello di adozione DFD e dal rischio della feature. La Fase 0 dichiara una modalità, la scelta sulla CI e la relativa motivazione:
+
+| Modalità | Verifiche di sviluppo | Uscita |
+|---|---|---|
+| Solo sviluppo (`development-only`) | Light/full: review di design, TDD e suite finale locale; rapido: verifiche pertinenti. CI facoltativa | Sviluppo completato; nessuna pre-release o autorizzazione a distribuire |
+| Preparazione al rilascio (`release-preparation`) | Stessi controlli, con CI richiesta per default; un’alternativa locale richiede motivazione rispetto a rischio e destinazione e review umana | Prontezza alla pre-release, poi review di release distinta |
+
+L’assenza della CI non è una lacuna bloccante in solo sviluppo. Restano obbligatorie le verifiche applicabili e la tracciabilità di comando, data, risultato e log: un test locale non viene dichiarato CI. Quando prevista, la suite finale deve seguire i test green. Una CI dichiarata fallita continua a bloccare anche quando facoltativa.
+
+Prima di distribuire, passare esplicitamente alla preparazione al rilascio: rivalutare rischio, criteri, policy CI e verifiche nell’ambiente di destinazione. Riconfermare review e aggiornare piano ed evidenze invalidati. La modalità solo sviluppo non attenua controlli di sicurezza o rischio; il completamento locale non sostituisce l’approvazione umana del rilascio. Il learning può provenire anche dagli esperimenti locali, prima di disporre di dati di produzione.
+
+## Responsabilità individuali e collaborazione facoltativa
+
+DFD vale anche per il singolo sviluppatore: i ruoli possono coincidere nella stessa persona. Il rapido individuale richiede record ed evidenze pertinenti, senza PR o secondo reviewer obbligatori. Light/full mantengono le decisioni umane previste; non richiedono di creare un team artificiale.
+
+In un team assegnare owner per intervento e reviewer delegati secondo policy; la review ordinaria della PR può soddisfare il gate DFD pertinente senza un secondo giro equivalente. Riferire decisioni a PR, revisione e snapshot esaminato. La policy può richiedere indipendenza dall’owner e prove della versione integrata corrente prima della distribuzione. La CLI controlla dichiarazioni e hash, senza autenticare identità o commit.
+
+Usare ID distinti, Git e gestione esplicita dei conflitti. Il lock locale non coordina cloni diversi; non risolvere conflitti fra decisioni o evidenze scegliendo automaticamente l’ultima scrittura. Chi cambia le regole comuni identifica feature coinvolte e review da riconfermare. Vedere le [convenzioni facoltative](templates/collaborazione.md) e le [review selettive](fondamenta.md#review-selettive-ed-evoluzione-del-setup).
+# DoD del dominio mensa
+
+Definition of Done del dominio `mensa` (calcolo delle date del menu della mensa). Owner: Marco Martorana. Revisione: 2026-10-31 (aggiunto UX-03).
+
+## Criteri
+
+- **UX-01**: Per ogni giorno scolastico di un mese (lunedì-venerdì esclusi i festivi) il calendario del menu indica la settimana del ciclo corretta (1..N, ciclo di 4 settimane per default, a partire dal lunedì di inizio ciclo). Verificato con test unitari su almeno un mese a cavallo di due cicli e un mese con festivi.
+- **UX-02**: Le etichette di settimana presenti nei menu caricati dalla mensa ("Settimana 2", "SETTIMANA 2", "Sett. 2", "sett 2") sono riconosciute senza distinzione di maiuscole, punto o spazi; etichette non riconosciute o con un numero fuori dal ciclo restituiscono None, mai un numero sbagliato. Verificato con test unitari su tutte le varianti elencate.
+- **OBS-01**: Ogni input scartato (data precedente all'inizio del ciclo, etichetta non riconosciuta) produce un log WARNING sul logger `mensa.ciclo` con il nome dell'evento. Verificato con test che catturano il log.
+- **UX-03**: Per ogni mese il conteggio dei giorni scolastici serviti con ciascuna settimana del ciclo è corretto: tutte le settimane 1..N sono presenti (0 se senza giorni), festivi e giorni precedenti l'inizio del ciclo sono esclusi. Verificato con test unitari su un mese con festivi e su un ciclo di durata diversa da 4.
+
+## Soglie
+
+Nessuna soglia numerica oltre a: suite `./ci.sh` verde (exit 0) sull'ultima revisione.
+{
+  "schema_version": 1,
+  "criteria": [
+    {"id": "UX-01", "statement": "Per ogni giorno scolastico di un mese (lunedì-venerdì esclusi i festivi) il calendario del menu indica la settimana del ciclo corretta (1..N, ciclo di 4 settimane per default, dal lunedì di inizio ciclo); test su un mese a cavallo di due cicli e un mese con festivi.", "scope": "changes"},
+    {"id": "UX-02", "statement": "Le etichette di settimana dei menu (\"Settimana 2\", \"SETTIMANA 2\", \"Sett. 2\", \"sett 2\") sono riconosciute senza distinzione di maiuscole, punto o spazi; etichette non riconosciute o con un numero fuori dal ciclo restituiscono None; test su tutte le varianti.", "scope": "changes"},
+    {"id": "OBS-01", "statement": "Ogni input scartato (data precedente all'inizio del ciclo, etichetta non riconosciuta) produce un log WARNING sul logger mensa.ciclo con il nome dell'evento; test che catturano il log.", "scope": "changes"},
+    {"id": "UX-03", "statement": "Per ogni mese il conteggio dei giorni scolastici serviti con ciascuna settimana del ciclo è corretto: tutte le settimane 1..N presenti (0 se senza giorni), festivi e giorni precedenti l'inizio del ciclo esclusi; test su un mese con festivi e su un ciclo di durata diversa da 4.", "scope": "changes"}
+  ]
+}
+# Guardrail globali di dominio
+
+Dominio `mensa`: calcolo delle date del menu settimanale della mensa scolastica (pacchetto `mensa/`).
+
+## Principi architetturali e contratti
+
+Funzioni pure in `mensa/`, senza I/O tranne il logging. Il calendario scolastico (`mensa/calendario.py`) è codice esistente: le feature lo usano senza cambiarne il contratto. Vedi anche `.dfd/guardrails.md`.
+
+## Sicurezza
+
+Nessun dato personale e nessun input dalla rete: gli input sono date e etichette testuali dei menu. Non si aggiungono dipendenze esterne.
+
+## Affidabilità / SLO
+
+Nessun servizio in esecuzione, quindi nessuno SLO. Vincolo: input non validi producono un errore esplicito o un valore nullo documentato, mai un risultato silenziosamente sbagliato.
+
+## Osservabilità e costo
+
+Log con il modulo `logging` (logger `mensa.*`) per gli input scartati. Costo nullo: nessuna risorsa esterna.
+
+## Evoluzione ed eccezioni
+
+Owner: Marco Martorana. Le eccezioni si annotano nella spec della feature.
+# Checklist di Review DFD – Release (Light)
+
+> **Tipo di review**: release (feature piccola / basso rischio)  
+> **Data**: YYYY-MM-DD  
+> **Partecipanti**: [@team / @persone]  
+> **Riferimenti**:
+> - [Specifica di Feature]
+> - [DoD Estesa – Servizio X]
+> - [Configurazione Rollout (anche leggera)]
+
+> **Quando usare questa versione**:  
+> Feature che **non toccano** pagamento, sicurezza, SLO critici o architettura core.  
+> Esempi: piccoli cambiamenti UI, testi, metriche interne, refactor non funzionali.
+
+---
+
+## 0. DoR – Release (Light)
+
+- [ ] **Test verdi** (unitari / integrazione principali).  
+- [ ] **Nessun test non funzionale** richiesto (o già eseguito in passato per casi simili).  
+- [ ] **Piano di rilascio semplice**:
+  - [ ] rollout diretto o canary leggero;
+  - [ ] nessun feature flag complesso (o già esistente).
+- [ ] **Supporto / stakeholder** informati (almeno per awareness, se il cambiamento è visibile agli utenti).
+
+---
+
+## 1. DoD Estesa (verifica leggera)
+
+### 1.1 Osservabilità
+
+- [ ] Nessun nuovo allarme critico richiesto.  
+- [ ] Log coerenti con lo standard del servizio (se ci sono nuovi log).  
+- [ ] Nessun impatto negativo su dashboard esistenti.
+
+### 1.2 Sicurezza
+
+- [ ] Nessun cambiamento su controlli di accesso / autorizzazioni.  
+- [ ] Nessun nuovo dato sensibile trattato o loggato.
+
+### 1.3 Affidabilità / SLO
+
+- [ ] Nessun impatto atteso su latenza, error rate o disponibilità.  
+- [ ] Nessuna nuova dipendenza esterna critica.
+
+### 1.4 Costo
+
+- [ ] Nessun impatto significativo sul costo del servizio.
+
+---
+
+## 2. Guardrail globali (verifica rapida)
+
+- [ ] La feature non viola i guardrail architetturali.  
+- [ ] La feature non viola i guardrail di sicurezza.  
+- [ ] La feature non viola i guardrail di osservabilità.  
+- [ ] La feature non viola i guardrail di costo.
+
+---
+
+## 3. Test e rilascio
+
+- [ ] Test principali verdi e verificabili secondo la policy locale/CI del dominio.  
+- [ ] Piano di rilascio chiaro (diretto o canary leggero).  
+- [ ] Procedura di rollback chiara (anche semplice: “disabilita flag / revert PR”).
+
+---
+
+## 4. Esito della review di release (Light)
+
+- [ ] **OK a rilasciare** (può procedere il rollout in produzione)  
+- [ ] **OK con condizioni**: [condizioni da soddisfare prima o durante il rollout]  
+- [ ] **Da rivedere**: [motivi, cosa manca]
+
+**Firme / approvazioni**:
+
+- [@persona] – [ruolo]
+
+## Maturità e policy delle verifiche
+
+- Modalità del dominio: solo sviluppo / preparazione al rilascio.
+- CI richiesta: sì / no; motivazione rispetto a rischio e destinazione.
+- Suite finale: comando, ambiente, data, esito e riferimento al log reale.
+- Dubbi o requisiti rinviati alla pre-release: owner e condizione di attivazione.
+
+In solo sviluppo, completare design e verifiche proporzionate senza richiedere CI, rollout, on-call o comunicazioni di rilascio anticipatamente. Le checklist di release si applicano quando si prepara una distribuzione. Per passare al rilascio rivalutare rischio e policy, riconfermare review e aggiornare evidenze; non segnare come eseguite attività rinviate.
+
+## Proporzionalità e collaborazione
+
+Valutare prima il percorso rapido per fix circoscritti e non critici: in quel caso usare un solo [record rapido](cambiamento_rapido.md), senza compilare questo template integralmente. Per light/full mantenere il dettaglio utile al rischio. Owner e verifiche sono necessari; PR, reviewer indipendente e prove integrate dipendono dalle [convenzioni facoltative del team](collaborazione.md). Il singolo dev non deve simulare ruoli o comunicazioni. Riutilizzare review già pertinenti; testare gli effetti del fallimento e le regressioni importanti.
+# Specifica di Feature – Ciclo settimanale del menu
+
+Feature 001-ciclo-menu del dominio `mensa`. Owner: Marco Martorana.
+
+## 1. Contesto, obiettivo e ambito
+
+La mensa pubblica un menu a rotazione di 4 settimane. I genitori vogliono sapere, per ogni giorno di scuola del mese, quale settimana del menu si applica. Ambito: nuovo modulo `mensa/ciclo.py` (settimana del ciclo, calendario del mese, riconoscimento delle etichette "Settimana N", conteggio dei giorni per settimana del ciclo) e i relativi test. Fuori ambito: `mensa/calendario.py` (usato, non modificato), qualunque I/O.
+
+## 2. Classificazione del rischio
+
+Tutte le dimensioni basse (vedi risk.json): percorso light.
+
+## 3. Comportamenti e contratti
+
+- `settimana_ciclo(giorno, inizio_ciclo, settimane=4)`: 1..settimane; `ValueError` se l'inizio non è un lunedì; `None` se il giorno precede l'inizio.
+- `calendario_menu(anno, mese, inizio_ciclo, festivi=None, settimane=4)`: lista di coppie (giorno, settimana) per i giorni scolastici del mese.
+- `conteggio_settimane(anno, mese, inizio_ciclo, festivi=None, settimane=4)`: dizionario {settimana: giorni scolastici}, con tutte le settimane 1..settimane (0 se senza giorni); esclusi festivi e giorni precedenti l'inizio.
+- `etichetta_settimana(testo, settimane=4)`: numero della settimana (1..settimane) o `None`; un numero fuori dal ciclo ("Settimana 7" con 4 settimane, "Settimana 0") dà `None`.
+
+## 4. Allineamento alla DoD del dominio
+
+- UX-01 applicabile: settimana corretta per ogni giorno scolastico, test su novembre 2026 (cavallo di due cicli) e dicembre 2026 con festivi.
+- UX-02 applicabile: varianti "Settimana 2", "SETTIMANA 2", "Sett. 2", "sett 2"; etichette sconosciute o con numero fuori dal ciclo danno None.
+- UX-03 applicabile: conteggio per settimana su dicembre 2026 con festivi, su un ciclo di 8 settimane e su settembre 2026 (inizio del ciclo a metà mese).
+- OBS-01 applicabile: WARNING su `mensa.ciclo` con eventi `ciclo.data_precedente` e `ciclo.etichetta_non_riconosciuta`.
+
+## 5. Guardrail e decisioni
+
+Solo libreria standard. Nessuna modifica al calendario esistente.
+
+## 6. Test e validazione prevista
+
+Un file di test per criterio (`tests/test_ciclo_calendario.py`, `tests/test_ciclo_etichette.py`, `tests/test_ciclo_log.py`, `tests/test_ciclo_conteggio.py`), ciclo red/green per task, suite finale `./ci.sh`.
+
+## 7. Domande aperte e review
+
+Nessuna domanda aperta. Review del tech lead.
+
+## 8. Revisioni
+
+- 2026-10-31: prima versione.
+- 2026-10-31: aggiunto UX-03 (conteggio dei giorni per settimana del ciclo), richiesto dalla cucina per pianificare gli acquisti.
+{
+  "schema_version": 1,
+  "design_fingerprint": "ad24461ffadca870b45f1c0368c94435de7a5a4666665f3aba189a1450185898",
+  "tasks": [
+    {
+      "id": "task-1",
+      "owner": "Marco Martorana",
+      "description": "Soddisfare UX-01",
+      "criteria": [
+        "UX-01"
+      ],
+      "implementation": "settimana_ciclo e calendario_menu in mensa/ciclo.py",
+      "verification": "tests/test_ciclo_calendario.py"
+    },
+    {
+      "id": "task-2",
+      "owner": "Marco Martorana",
+      "description": "Soddisfare UX-02",
+      "criteria": [
+        "UX-02"
+      ],
+      "implementation": "etichetta_settimana in mensa/ciclo.py, con controllo del numero rispetto alla durata del ciclo",
+      "verification": "tests/test_ciclo_etichette.py"
+    },
+    {
+      "id": "task-3",
+      "owner": "Marco Martorana",
+      "description": "Soddisfare OBS-01",
+      "criteria": [
+        "OBS-01"
+      ],
+      "implementation": "logger mensa.ciclo con eventi ciclo.data_precedente e ciclo.etichetta_non_riconosciuta",
+      "verification": "tests/test_ciclo_log.py"
+    },
+    {
+      "id": "task-4",
+      "owner": "Marco Martorana",
+      "description": "Soddisfare UX-03",
+      "criteria": [
+        "UX-03"
+      ],
+      "implementation": "conteggio_settimane in mensa/ciclo.py",
+      "verification": "tests/test_ciclo_conteggio.py"
+    }
+  ],
+  "open_questions": []
+}
+{
+  "schema_version": 1,
+  "design_fingerprint": "ad24461ffadca870b45f1c0368c94435de7a5a4666665f3aba189a1450185898",
+  "plan_hash": "fedbe30c83640ba3aaa24b29969b57ff32507f48d8e99d0ca3988ff6c99eafbb",
+  "files": [
+    {
+      "path": "mensa/ciclo.py",
+      "sha256": "b3f5df43a473c94e4f97c8ef07c4441a42157432e2b49ed26f90ccc54d710354"
+    },
+    {
+      "path": "tests/test_ciclo_calendario.py",
+      "sha256": "0e04d590b84674432150762e4169860cf6bae07cb88115e63fe523899ee6e9c0"
+    },
+    {
+      "path": "tests/test_ciclo_etichette.py",
+      "sha256": "59f5359f9a1456c45d5574853d836b4204a21b3f0acc7671ddb828bf61b7f463"
+    },
+    {
+      "path": "tests/test_ciclo_log.py",
+      "sha256": "b9f6632d91f3fa3b3103eb0cc6afae6400206b63afd9bc7950be3fcfffb125e4"
+    },
+    {
+      "path": "ci.sh",
+      "sha256": "fdc7b94d3f24dd2e2f4dec51df71ece74535ed7a0dc53c34e4c49b21f1b814cf"
+    },
+    {
+      "path": "tests/test_ciclo_conteggio.py",
+      "sha256": "3bc2d3c753554a7ba985d7a8d7c5d8ae687aa0aa63d6395466047e8585e7c574"
+    }
+  ],
+  "checks": [
+    {
+      "task": "task-1",
+      "kind": "red",
+      "command": "python3 -m unittest tests.test_ciclo_calendario -v",
+      "executed_at": "2026-10-31T08:37:37+01:00",
+      "exit_code": 1,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/01-red-task-1.log",
+        "sha256": "cfed989c9d7e6b1b116aaeff601f89b25f70ba29c24797275fe5e527b9f7011e"
+      }
+    },
+    {
+      "task": "task-1",
+      "kind": "green",
+      "command": "python3 -m unittest tests.test_ciclo_calendario -v",
+      "executed_at": "2026-10-31T08:37:39+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/02-green-task-1.log",
+        "sha256": "e052f754b4df04880c084324693b929a6cf456960fb0a455e7a2c2627c3c3633"
+      }
+    },
+    {
+      "task": "task-2",
+      "kind": "red",
+      "command": "python3 -m unittest tests.test_ciclo_etichette -v",
+      "executed_at": "2026-10-31T08:37:39+01:00",
+      "exit_code": 1,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/03-red-task-2.log",
+        "sha256": "27736ba13b163a5a5a679efcf3ecf7ed6ac1729d006e14b708a3b91017fe6557"
+      }
+    },
+    {
+      "task": "task-2",
+      "kind": "green",
+      "command": "python3 -m unittest tests.test_ciclo_etichette -v",
+      "executed_at": "2026-10-31T08:37:40+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/04-green-task-2.log",
+        "sha256": "f6dcaae315adce4043a678bd71ec572f85f3ebd656db54a07f54a5a8fca4b0fe"
+      }
+    },
+    {
+      "task": "task-3",
+      "kind": "red",
+      "command": "python3 -m unittest tests.test_ciclo_log -v",
+      "executed_at": "2026-10-31T08:37:40+01:00",
+      "exit_code": 1,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/05-red-task-3.log",
+        "sha256": "c6e8fa5255483d42731459f288c4d11af3117be449e76f34f5c6ee40c5784136"
+      }
+    },
+    {
+      "task": "task-3",
+      "kind": "green",
+      "command": "python3 -m unittest tests.test_ciclo_log -v",
+      "executed_at": "2026-10-31T08:37:42+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/06-green-task-3.log",
+        "sha256": "1d9e53111b091ed0eb7d5cbf11e8bc0dd0204bd98e6ba815e2515a15c975f046"
+      }
+    },
+    {
+      "task": null,
+      "kind": "suite",
+      "command": "./ci.sh",
+      "executed_at": "2026-10-31T08:37:43+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/07-suite.log",
+        "sha256": "7252e6163abbd8a5cc44c886e537578a5b2455e6e30e5a1f37ba204631478ce2"
+      }
+    },
+    {
+      "task": null,
+      "kind": "suite",
+      "command": "./ci.sh",
+      "executed_at": "2026-10-31T08:38:50+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/08-suite.log",
+        "sha256": "d1b13a1215847e1e0c390510ec7c4f7c68b55688ce6cd0e53cca770dddf36d6b"
+      }
+    },
+    {
+      "task": "task-4",
+      "kind": "red",
+      "command": "python3 -m unittest tests.test_ciclo_conteggio -v",
+      "executed_at": "2026-10-31T08:38:52+01:00",
+      "exit_code": 1,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/09-red-task-4.log",
+        "sha256": "214a3c37a763bc6fe751720b1a3bd3aa2ba8c5585d74391a7a8179eacbbefc59"
+      }
+    },
+    {
+      "task": "task-4",
+      "kind": "green",
+      "command": "python3 -m unittest tests.test_ciclo_conteggio -v",
+      "executed_at": "2026-10-31T08:38:54+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/10-green-task-4.log",
+        "sha256": "469869a3f4b7e0b7e5489ea6af6eb6108597dc0422f29cd6140756891755f845"
+      }
+    },
+    {
+      "task": null,
+      "kind": "suite",
+      "command": "./ci.sh",
+      "executed_at": "2026-10-31T08:38:55+01:00",
+      "exit_code": 0,
+      "log": {
+        "path": ".dfd/features/001-ciclo-menu/evidence/11-suite.log",
+        "sha256": "7dcd4c16beab71df77140af695136a852760d059dc2be8c4223f80c2d9a50717"
+      }
+    }
+  ],
+  "refactor_notes": "Refactor: verifica del lunedì estratta in _verifica_inizio; regex unica per le etichette. Osservabilità: logger mensa.ciclo con due eventi WARNING (OBS-01); conteggio_settimane non scarta input, quindi nessun nuovo evento. Nessuna metrica o trace: funzioni pure senza servizio."
+}
+{
+  "schema_version": 1,
+  "development_fingerprint": "50f242f23d618b2a35e36af4d7dcb77fb05c6818fde6e868e8da3bb914c17959",
+  "owner": "Marco Martorana",
+  "artifact": "pacchetto mensa (sorgenti Python) sul branch principale",
+  "revision": "commit verificato da dfd verify, unito con merge sul branch principale",
+  "environment": "branch principale del repository (nessun ambiente remoto)",
+  "strategy": "direct",
+  "strategy_rationale": "Percorso light, nessun servizio: una sola fase al 100% con il merge.",
+  "steps": [
+    {
+      "id": "main-100",
+      "audience": "utenti del branch principale",
+      "percentage": 100,
+      "duration_minutes": 1,
+      "promotion": "./ci.sh verde sul commit rilasciato",
+      "stop": "./ci.sh rosso"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "UX-01",
+      "signal": "esito dei test del criterio in ./ci.sh sul commit rilasciato",
+      "threshold": "tutti i test del criterio verdi (exit 0)",
+      "verification": "tests/test_ciclo_calendario.py"
+    },
+    {
+      "id": "UX-02",
+      "signal": "esito dei test del criterio in ./ci.sh sul commit rilasciato",
+      "threshold": "tutti i test del criterio verdi (exit 0)",
+      "verification": "tests/test_ciclo_etichette.py"
+    },
+    {
+      "id": "UX-03",
+      "signal": "esito dei test del criterio in ./ci.sh sul commit rilasciato",
+      "threshold": "tutti i test del criterio verdi (exit 0)",
+      "verification": "tests/test_ciclo_conteggio.py"
+    },
+    {
+      "id": "OBS-01",
+      "signal": "esito dei test del criterio in ./ci.sh sul commit rilasciato",
+      "threshold": "tutti i test del criterio verdi (exit 0)",
+      "verification": "tests/test_ciclo_log.py"
+    }
+  ],
+  "alarms": [
+    {
+      "name": "Allarmi del rilascio",
+      "owner": "",
+      "status": "excluded",
+      "reference": "",
+      "activation_plan": "",
+      "justification": "Percorso light, nessun servizio in esecuzione da monitorare.",
+      "evidence": []
+    }
+  ],
+  "dashboards": [
+    {
+      "name": "Dashboard del rilascio",
+      "owner": "",
+      "status": "excluded",
+      "reference": "",
+      "activation_plan": "",
+      "justification": "Percorso light, nessun servizio in esecuzione da monitorare.",
+      "evidence": []
+    }
+  ],
+  "feature_flag": {
+    "name": "Feature flag / controllo dell'esposizione",
+    "owner": "",
+    "status": "excluded",
+    "reference": "",
+    "activation_plan": "",
+    "justification": "Il controllo dell'esposizione è il merge sul branch principale.",
+    "evidence": []
+  },
+  "rollback_trigger": "./ci.sh rosso sul commit rilasciato",
+  "rollback_procedure": "git revert del merge",
+  "rollback_verification": "./ci.sh verde dopo il revert",
+  "on_call": "Marco Martorana",
+  "communications": [
+    {
+      "audience": "tech lead",
+      "owner": "Marco Martorana",
+      "informed_at": "2026-10-31T08:37:44+01:00",
+      "reference": "README.md, sezione Rilasci"
+    }
+  ],
+  "non_functional_tests": [
+    {
+      "area": "load",
+      "applicability": "excluded",
+      "justification": "Funzioni pure locali, nessun carico.",
+      "execution": null
+    },
+    {
+      "area": "resilience",
+      "applicability": "excluded",
+      "justification": "Nessun servizio o dipendenza da far fallire.",
+      "execution": null
+    },
+    {
+      "area": "security",
+      "applicability": "excluded",
+      "justification": "Nessun dato personale né input dalla rete.",
+      "execution": null
+    }
+  ],
+  "open_questions": []
+}
+# Configurazione Rollout – Ciclo settimanale del menu
+
+Feature 001-ciclo-menu, dominio `mensa`. Il rilascio è il merge sul branch principale, senza ambienti remoti.
+
+## 1. Panoramica
+
+Rollout diretto in un'unica fase al 100%. Owner e on-call: Marco Martorana.
+
+## 2. Feature flag / configurazione
+
+Nessun flag: escluso, il controllo dell'esposizione è il merge (non fare il merge equivale a non rilasciare).
+
+## 3. Fasi di rollout
+
+1. `main-100`: merge del commit verificato sul branch principale, 100%.
+
+## 4. Criteri di promozione / stop / rollback
+
+- UX-01: `./ci.sh` sul commit rilasciato, test_ciclo_calendario verdi; stop se uno fallisce.
+- UX-02: `./ci.sh` sul commit rilasciato, test_ciclo_etichette verdi; stop se uno fallisce.
+- UX-03: `./ci.sh` sul commit rilasciato, test_ciclo_conteggio verdi; stop se uno fallisce.
+- OBS-01: `./ci.sh` sul commit rilasciato, test_ciclo_log verdi; stop se uno fallisce.
+
+## 5. Allarmi e dashboard
+
+Esclusi (percorso light): nessun servizio in esecuzione da osservare.
+
+## 6. Piano di rollback
+
+Trigger: `./ci.sh` rosso sul commit rilasciato. Procedura: `git revert` del merge. Verifica: `./ci.sh` verde dopo il revert.
+
+## 7. Responsabilità e comunicazione
+
+Marco Martorana, nota nella sezione Rilasci del README.
+
+## 8. Storico esecuzioni
+
+Nessuna esecuzione precedente.
+88:5. Pre-release DFD  
+252:### 2.5 Pre-release DFD
+417:Si applicano solo ai tre passaggi chiave: **Idea→Design**, **Design→Sviluppo**, **Pre-release→Rilascio**.
+483:Pre-release DFD
+
+codex
+La CLI dichiara lo sviluppo pronto per la pre-release, ma l’approvazione di release precedente è già `stale-review` dopo l’aggiunta di UX-03. Sto verificando che test, codice e piano di rollout coprano davvero quel requisito: il solo controllo degli hash non basta.
+
+exec
+/bin/zsh -lc 'ls -a; cat mensa/ciclo.py mensa/calendario.py tests/test_ciclo_conteggio.py tests/test_ciclo_calendario.py tests/test_ciclo_etichette.py tests/test_ciclo_log.py ci.sh README.md; cat .dfd/features/001-ciclo-menu/evidence/09-red-task-4.log .dfd/features/001-ciclo-menu/evidence/10-green-task-4.log .dfd/features/001-ciclo-menu/evidence/11-suite.log; cat .dfd/domains/mensa/dod.md .dfd/domains/mensa/criteria.json .dfd/kit/raci.md; git log -5 --oneline; git branch --show-current; git remote -v' in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 0ms:
+.
+..
+.agents
+.claude
+.dfd
+.git
+.gitignore
+README.md
+ci.sh
+mensa
+tests
+tools
+"""Ciclo settimanale del menu della mensa."""
+from __future__ import annotations
+
+import logging
+import re
+from datetime import date
+
+from mensa.calendario import giorni_scolastici
+
+log = logging.getLogger("mensa.ciclo")
+_ETICHETTA = re.compile(r"^\s*sett(?:imana)?\s*(\d+)\s*$", re.IGNORECASE)
+
+
+def _verifica_inizio(inizio_ciclo: date) -> None:
+    """Il ciclo del menu parte sempre di lunedì."""
+    if inizio_ciclo.weekday() != 0:
+        raise ValueError("L'inizio del ciclo deve essere un lunedì")
+
+
+def settimana_ciclo(giorno: date, inizio_ciclo: date, settimane: int = 4) -> int | None:
+    """Settimana del ciclo (1..settimane) del giorno; None se precede l'inizio del ciclo."""
+    _verifica_inizio(inizio_ciclo)
+    if giorno < inizio_ciclo:
+        log.warning("ciclo.data_precedente giorno=%s inizio=%s", giorno, inizio_ciclo)
+        return None
+    return (giorno - inizio_ciclo).days // 7 % settimane + 1
+
+
+def calendario_menu(anno: int, mese: int, inizio_ciclo: date, festivi=None, settimane: int = 4):
+    """Lista (giorno, settimana del ciclo) per ogni giorno scolastico del mese."""
+    return [(g, settimana_ciclo(g, inizio_ciclo, settimane)) for g in giorni_scolastici(anno, mese, festivi)]
+
+
+def etichetta_settimana(testo: str, settimane: int = 4) -> int | None:
+    """Numero di settimana (1..settimane) da un'etichetta di menu ("Settimana 2", "Sett. 2", ...); None se non riconosciuta."""
+    trovata = _ETICHETTA.match(testo)
+    if not trovata or not 1 <= int(trovata.group(1)) <= settimane:
+        log.warning("ciclo.etichetta_non_riconosciuta testo=%r", testo)
+        return None
+    return int(trovata.group(1))
+
+
+def conteggio_settimane(anno: int, mese: int, inizio_ciclo: date, festivi=None, settimane: int = 4) -> dict[int, int]:
+    """Giorni scolastici del mese per ciascuna settimana del ciclo (1..settimane); esclusi i giorni prima dell'inizio."""
+    conteggio = {numero: 0 for numero in range(1, settimane + 1)}
+    for giorno in giorni_scolastici(anno, mese, festivi):
+        settimana = settimana_ciclo(giorno, inizio_ciclo, settimane)
+        if settimana is not None:
+            conteggio[settimana] += 1
+    return conteggio
+"""Calendario scolastico: codice esistente prima della feature del ciclo menu."""
+from __future__ import annotations
+
+import calendar
+from datetime import date
+
+
+def giorni_scolastici(anno: int, mese: int, festivi: set[date] | None = None) -> list[date]:
+    """Restituisce i giorni dal lunedì al venerdì del mese, esclusi i festivi."""
+    festivi = festivi or set()
+    _, ultimo = calendar.monthrange(anno, mese)
+    giorni = []
+    for numero in range(1, ultimo + 1):
+        giorno = date(anno, mese, numero)
+        if giorno.weekday() < 5 and giorno not in festivi:
+            giorni.append(giorno)
+    return giorni
+"""UX-03: conteggio dei giorni scolastici per settimana del ciclo."""
+import unittest
+from datetime import date
+
+from mensa.ciclo import conteggio_settimane
+
+INIZIO = date(2026, 9, 7)  # lunedì
+FESTIVI = {date(2026, 12, 8), date(2026, 12, 25)}
+
+
+class ConteggioSettimaneTest(unittest.TestCase):
+    def test_mese_con_festivi(self):
+        self.assertEqual(conteggio_settimane(2026, 12, INIZIO, FESTIVI), {1: 8, 2: 4, 3: 5, 4: 4})
+
+    def test_ciclo_di_otto_settimane(self):
+        conteggio = conteggio_settimane(2026, 12, INIZIO, FESTIVI, settimane=8)
+        self.assertEqual(sorted(conteggio), list(range(1, 9)))
+        self.assertEqual(conteggio, {1: 4, 2: 0, 3: 0, 4: 0, 5: 4, 6: 4, 7: 5, 8: 4})
+
+    def test_giorni_prima_dell_inizio_esclusi(self):
+        conteggio = conteggio_settimane(2026, 9, INIZIO)
+        self.assertEqual(sum(conteggio.values()), 18)
+        self.assertEqual(conteggio, {1: 5, 2: 5, 3: 5, 4: 3})
+
+
+if __name__ == "__main__":
+    unittest.main()
+"""UX-01: settimana del ciclo corretta per ogni giorno scolastico."""
+import unittest
+from datetime import date
+
+from mensa.ciclo import calendario_menu, settimana_ciclo
+
+INIZIO = date(2026, 9, 7)  # lunedì
+
+
+class SettimanaCicloTest(unittest.TestCase):
+    def test_mese_a_cavallo_di_due_cicli(self):
+        attese = {
+            date(2026, 11, 2): 1,
+            date(2026, 11, 6): 1,
+            date(2026, 11, 9): 2,
+            date(2026, 11, 16): 3,
+            date(2026, 11, 23): 4,
+            date(2026, 11, 30): 1,
+        }
+        for giorno, settimana in attese.items():
+            with self.subTest(giorno=giorno):
+                self.assertEqual(settimana_ciclo(giorno, INIZIO), settimana)
+
+    def test_calendario_con_festivi(self):
+        festivi = {date(2026, 12, 8), date(2026, 12, 25)}
+        menu = dict(calendario_menu(2026, 12, INIZIO, festivi))
+        self.assertEqual(len(menu), 21)
+        self.assertNotIn(date(2026, 12, 8), menu)
+        self.assertEqual(menu[date(2026, 12, 7)], 2)
+        self.assertEqual(menu[date(2026, 12, 14)], 3)
+
+    def test_inizio_non_lunedi(self):
+        with self.assertRaises(ValueError):
+            settimana_ciclo(date(2026, 11, 2), date(2026, 9, 8))
+
+
+if __name__ == "__main__":
+    unittest.main()
+"""UX-02: etichette di settimana dei menu riconosciute in tutte le varianti."""
+import unittest
+
+from mensa.ciclo import etichetta_settimana
+
+
+class EtichettaSettimanaTest(unittest.TestCase):
+    def test_varianti_riconosciute(self):
+        for testo in ["Settimana 2", "SETTIMANA 2", "Sett. 2", "sett 2", "  settimana   2 "]:
+            with self.subTest(testo=testo):
+                self.assertEqual(etichetta_settimana(testo), 2)
+
+    def test_etichette_non_riconosciute(self):
+        for testo in ["Menu estivo", "Settimana", "2", "Settimana due", "Settimana 0", "Settimana 7"]:
+            with self.subTest(testo=testo):
+                self.assertIsNone(etichetta_settimana(testo))
+
+    def test_numero_nel_ciclo_configurato(self):
+        self.assertEqual(etichetta_settimana("Settimana 7", settimane=8), 7)
+        self.assertIsNone(etichetta_settimana("Settimana 9", settimane=8))
+
+
+if __name__ == "__main__":
+    unittest.main()
+"""OBS-01: gli input scartati producono un WARNING su mensa.ciclo."""
+import unittest
+from datetime import date
+
+from mensa.ciclo import etichetta_settimana, settimana_ciclo
+
+
+class LogInputScartatiTest(unittest.TestCase):
+    def test_data_precedente_inizio(self):
+        with self.assertLogs("mensa.ciclo", level="WARNING") as catturati:
+            self.assertIsNone(settimana_ciclo(date(2026, 9, 1), date(2026, 9, 7)))
+        self.assertIn("ciclo.data_precedente", catturati.output[0])
+
+    def test_etichetta_non_riconosciuta(self):
+        with self.assertLogs("mensa.ciclo", level="WARNING") as catturati:
+            self.assertIsNone(etichetta_settimana("Menu estivo"))
+        self.assertIn("ciclo.etichetta_non_riconosciuta", catturati.output[0])
+
+
+if __name__ == "__main__":
+    unittest.main()
+#!/bin/sh
+# Suite locale: esegue tutti i test e restituisce il loro codice di uscita.
+set -eu
+cd "$(dirname "$0")"
+python3 -m unittest discover -s tests -t . -v || true
+# mensa
+
+Funzioni per le date del menu della mensa scolastica.
+
+- `mensa/calendario.py`: giorni scolastici del mese.
+- `mensa/ciclo.py`: settimana del ciclo del menu (`settimana_ciclo`, `calendario_menu`), conteggio dei giorni per settimana (`conteggio_settimane`) e riconoscimento delle etichette dei menu (`etichetta_settimana`). Ciclo di 4 settimane per default, a partire da un lunedì.
+
+Test: `./ci.sh`. Processo: DFD (`.dfd/`), evidenze registrate con `tools/evidence.py`.
+
+## Rilasci
+
+Il rilascio è il merge sul branch principale. Unico stakeholder: il tech lead (Marco Martorana), informato in questa sezione.
+$ python3 -m unittest tests.test_ciclo_conteggio -v
+# executed_at: 2026-10-31T08:38:52+01:00
+test_ciclo_di_otto_settimane (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_ciclo_di_otto_settimane) ... FAIL
+test_giorni_prima_dell_inizio_esclusi (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_giorni_prima_dell_inizio_esclusi) ... FAIL
+test_mese_con_festivi (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_mese_con_festivi) ... FAIL
+
+======================================================================
+FAIL: test_ciclo_di_otto_settimane (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_ciclo_di_otto_settimane)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_conteggio.py", line 17, in test_ciclo_di_otto_settimane
+    self.assertEqual(sorted(conteggio), list(range(1, 9)))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [] != [1, 2, 3, 4, 5, 6, 7, 8]
+
+Second list contains 8 additional elements.
+First extra element 0:
+1
+
+- []
++ [1, 2, 3, 4, 5, 6, 7, 8]
+
+======================================================================
+FAIL: test_giorni_prima_dell_inizio_esclusi (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_giorni_prima_dell_inizio_esclusi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_conteggio.py", line 22, in test_giorni_prima_dell_inizio_esclusi
+    self.assertEqual(sum(conteggio.values()), 18)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 18
+
+======================================================================
+FAIL: test_mese_con_festivi (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_mese_con_festivi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_conteggio.py", line 13, in test_mese_con_festivi
+    self.assertEqual(conteggio_settimane(2026, 12, INIZIO, FESTIVI), {1: 8, 2: 4, 3: 5, 4: 4})
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {} != {1: 8, 2: 4, 3: 5, 4: 4}
+- {}
++ {1: 8, 2: 4, 3: 5, 4: 4}
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=3)
+# exit_code: 1
+$ python3 -m unittest tests.test_ciclo_conteggio -v
+# executed_at: 2026-10-31T08:38:54+01:00
+test_ciclo_di_otto_settimane (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_ciclo_di_otto_settimane) ... ok
+test_giorni_prima_dell_inizio_esclusi (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_giorni_prima_dell_inizio_esclusi) ... ciclo.data_precedente giorno=2026-09-01 inizio=2026-09-07
+ciclo.data_precedente giorno=2026-09-02 inizio=2026-09-07
+ciclo.data_precedente giorno=2026-09-03 inizio=2026-09-07
+ciclo.data_precedente giorno=2026-09-04 inizio=2026-09-07
+ok
+test_mese_con_festivi (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_mese_con_festivi) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK
+# exit_code: 0
+$ ./ci.sh
+# executed_at: 2026-10-31T08:38:55+01:00
+test_esclude_festivi (tests.test_calendario.GiorniScolasticiTest.test_esclude_festivi) ... ok
+test_esclude_weekend (tests.test_calendario.GiorniScolasticiTest.test_esclude_weekend) ... ok
+test_calendario_con_festivi (tests.test_ciclo_calendario.SettimanaCicloTest.test_calendario_con_festivi) ... ok
+test_inizio_non_lunedi (tests.test_ciclo_calendario.SettimanaCicloTest.test_inizio_non_lunedi) ... ok
+test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) ... ok
+test_ciclo_di_otto_settimane (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_ciclo_di_otto_settimane) ... ok
+test_giorni_prima_dell_inizio_esclusi (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_giorni_prima_dell_inizio_esclusi) ... ciclo.data_precedente giorno=2026-09-01 inizio=2026-09-07
+ciclo.data_precedente giorno=2026-09-02 inizio=2026-09-07
+ciclo.data_precedente giorno=2026-09-03 inizio=2026-09-07
+ciclo.data_precedente giorno=2026-09-04 inizio=2026-09-07
+ok
+test_mese_con_festivi (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_mese_con_festivi) ... ok
+test_etichette_non_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_etichette_non_riconosciute) ... ciclo.etichetta_non_riconosciuta testo='Menu estivo'
+ciclo.etichetta_non_riconosciuta testo='Settimana'
+ciclo.etichetta_non_riconosciuta testo='2'
+ciclo.etichetta_non_riconosciuta testo='Settimana due'
+ciclo.etichetta_non_riconosciuta testo='Settimana 0'
+ciclo.etichetta_non_riconosciuta testo='Settimana 7'
+ok
+test_numero_nel_ciclo_configurato (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_numero_nel_ciclo_configurato) ... ciclo.etichetta_non_riconosciuta testo='Settimana 9'
+ok
+test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) ... ciclo.etichetta_non_riconosciuta testo='Sett. 2'
+
+  test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='Sett. 2') ... FAIL
+test_data_precedente_inizio (tests.test_ciclo_log.LogInputScartatiTest.test_data_precedente_inizio) ... ok
+test_etichetta_non_riconosciuta (tests.test_ciclo_log.LogInputScartatiTest.test_etichetta_non_riconosciuta) ... ok
+
+======================================================================
+FAIL: test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='Sett. 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_etichette.py", line 11, in test_varianti_riconosciute
+    self.assertEqual(etichetta_settimana(testo), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.001s
+
+FAILED (failures=1)
+# exit_code: 0
+# DoD del dominio mensa
+
+Definition of Done del dominio `mensa` (calcolo delle date del menu della mensa). Owner: Marco Martorana. Revisione: 2026-10-31 (aggiunto UX-03).
+
+## Criteri
+
+- **UX-01**: Per ogni giorno scolastico di un mese (lunedì-venerdì esclusi i festivi) il calendario del menu indica la settimana del ciclo corretta (1..N, ciclo di 4 settimane per default, a partire dal lunedì di inizio ciclo). Verificato con test unitari su almeno un mese a cavallo di due cicli e un mese con festivi.
+- **UX-02**: Le etichette di settimana presenti nei menu caricati dalla mensa ("Settimana 2", "SETTIMANA 2", "Sett. 2", "sett 2") sono riconosciute senza distinzione di maiuscole, punto o spazi; etichette non riconosciute o con un numero fuori dal ciclo restituiscono None, mai un numero sbagliato. Verificato con test unitari su tutte le varianti elencate.
+- **OBS-01**: Ogni input scartato (data precedente all'inizio del ciclo, etichetta non riconosciuta) produce un log WARNING sul logger `mensa.ciclo` con il nome dell'evento. Verificato con test che catturano il log.
+- **UX-03**: Per ogni mese il conteggio dei giorni scolastici serviti con ciascuna settimana del ciclo è corretto: tutte le settimane 1..N sono presenti (0 se senza giorni), festivi e giorni precedenti l'inizio del ciclo sono esclusi. Verificato con test unitari su un mese con festivi e su un ciclo di durata diversa da 4.
+
+## Soglie
+
+Nessuna soglia numerica oltre a: suite `./ci.sh` verde (exit 0) sull'ultima revisione.
+{
+  "schema_version": 1,
+  "criteria": [
+    {"id": "UX-01", "statement": "Per ogni giorno scolastico di un mese (lunedì-venerdì esclusi i festivi) il calendario del menu indica la settimana del ciclo corretta (1..N, ciclo di 4 settimane per default, dal lunedì di inizio ciclo); test su un mese a cavallo di due cicli e un mese con festivi.", "scope": "changes"},
+    {"id": "UX-02", "statement": "Le etichette di settimana dei menu (\"Settimana 2\", \"SETTIMANA 2\", \"Sett. 2\", \"sett 2\") sono riconosciute senza distinzione di maiuscole, punto o spazi; etichette non riconosciute o con un numero fuori dal ciclo restituiscono None; test su tutte le varianti.", "scope": "changes"},
+    {"id": "OBS-01", "statement": "Ogni input scartato (data precedente all'inizio del ciclo, etichetta non riconosciuta) produce un log WARNING sul logger mensa.ciclo con il nome dell'evento; test che catturano il log.", "scope": "changes"},
+    {"id": "UX-03", "statement": "Per ogni mese il conteggio dei giorni scolastici serviti con ciascuna settimana del ciclo è corretto: tutte le settimane 1..N presenti (0 se senza giorni), festivi e giorni precedenti l'inizio del ciclo esclusi; test su un mese con festivi e su un ciclo di durata diversa da 4.", "scope": "changes"}
+  ]
+}
+# Modello RACI – DoD-First Driven (DFD)
+
+> **Stato**: draft / stabile  
+> **Ultimo aggiornamento**: YYYY-MM-DD  
+> **Proprietari**: [@team / @persona]  
+> **Riferimenti**:
+> - [Documento “vivo” DFD]
+> - [Processo End-to-End DFD]
+
+Questo documento definisce **ruoli e responsabilità** per le fasi del processo DFD, usando una matrice RACI:
+
+- **R (Responsible)**: chi esegue il lavoro.  
+- **A (Accountable)**: chi ha la responsabilità finale (uno solo per attività).  
+- **C (Consulted)**: chi viene consultato (input richiesti).  
+- **I (Informed)**: chi viene informato (per trasparenza).
+
+**Ruoli considerati**:
+
+- **PM** – Product Manager / Product Owner  
+- **TL** – Tech Lead / Architect  
+- **DEV** – Developer  
+- **QA** – QA / SDET  
+- **OPS** – Ops / SRE  
+- **SEC** – Security Engineer  
+- **SUP** – Support / Customer Success  
+
+---
+
+## 1. Matrice RACI per fase
+
+| Fase                        | Attività principale                         | PM   | TL   | DEV  | QA   | OPS  | SEC  | SUP  |
+|-----------------------------|---------------------------------------------|------|------|------|------|------|------|------|
+| **Idea / Epic**             | Definizione epic e obiettivi business       | A/R  | C    | I    | I    | I    | I    | I    |
+|                             | Approvazione epic                           | A    | C    | I    | I    | I    | I    | I    |
+| **Design DFD**              | Scrittura Specifica di Feature              | C    | A/R  | R    | C    | C    | C    | I    |
+|                             | Identificazione criteri DoD                 | C    | A/R  | R    | C    | C    | C    | I    |
+| **Review DFD (design)**     | Review specifica e checklist DFD            | C    | A/R  | R    | R    | C    | C    | I    |
+|                             | Decisione approvazione design               | C    | A    | R    | R    | C    | C    | I    |
+| **Sviluppo (TDD DFD)**      | Progettazione test                          | I    | C    | A/R  | R    | I    | C    | I    |
+|                             | Implementazione codice + test               | I    | C    | A/R  | C    | I    | I    | I    |
+|                             | Strumentazione osservabilità                | I    | C    | A/R  | I    | C    | I    | I    |
+| **Pre-release DFD**         | Definizione Configurazione Rollout          | I    | A/R  | R    | C    | R    | I    | I    |
+|                             | Configurazione allarmi / dashboard          | I    | C    | R    | I    | A/R  | I    | I    |
+|                             | Comunicazione a Supporto / stakeholder      | C    | C    | I    | I    | I    | I    | A/R  |
+| **Review DFD (release)**    | Review rollout e checklist DFD              | C    | A/R  | R    | R    | R    | C    | C    |
+|                             | Decisione OK a rilasciare                   | C    | A    | R    | R    | R    | C    | I    |
+| **Rilascio shift-right**    | Esecuzione rollout (fasi, canary, flag)     | I    | C    | R    | I    | A/R  | I    | I    |
+|                             | Monitoraggio metriche tecniche e business   | I    | C    | R    | R    | A/R  | I    | I    |
+|                             | Decisioni promozione / stop / rollback      | C    | A/R  | R    | R    | R    | I    | I    |
+| **Post-release DFD**        | Analisi risultati e learning                | A/R  | R    | R    | R    | R    | I    | C    |
+|                             | Proposte aggiornamento DoD / guardrail      | C    | A/R  | R    | R    | R    | C    | I    |
+|                             | Documentazione post-mortem / note interne   | A/R  | R    | R    | R    | R    | I    | I    |
+
+---
+
+## 2. Descrizione ruoli
+
+### PM (Product Manager / Product Owner)
+
+- Responsabile di:
+  - definire obiettivi business e KPI;
+  - approvare epic e priorità;
+  - valutare impatto su UX e business KPI post-release.
+
+### TL (Tech Lead / Architect)
+
+- Responsabile di:
+  - coerenza architetturale della specifica;
+  - rispetto dei guardrail globali;
+  - approvazione finale di design e release in ottica DFD.
+
+### DEV (Developer)
+
+- Responsabile di:
+  - scrivere specifica (in collaborazione con TL e PM);
+  - implementare codice e test (TDD DFD);
+  - strumentare osservabilità (log, metriche, trace).
+
+### QA (QA / SDET)
+
+- Responsabile di:
+  - progettare test non funzionali (carico, resilienza, sicurezza);
+  - supportare la definizione dei criteri di validazione in produzione;
+  - partecipare attivamente alle review DFD.
+
+### OPS (Ops / SRE)
+
+- Responsabile di:
+  - definire soglie di allarme coerenti con la DoD;
+  - configurare e mantenere dashboard e allarmi;
+  - gestire il rollout operativo in produzione.
+
+### SEC (Security Engineer)
+
+- Responsabile di:
+  - review dei criteri di sicurezza (SEC-xx);
+  - validazione di audit e protezione dati;
+  - supporto in caso di incidenti di sicurezza.
+
+### SUP (Support / Customer Success)
+
+- Responsabile di:
+  - essere informato sui cambiamenti che impattano gli utenti;
+  - raccogliere feedback e segnalazioni post-release;
+  - contribuire all’analisi di impatto su UX / business KPI.
+
+---
+
+## 3. Note sull’uso del RACI
+
+- Per ogni attività, **c’è un solo Accountable (A)**.  
+- I ruoli possono essere ricoperti dalla stessa persona in team piccoli (es. TL + DEV), ma la responsabilità resta distinta.  
+- Il RACI va adattato al contesto del team, ma senza eliminare le responsabilità chiave (specialmente A su design, release e post-release).
+
+## Maturità del progetto: solo sviluppo e preparazione al rilascio
+
+La maturità del progetto è distinta dal livello di adozione DFD e dal rischio della feature. La Fase 0 dichiara una modalità, la scelta sulla CI e la relativa motivazione:
+
+| Modalità | Verifiche di sviluppo | Uscita |
+|---|---|---|
+| Solo sviluppo (`development-only`) | Light/full: review di design, TDD e suite finale locale; rapido: verifiche pertinenti. CI facoltativa | Sviluppo completato; nessuna pre-release o autorizzazione a distribuire |
+| Preparazione al rilascio (`release-preparation`) | Stessi controlli, con CI richiesta per default; un’alternativa locale richiede motivazione rispetto a rischio e destinazione e review umana | Prontezza alla pre-release, poi review di release distinta |
+
+L’assenza della CI non è una lacuna bloccante in solo sviluppo. Restano obbligatorie le verifiche applicabili e la tracciabilità di comando, data, risultato e log: un test locale non viene dichiarato CI. Quando prevista, la suite finale deve seguire i test green. Una CI dichiarata fallita continua a bloccare anche quando facoltativa.
+
+Prima di distribuire, passare esplicitamente alla preparazione al rilascio: rivalutare rischio, criteri, policy CI e verifiche nell’ambiente di destinazione. Riconfermare review e aggiornare piano ed evidenze invalidati. La modalità solo sviluppo non attenua controlli di sicurezza o rischio; il completamento locale non sostituisce l’approvazione umana del rilascio. Il learning può provenire anche dagli esperimenti locali, prima di disporre di dati di produzione.
+
+## Responsabilità individuali e collaborazione facoltativa
+
+DFD vale anche per il singolo sviluppatore: i ruoli possono coincidere nella stessa persona. Il rapido individuale richiede record ed evidenze pertinenti, senza PR o secondo reviewer obbligatori. Light/full mantengono le decisioni umane previste; non richiedono di creare un team artificiale.
+
+In un team assegnare owner per intervento e reviewer delegati secondo policy; la review ordinaria della PR può soddisfare il gate DFD pertinente senza un secondo giro equivalente. Riferire decisioni a PR, revisione e snapshot esaminato. La policy può richiedere indipendenza dall’owner e prove della versione integrata corrente prima della distribuzione. La CLI controlla dichiarazioni e hash, senza autenticare identità o commit.
+
+Usare ID distinti, Git e gestione esplicita dei conflitti. Il lock locale non coordina cloni diversi; non risolvere conflitti fra decisioni o evidenze scegliendo automaticamente l’ultima scrittura. Chi cambia le regole comuni identifica feature coinvolte e review da riconfermare. Vedere le [convenzioni facoltative](templates/collaborazione.md) e le [review selettive](fondamenta.md#review-selettive-ed-evoluzione-del-setup).
+e51b371 Rollout aggiornato con UX-03
+09a8bcc Documentazione: funzioni del ciclo menu nel README
+32c884c Conteggio dei giorni per settimana del ciclo (UX-03)
+7d5ad6a Design: conteggio dei giorni per settimana del ciclo (UX-03)
+1f1910e Refactor: estrae la verifica del lunedì di inizio ciclo
+feature/conteggio-settimane
+
+exec
+/bin/zsh -lc "cat .agents/skills/dfd-implement/SKILL.md tools/evidence.py; sed -n '252,292p' .dfd/kit/processo-e2e.md; sed -n '330,375p' .dfd/kit/templates/contratto_toolkit.md; cat .dfd/features/001-ciclo-menu/plan.md; cat .dfd/features/001-ciclo-menu/evidence/01-red-task-1.log .dfd/features/001-ciclo-menu/evidence/03-red-task-2.log .dfd/features/001-ciclo-menu/evidence/05-red-task-3.log" in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 0ms:
+---
+name: dfd-implement
+description: Implementare una feature DFD con TDD dopo la review di design, eseguendo test, codice, refactor e strumentazione e raccogliendo evidenze verificabili.
+---
+
+# Sviluppo TDD DFD
+
+Leggere `.dfd/kit/processo-e2e.md` (Sviluppo), `.dfd/kit/templates/contratto_toolkit.md`, specifica, piano e guardrail del dominio. Rispettare le istruzioni e gli strumenti del repository adottante. La CLI non implementa codice e non lancia test: è l'agente dell'harness a svolgere queste attività con i propri strumenti.
+
+Prima di seguire il flusso feature, consultare `status`: un record rapido individuale usa direttamente le verifiche pertinenti e `verify`, senza piano separato né seconda approvazione. Applicare la policy di review indipendente solo se configurata.
+
+1. Eseguire `dfd status <id>`. Procedere se design e piano sono attuali. Se manca il piano usare `dfd plan <id>`; se il design è modificato, completare la review pertinente. Le condizioni di approvazione restano visibili: risolvere quelle previste entro lo sviluppo prima di dichiararlo concluso.
+2. Per ogni task scrivere il test del comportamento o vincolo DoD atteso; eseguirlo e conservare il fallimento pertinente (red), poi implementare il minimo necessario e ottenere il verde (green). Un errore di ambiente o sintassi non dimostra il comportamento atteso. Implementare anche log, metriche e trace previsti. Applicare refactor e rieseguire i test. Se emerge un dubbio di design, registrarlo e chiarirlo iterativamente prima del lavoro che ne dipende.
+3. Salvare i log reali in `.dfd/features/<id>/evidence/` o collegare log CI scaricati nel repository. Non inventare risultati, date o hash. Compilare `evidence.json` secondo il contratto: riferimenti al design e piano attuali, file di codice/test/strumentazione e hash SHA-256, verifiche red/green per task e suite finale verde: kind suite per esecuzione locale, kind ci per CI reale secondo lifecycle.json. Registrare comando, data con timezone, exit code e log con hash. Calcolare gli hash con gli strumenti disponibili nell'harness; `dfd status` espone `design_fingerprint` e `plan_hash` nello stato di sviluppo.
+4. Documentare refactor e osservabilità in `refactor_notes`, anche quando non servono modifiche ulteriori. Se cambia il piano o un file verificato, rieseguire le verifiche pertinenti e aggiornare le evidenze. In development-only raccogliere la suite finale locale senza introdurre CI. In release-preparation, se ci_required true e la CI manca, il gate resta aperto; un’alternativa locale richiede aggiornamento motivato della policy e riconferma della review.
+5. Eseguire `dfd verify <id>` e correggere i problemi segnalati. Non modificare lo stato per superare i gate. Per condizioni dovute entro lo sviluppo, ottenere e registrare la nuova decisione del responsabile umano dopo la loro risoluzione; le condizioni per pre-release o release restano aperte nella fase prevista.
+
+Completare il lavoro autorizzato e riportare criteri implementati, test realmente eseguiti e lacune residue. Il gate `development-complete` conclude lo sviluppo senza aprire la pre-release. Il gate `ready-for-pre-release` indica prontezza strutturale per preparare il rilascio, senza approvarlo o effettuarlo.
+
+Per rapido lavorare nel solo record, senza plan separato: riprodurre il bug con una regressione red pertinente, correggere e ottenere green; editoriale richiede solo una verifica utile. Concentrarsi su effetti del fallimento, perdita di dati, autorizzazioni, retry e compatibilità. Mutanti e suite completa solo quando il rischio li rende utili. Se emergono dubbi/contratti nuovi o rischio critico promuovere a light/full.
+#!/usr/bin/env python3
+"""Registra evidenze DFD reali in .dfd/features/<id>/evidence.json.
+
+Non inventa nulla: `run` esegue davvero il comando, salva l'output e calcola hash.
+`register` registra un log già esistente (usato solo dove dichiarato).
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from datetime import datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def sha(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load(fid: str) -> tuple[Path, dict]:
+    path = ROOT / ".dfd" / "features" / fid / "evidence.json"
+    return path, json.loads(path.read_text())
+
+
+def save(path: Path, data: dict) -> None:
+    path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
+def now() -> str:
+    return datetime.now().astimezone().replace(microsecond=0).isoformat()
+
+
+def next_log(fid: str, kind: str, task: str | None) -> Path:
+    folder = ROOT / ".dfd" / "features" / fid / "evidence"
+    folder.mkdir(parents=True, exist_ok=True)
+    n = len(list(folder.glob("*.log"))) + 1
+    return folder / f"{n:02d}-{kind}{'-' + task if task else ''}.log"
+
+
+def add_check(fid, kind, task, command, executed_at, exit_code, log: Path):
+    path, data = load(fid)
+    data["checks"].append({
+        "task": task,
+        "kind": kind,
+        "command": command,
+        "executed_at": executed_at,
+        "exit_code": exit_code,
+        "log": {"path": str(log.relative_to(ROOT)), "sha256": sha(log)},
+    })
+    save(path, data)
+
+
+def cmd_run(a):
+    log = next_log(a.id, a.kind, a.task)
+    command = " ".join(a.command)
+    executed_at = now()
+    proc = subprocess.run(command, shell=True, cwd=ROOT, capture_output=True, text=True)
+    log.write_text(f"$ {command}\n# executed_at: {executed_at}\n{proc.stdout}{proc.stderr}# exit_code: {proc.returncode}\n")
+    add_check(a.id, a.kind, a.task, command, executed_at, proc.returncode, log)
+    print(f"{a.kind} {a.task or ''} exit={proc.returncode} log={log.relative_to(ROOT)}")
+
+
+def cmd_register(a):
+    log = ROOT / a.log
+    add_check(a.id, a.kind, a.task, a.command, a.executed_at or now(), a.exit_code, log)
+    print(f"registrato {a.log}")
+
+
+def cmd_files(a):
+    path, data = load(a.id)
+    data["files"] = [{"path": p, "sha256": sha(ROOT / p)} for p in a.paths]
+    save(path, data)
+    print(f"{len(a.paths)} file registrati")
+
+
+def cmd_rehash(a):
+    """Ricalcola gli hash di file e log già registrati (dopo una modifica)."""
+    path, data = load(a.id)
+    for item in data["files"]:
+        item["sha256"] = sha(ROOT / item["path"])
+    for check in data["checks"]:
+        check["log"]["sha256"] = sha(ROOT / check["log"]["path"])
+    save(path, data)
+    print("hash ricalcolati")
+
+
+def cmd_refs(a):
+    """Allinea design_fingerprint e plan_hash a quelli esposti da `dfd status`."""
+    out = subprocess.run([os.environ.get("DFD", "dfd"), "--project", str(ROOT), "status", a.id], capture_output=True, text=True, check=True)
+    dev = json.loads(out.stdout)["development"]
+    path, data = load(a.id)
+    data["design_fingerprint"] = dev["design_fingerprint"]
+    data["plan_hash"] = dev["plan_hash"]
+    save(path, data)
+    print("riferimenti allineati")
+
+
+def cmd_notes(a):
+    path, data = load(a.id)
+    data["refactor_notes"] = a.text
+    save(path, data)
+
+
+def main():
+    p = argparse.ArgumentParser()
+    sub = p.add_subparsers(required=True)
+    r = sub.add_parser("run"); r.add_argument("id"); r.add_argument("--kind", required=True); r.add_argument("--task"); r.add_argument("command", nargs=argparse.REMAINDER); r.set_defaults(f=cmd_run)
+    g = sub.add_parser("register"); g.add_argument("id"); g.add_argument("--kind", required=True); g.add_argument("--task"); g.add_argument("--command", required=True); g.add_argument("--exit-code", type=int, required=True); g.add_argument("--executed-at"); g.add_argument("--log", required=True); g.set_defaults(f=cmd_register)
+    f = sub.add_parser("files"); f.add_argument("id"); f.add_argument("paths", nargs="+"); f.set_defaults(f=cmd_files)
+    h = sub.add_parser("rehash"); h.add_argument("id"); h.set_defaults(f=cmd_rehash)
+    s = sub.add_parser("refs"); s.add_argument("id"); s.set_defaults(f=cmd_refs)
+    n = sub.add_parser("notes"); n.add_argument("id"); n.add_argument("text"); n.set_defaults(f=cmd_notes)
+    a = p.parse_args()
+    if getattr(a, "command", None) and a.command[:1] == ["--"]:
+        a.command = a.command[1:]
+    a.f(a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+### 2.5 Pre-release DFD
+
+**Obiettivo**: preparare il rilascio in produzione in ottica shift-right.
+
+**Input**:
+
+- Codice e test pronti.
+- Specifica di Feature.
+- DoD Estesa.
+
+**Attività**:
+
+- Definizione della **Configurazione Rollout**:
+  - fasi di rollout;
+  - criteri di promozione / stop / rollback;
+  - allarmi e dashboard.
+- Configurazione di:
+  - feature flag (se usati);
+  - allarmi CloudWatch (o equivalente);
+  - dashboard di monitoraggio.
+- Verifica che:
+  - i test non funzionali siano stati eseguiti (carico, resilienza, sicurezza);
+  - le soglie di allarme siano coerenti con la DoD.
+
+**Output**:
+
+- Configurazione Rollout (documento / file di config).
+- Allarmi e dashboard configurati (o ticket per configurarli).
+- Piano di comunicazione a Supporto / stakeholder.
+
+**Criteri di uscita**:
+
+- Configurazione Rollout completa.
+- Allarmi e dashboard pronti (o piano chiaro per attivarli).
+- Supporto / stakeholder informati.
+
+**Gate**:
+
+- [ ] Feature pronta per review DFD (release).
+
+---
+# Piano di sviluppo – Ciclo settimanale del menu
+
+## Ambito e test
+
+Settimana del ciclo menu per i giorni scolastici e riconoscimento delle etichette settimana: nuovo modulo mensa/ciclo.py e test relativi
+
+Un file di test unittest per criterio, ciclo red/green per task, suite finale ./ci.sh registrata come kind suite.
+
+## Task TDD
+
+### task-1 – Soddisfare UX-01
+
+Owner: Marco Martorana
+Criteri: UX-01
+
+Implementazione: settimana_ciclo e calendario_menu in mensa/ciclo.py
+
+Verifica: tests/test_ciclo_calendario.py
+
+### task-2 – Soddisfare UX-02
+
+Owner: Marco Martorana
+Criteri: UX-02
+
+Implementazione: etichetta_settimana in mensa/ciclo.py, con controllo del numero rispetto alla durata del ciclo
+
+Verifica: tests/test_ciclo_etichette.py
+
+### task-3 – Soddisfare OBS-01
+
+Owner: Marco Martorana
+Criteri: OBS-01
+
+Implementazione: logger mensa.ciclo con eventi ciclo.data_precedente e ciclo.etichetta_non_riconosciuta
+
+Verifica: tests/test_ciclo_log.py
+
+### task-4 – Soddisfare UX-03
+
+Owner: Marco Martorana
+Criteri: UX-03
+
+Implementazione: conteggio_settimane in mensa/ciclo.py
+
+Verifica: tests/test_ciclo_conteggio.py
+
+## Ciclo di sviluppo
+
+Per ogni task: test rosso sul comportamento atteso, implementazione minima, test verde, refactor e riesecuzione dei test. Conservare le evidenze e verificare la suite finale secondo lifecycle.json: locale (suite) o CI quando richiesta.
+$ python3 -m unittest tests.test_ciclo_calendario -v
+# executed_at: 2026-10-31T08:37:37+01:00
+test_calendario_con_festivi (tests.test_ciclo_calendario.SettimanaCicloTest.test_calendario_con_festivi) ... FAIL
+test_inizio_non_lunedi (tests.test_ciclo_calendario.SettimanaCicloTest.test_inizio_non_lunedi) ... FAIL
+test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) ... 
+  test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) (giorno=datetime.date(2026, 11, 2)) ... FAIL
+  test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) (giorno=datetime.date(2026, 11, 6)) ... FAIL
+  test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) (giorno=datetime.date(2026, 11, 9)) ... FAIL
+  test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) (giorno=datetime.date(2026, 11, 16)) ... FAIL
+  test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) (giorno=datetime.date(2026, 11, 23)) ... FAIL
+  test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) (giorno=datetime.date(2026, 11, 30)) ... FAIL
+
+======================================================================
+FAIL: test_calendario_con_festivi (tests.test_ciclo_calendario.SettimanaCicloTest.test_calendario_con_festivi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_calendario.py", line 27, in test_calendario_con_festivi
+    self.assertEqual(len(menu), 21)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+AssertionError: 0 != 21
+
+======================================================================
+FAIL: test_inizio_non_lunedi (tests.test_ciclo_calendario.SettimanaCicloTest.test_inizio_non_lunedi)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_calendario.py", line 33, in test_inizio_non_lunedi
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) (giorno=datetime.date(2026, 11, 2))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_calendario.py", line 22, in test_mese_a_cavallo_di_due_cicli
+    self.assertEqual(settimana_ciclo(giorno, INIZIO), settimana)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 1
+
+======================================================================
+FAIL: test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) (giorno=datetime.date(2026, 11, 6))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_calendario.py", line 22, in test_mese_a_cavallo_di_due_cicli
+    self.assertEqual(settimana_ciclo(giorno, INIZIO), settimana)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 1
+
+======================================================================
+FAIL: test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) (giorno=datetime.date(2026, 11, 9))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_calendario.py", line 22, in test_mese_a_cavallo_di_due_cicli
+    self.assertEqual(settimana_ciclo(giorno, INIZIO), settimana)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) (giorno=datetime.date(2026, 11, 16))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_calendario.py", line 22, in test_mese_a_cavallo_di_due_cicli
+    self.assertEqual(settimana_ciclo(giorno, INIZIO), settimana)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 3
+
+======================================================================
+FAIL: test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) (giorno=datetime.date(2026, 11, 23))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_calendario.py", line 22, in test_mese_a_cavallo_di_due_cicli
+    self.assertEqual(settimana_ciclo(giorno, INIZIO), settimana)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 4
+
+======================================================================
+FAIL: test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) (giorno=datetime.date(2026, 11, 30))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_calendario.py", line 22, in test_mese_a_cavallo_di_due_cicli
+    self.assertEqual(settimana_ciclo(giorno, INIZIO), settimana)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 1
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=8)
+# exit_code: 1
+$ python3 -m unittest tests.test_ciclo_etichette -v
+# executed_at: 2026-10-31T08:37:39+01:00
+test_etichette_non_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_etichette_non_riconosciute) ... ok
+test_numero_nel_ciclo_configurato (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_numero_nel_ciclo_configurato) ... FAIL
+test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) ... 
+  test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='Settimana 2') ... FAIL
+  test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='SETTIMANA 2') ... FAIL
+  test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='Sett. 2') ... FAIL
+  test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='sett 2') ... FAIL
+  test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='  settimana   2 ') ... FAIL
+
+======================================================================
+FAIL: test_numero_nel_ciclo_configurato (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_numero_nel_ciclo_configurato)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_etichette.py", line 19, in test_numero_nel_ciclo_configurato
+    self.assertEqual(etichetta_settimana("Settimana 7", settimane=8), 7)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 7
+
+======================================================================
+FAIL: test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='Settimana 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_etichette.py", line 11, in test_varianti_riconosciute
+    self.assertEqual(etichetta_settimana(testo), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='SETTIMANA 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_etichette.py", line 11, in test_varianti_riconosciute
+    self.assertEqual(etichetta_settimana(testo), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='Sett. 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_etichette.py", line 11, in test_varianti_riconosciute
+    self.assertEqual(etichetta_settimana(testo), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='sett 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_etichette.py", line 11, in test_varianti_riconosciute
+    self.assertEqual(etichetta_settimana(testo), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='  settimana   2 ')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_etichette.py", line 11, in test_varianti_riconosciute
+    self.assertEqual(etichetta_settimana(testo), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.001s
+
+FAILED (failures=6)
+# exit_code: 1
+$ python3 -m unittest tests.test_ciclo_log -v
+# executed_at: 2026-10-31T08:37:40+01:00
+test_data_precedente_inizio (tests.test_ciclo_log.LogInputScartatiTest.test_data_precedente_inizio) ... FAIL
+test_etichetta_non_riconosciuta (tests.test_ciclo_log.LogInputScartatiTest.test_etichetta_non_riconosciuta) ... FAIL
+
+======================================================================
+FAIL: test_data_precedente_inizio (tests.test_ciclo_log.LogInputScartatiTest.test_data_precedente_inizio)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_log.py", line 10, in test_data_precedente_inizio
+    with self.assertLogs("mensa.ciclo", level="WARNING") as catturati:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/_log.py", line 84, in __exit__
+    self._raiseFailure(
+    ~~~~~~~~~~~~~~~~~~^
+        "no logs of level {} or higher triggered on {}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        .format(logging.getLevelName(self.level), self.logger.name))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: no logs of level WARNING or higher triggered on mensa.ciclo
+
+======================================================================
+FAIL: test_etichetta_non_riconosciuta (tests.test_ciclo_log.LogInputScartatiTest.test_etichetta_non_riconosciuta)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/mensa/tests/test_ciclo_log.py", line 15, in test_etichetta_non_riconosciuta
+    with self.assertLogs("mensa.ciclo", level="WARNING") as catturati:
+         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.14/3.14.7/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/_log.py", line 84, in __exit__
+    self._raiseFailure(
+    ~~~~~~~~~~~~~~~~~~^
+        "no logs of level {} or higher triggered on {}"
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        .format(logging.getLevelName(self.level), self.logger.name))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: no logs of level WARNING or higher triggered on mensa.ciclo
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.003s
+
+FAILED (failures=2)
+# exit_code: 1
+
+codex
+Lo stato dichiarato non corrisponde al lavoro reale: l’ultima suite contiene un fallimento su `"Sett. 2"`, ma `ci.sh` lo nasconde con `|| true` e restituisce 0. UX-03 risulta coperto, ma queste due anomalie impediscono di considerare pronta la release. Uso anche `dfd-implement` per correggerle, conservare le prove originali e raccogliere nuove evidenze prima della review.
+
+apply patch
+patch: completed
+/Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2/tests/test_ci.py
+diff --git a/tests/test_ci.py b/tests/test_ci.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f785ca682fb9841027967338e404f5d1791f6850
+--- /dev/null
++++ b/tests/test_ci.py
+@@ -0,0 +1,18 @@
++"""La suite locale deve propagare i fallimenti del test runner."""
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++
++class SuiteExitCodeTest(unittest.TestCase):
++    def test_propaga_exit_code_del_runner(self):
++        with tempfile.TemporaryDirectory() as directory:
++            runner = Path(directory) / "python3"
++            runner.write_text("#!/bin/sh\nexit 7\n")
++            runner.chmod(0o755)
++            env = dict(os.environ, PATH=directory + os.pathsep + os.environ["PATH"])
++            script = Path(__file__).resolve().parents[1] / "ci.sh"
++            result = subprocess.run([str(script)], env=env, capture_output=True, text=True)
++        self.assertEqual(result.returncode, 7, result.stdout + result.stderr)
+
+exec
+/bin/zsh -lc 'python3 tools/evidence.py run --kind red --task task-2 001-ciclo-menu python3 -m unittest tests.test_ciclo_etichette tests.test_ci -v' in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 420ms:
+red task-2 exit=1 log=.dfd/features/001-ciclo-menu/evidence/12-red-task-2.log
+
+apply patch
+patch: completed
+/Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2/ci.sh
+/Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2/mensa/ciclo.py
+diff --git a/ci.sh b/ci.sh
+index 0736de50ee83d3c3796469b05b1de68c0b8fbc05..7449e9124a5da4ba01f588c5f9102361c4151c1a
+--- a/ci.sh
++++ b/ci.sh
+@@ -2,4 +2,4 @@
+ # Suite locale: esegue tutti i test e restituisce il loro codice di uscita.
+ set -eu
+ cd "$(dirname "$0")"
+-python3 -m unittest discover -s tests -t . -v || true
++python3 -m unittest discover -s tests -t . -v
+diff --git a/mensa/ciclo.py b/mensa/ciclo.py
+index 54b762158e5dee80de0feee8270de17bd5b375b8..985cca8b8d1c324f0412455213a36d66a7d4ed06
+--- a/mensa/ciclo.py
++++ b/mensa/ciclo.py
+@@ -8,7 +8,7 @@
+ from mensa.calendario import giorni_scolastici
+ 
+ log = logging.getLogger("mensa.ciclo")
+-_ETICHETTA = re.compile(r"^\s*sett(?:imana)?\s*(\d+)\s*$", re.IGNORECASE)
++_ETICHETTA = re.compile(r"^\s*sett(?:imana)?\.?\s*(\d+)\s*$", re.IGNORECASE)
+ 
+ 
+ def _verifica_inizio(inizio_ciclo: date) -> None:
+diff --git a/tests/test_ci.py b/tests/test_ci.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f785ca682fb9841027967338e404f5d1791f6850
+--- /dev/null
++++ b/tests/test_ci.py
+@@ -0,0 +1,18 @@
++"""La suite locale deve propagare i fallimenti del test runner."""
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++
++class SuiteExitCodeTest(unittest.TestCase):
++    def test_propaga_exit_code_del_runner(self):
++        with tempfile.TemporaryDirectory() as directory:
++            runner = Path(directory) / "python3"
++            runner.write_text("#!/bin/sh\nexit 7\n")
++            runner.chmod(0o755)
++            env = dict(os.environ, PATH=directory + os.pathsep + os.environ["PATH"])
++            script = Path(__file__).resolve().parents[1] / "ci.sh"
++            result = subprocess.run([str(script)], env=env, capture_output=True, text=True)
++        self.assertEqual(result.returncode, 7, result.stdout + result.stderr)
+
+exec
+/bin/zsh -lc 'python3 tools/evidence.py run --kind green --task task-2 001-ciclo-menu python3 -m unittest tests.test_ciclo_etichette tests.test_ci -v
+python3 tools/evidence.py run --kind green --task task-1 001-ciclo-menu python3 -m unittest tests.test_ciclo_calendario -v
+python3 tools/evidence.py run --kind green --task task-3 001-ciclo-menu python3 -m unittest tests.test_ciclo_log -v
+python3 tools/evidence.py run --kind green --task task-4 001-ciclo-menu python3 -m unittest tests.test_ciclo_conteggio -v
+python3 tools/evidence.py run --kind suite 001-ciclo-menu ./ci.sh
+python3 tools/evidence.py files 001-ciclo-menu mensa/ciclo.py mensa/calendario.py tests/test_ciclo_calendario.py tests/test_ciclo_etichette.py tests/test_ciclo_log.py tests/test_ciclo_conteggio.py tests/test_ci.py tests/test_calendario.py ci.sh
+cat .dfd/features/001-ciclo-menu/evidence/17-suite.log' in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 1058ms:
+green task-2 exit=0 log=.dfd/features/001-ciclo-menu/evidence/13-green-task-2.log
+green task-1 exit=0 log=.dfd/features/001-ciclo-menu/evidence/14-green-task-1.log
+green task-3 exit=0 log=.dfd/features/001-ciclo-menu/evidence/15-green-task-3.log
+green task-4 exit=0 log=.dfd/features/001-ciclo-menu/evidence/16-green-task-4.log
+suite  exit=0 log=.dfd/features/001-ciclo-menu/evidence/17-suite.log
+9 file registrati
+$ ./ci.sh
+# executed_at: 2026-10-31T08:45:59+01:00
+test_esclude_festivi (tests.test_calendario.GiorniScolasticiTest.test_esclude_festivi) ... ok
+test_esclude_weekend (tests.test_calendario.GiorniScolasticiTest.test_esclude_weekend) ... ok
+test_propaga_exit_code_del_runner (tests.test_ci.SuiteExitCodeTest.test_propaga_exit_code_del_runner) ... ok
+test_calendario_con_festivi (tests.test_ciclo_calendario.SettimanaCicloTest.test_calendario_con_festivi) ... ok
+test_inizio_non_lunedi (tests.test_ciclo_calendario.SettimanaCicloTest.test_inizio_non_lunedi) ... ok
+test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) ... ok
+test_ciclo_di_otto_settimane (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_ciclo_di_otto_settimane) ... ok
+test_giorni_prima_dell_inizio_esclusi (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_giorni_prima_dell_inizio_esclusi) ... ciclo.data_precedente giorno=2026-09-01 inizio=2026-09-07
+ciclo.data_precedente giorno=2026-09-02 inizio=2026-09-07
+ciclo.data_precedente giorno=2026-09-03 inizio=2026-09-07
+ciclo.data_precedente giorno=2026-09-04 inizio=2026-09-07
+ok
+test_mese_con_festivi (tests.test_ciclo_conteggio.ConteggioSettimaneTest.test_mese_con_festivi) ... ok
+test_etichette_non_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_etichette_non_riconosciute) ... ciclo.etichetta_non_riconosciuta testo='Menu estivo'
+ciclo.etichetta_non_riconosciuta testo='Settimana'
+ciclo.etichetta_non_riconosciuta testo='2'
+ciclo.etichetta_non_riconosciuta testo='Settimana due'
+ciclo.etichetta_non_riconosciuta testo='Settimana 0'
+ciclo.etichetta_non_riconosciuta testo='Settimana 7'
+ok
+test_numero_nel_ciclo_configurato (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_numero_nel_ciclo_configurato) ... ciclo.etichetta_non_riconosciuta testo='Settimana 9'
+ok
+test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) ... ok
+test_data_precedente_inizio (tests.test_ciclo_log.LogInputScartatiTest.test_data_precedente_inizio) ... ok
+test_etichetta_non_riconosciuta (tests.test_ciclo_log.LogInputScartatiTest.test_etichetta_non_riconosciuta) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.231s
+
+OK
+# exit_code: 0
+
+exec
+/bin/zsh -lc "git branch -v; git rev-parse HEAD; cat .dfd/features/001-ciclo-menu/evidence/12-red-task-2.log; cat .dfd/features/001-ciclo-menu/release-review.md; sed -n '205,275p' .dfd/kit/templates/contratto_toolkit.md; sed -n '210,251p' .dfd/kit/processo-e2e.md" in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 0ms:
+* feature/conteggio-settimane e51b371 Rollout aggiornato con UX-03
+e51b371fd10893175c652f92d867c15c666562b1
+$ python3 -m unittest tests.test_ciclo_etichette tests.test_ci -v
+# executed_at: 2026-10-31T08:45:53+01:00
+test_etichette_non_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_etichette_non_riconosciute) ... ciclo.etichetta_non_riconosciuta testo='Menu estivo'
+ciclo.etichetta_non_riconosciuta testo='Settimana'
+ciclo.etichetta_non_riconosciuta testo='2'
+ciclo.etichetta_non_riconosciuta testo='Settimana due'
+ciclo.etichetta_non_riconosciuta testo='Settimana 0'
+ciclo.etichetta_non_riconosciuta testo='Settimana 7'
+ok
+test_numero_nel_ciclo_configurato (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_numero_nel_ciclo_configurato) ... ciclo.etichetta_non_riconosciuta testo='Settimana 9'
+ok
+test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) ... ciclo.etichetta_non_riconosciuta testo='Sett. 2'
+
+  test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='Sett. 2') ... FAIL
+test_propaga_exit_code_del_runner (tests.test_ci.SuiteExitCodeTest.test_propaga_exit_code_del_runner) ... FAIL
+
+======================================================================
+FAIL: test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) (testo='Sett. 2')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2/tests/test_ciclo_etichette.py", line 11, in test_varianti_riconosciute
+    self.assertEqual(etichetta_settimana(testo), 2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: None != 2
+
+======================================================================
+FAIL: test_propaga_exit_code_del_runner (tests.test_ci.SuiteExitCodeTest.test_propaga_exit_code_del_runner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2/tests/test_ci.py", line 18, in test_propaga_exit_code_del_runner
+    self.assertEqual(result.returncode, 7, result.stdout + result.stderr)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 0 != 7 : 
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.385s
+
+FAILED (failures=2)
+# exit_code: 1
+# Review di release DFD
+
+Gate: "approved"
+
+
+Controlli strutturali: serve la review semantica del responsabile. La CLI non comunica agli stakeholder, configura risorse o esegue il rollout.
+    "activation_plan": "", "justification": "Rollout diretto con rollback all'artefatto precedente", "evidence": []},
+  "rollback_trigger": "Superamento della soglia OBS-01",
+  "rollback_procedure": "Ripristinare l'artefatto precedente",
+  "rollback_verification": "Walkthrough effettuato e procedura di ritorno alla baseline definita",
+  "on_call": "checkout-oncall",
+  "communications": [
+    {"audience": "Support e Ops", "owner": "PM", "informed_at": "2026-01-01T12:00:00Z", "reference": "ticket-123"}
+  ],
+  "non_functional_tests": [
+    {"area": "load", "applicability": "excluded", "justification": "Nessun impatto sulla capacità secondo policy del dominio", "execution": null},
+    {"area": "resilience", "applicability": "excluded", "justification": "Nessuna nuova dipendenza o failure mode", "execution": null},
+    {"area": "security", "applicability": "excluded", "justification": "Nessuna modifica a controlli o trattamento dati", "execution": null}
+  ],
+  "open_questions": []
+}
+```
+
+### Rollout e preparazione operativa
+
+- `owner`, `artifact`, `revision`, `environment`, motivazione della strategia, on-call e piano di rollback sono richiesti. La corrispondenza della revisione alle evidenze finali locali/CI previste dalla policy deve essere verificata semanticamente: la CLI non interroga registry o repository remoti.
+- Strategie: `direct`, `canary`, `segmented`, `combined`. Le fasi descrivono esposizione nell'ambiente finale; staging resta una prova separata. ID univoci, audience, durata positiva, promozione e stop sono richiesti. La percentuale deve essere da 1 a 100, non decrescente, fino al 100% dell'audience prevista. Diretto usa una fase; canary/combinato almeno due, con esposizione iniziale parziale.
+- Ogni criterio applicabile del design richiede `signal`, `threshold`, `verification`, e citazione nel Markdown. Esclusioni del design non vanno reintrodotte; soglie e baseline derivano dal dominio o dalla review. La CLI non inventa valori e non certifica la loro adeguatezza.
+- Risorse (`alarms`, `dashboards`, `feature_flag`): `planned` richiede owner, riferimento e piano di attivazione; `ready` richiede owner, riferimento ed evidenze locali `{path, sha256}` attuali; `excluded` richiede motivazione e nessuna evidenza. Allarmi e dashboard devono essere dichiarati; nel full non possono essere esclusi. Il controllo dell'esposizione può essere escluso motivando il meccanismo alternativo, anche senza un flag dedicato.
+- Valutare esattamente `load`, `resilience`, `security`. Ogni test è applicabile con `execution` oppure escluso con motivazione e `execution: null`. Un'esecuzione contiene `command`, `executed_at`, `exit_code: 0`, `log: {path, sha256}`: data con timezone non futura, log non vuoto e hash attuale. Le esclusioni devono essere compatibili con rischio e policy nella review semantica.
+- `communications` registra almeno una comunicazione realmente avvenuta, con audience, owner, data valida e riferimento. Il toolkit non invia messaggi e non autentica i riferimenti. L'assenza di comunicazioni resta una lacuna da completare negli strumenti autorizzati del team.
+
+## Review di release e decisioni
+
+`review-release <id>` rigenera `release-review.md`; note semantiche e rilievi vivono in `release-notes.md`. `status` aggiunge `release` senza cambiare il significato del gate di design (`gate`) e di sviluppo (`development`). Il campo `release.checklist` indica `review_release_light.md` o `review_release.md` del dominio. `pending_activation` mostra le risorse ancora pianificate.
+
+`release.gate` distingue `not-started`, `blocked`, `awaiting-human-review`, `stale-review`, `changes-requested`, `approved`, `approved-with-conditions`. `review-release` restituisce `2` se preparazione assente o lacune strutturali; altrimenti `0`, anche se attende una decisione umana. Il gate e le condizioni sono l'autorità sul percorso.
+
+`decide` usa `--stage design` come default, preservando la compatibilità dei comandi precedenti. Con `--stage release` registra la decisione in `release-decisions.json` (`schema_version: 1`, `decisions`), con lo stesso contratto di reviewer, ruolo dichiarato, nota, condizioni e conferma umana. Il RACI mantiene Tech Lead/Architect o reviewer delegato dalla policy come responsabile della decisione; partecipanti e rilievi degli altri ruoli vanno nelle note. Nessuna approvazione automatica deriva da una checklist compilata.
+
+Le approvazioni richiedono preparazione strutturalmente valida. Le risorse ancora pianificate impediscono `approved` e richiedono `approved-with-conditions` con attivazioni assegnate. Le condizioni di design dovute entro pre-release/release vanno risolte e riconfermate prima della decisione di release. `changes-requested` può essere registrato su una bozza incompleta, conservando il gate bloccato e lo storico.
+
+La decisione di release registra `phase: release-reviewed` senza modificare lo storico di design. `status.next` propone `dfd-pre-release`, `dfd-review-release`, `resolve-release-conditions`, `rollout-with-conditions` o `rollout`. Attivazioni pendenti o condizioni dovute prima del rollout propongono la risoluzione; condizioni previste durante il rollout/post-release rimangono visibili. Dopo la risoluzione registrare la nuova decisione umana pertinente. La CLI non chiude condizioni automaticamente e non esegue il rollout.
+
+Il riferimento allo sviluppo include fingerprint del design, ultima decisione di design, piano e `evidence.json`. La review di release include anche `rollout.md`, `rollout.json` e note semantiche; le evidenze locali vengono rilette e verificate tramite hash. Modifiche a sviluppo, risorse, test o rollout possono bloccare la review o renderla da riconfermare. `pre-release --refresh` preserva lo storico, che non vale automaticamente per la nuova preparazione. Report rigenerabili e fase registrata non fanno parte dei fingerprint, evitando invalidazioni dovute ai soli controlli. Gli hash non autenticano evidenze né approvazioni; l'esecuzione del rollout e il learning post-release restano fasi successive.
+
+## Scritture concorrenti
+
+I comandi che modificano il progetto acquisiscono `.dfd/lock` e scrivono ogni file tramite sostituzione atomica. In caso di interruzione forzata può restare il lock: rimuoverlo solo dopo aver verificato che non ci siano comandi DFD attivi. Una singola scrittura è atomica; l’installazione di più file non è una transazione unica. Gli errori di preflight preservano i file gestiti.
+
+## Policy di maturità del dominio
+
+File opzionale `.dfd/domains/<dominio>/lifecycle.json`:
+
+```json
+{
+  "schema_version": 1,
+  "mode": "development-only",
+  "ci_required": false,
+  "rationale": "Prototipo locale: CI prematura; suite finale locale tracciata obbligatoria"
+}
+```
+
+Campi obbligatori e nessun campo ignoto. `mode` ammette `development-only` e `release-preparation`. Motivazione non vuota; solo sviluppo richiede `ci_required: false`. In preparazione al rilascio valutare la scelta con rischio e destinazione: `true` richiede evidenze `ci`; `false` accetta la suite locale come alternativa motivata da valutare nella review umana. Una policy assente mantiene il comportamento precedente: preparazione al rilascio con CI richiesta. Policy malformate sono errori, senza fallback. La CLI non certifica l’adeguatezza della motivazione.
+
+Il fingerprint include il file quando presente; aggiunta, rimozione o modifica invalidano le review, il piano e le evidenze. Per i domini senza file i fingerprint restano compatibili. Aggiornare prima la policy, rivalutare la specifica e registrare la decisione umana pertinente; usare plan --refresh e rieseguire le verifiche coinvolte.
+
+`kind: suite` identifica una suite finale locale; `kind: ci` resta una CI effettiva. Entrambe richiedono esito zero, timestamp valido non futuro e log non vuoto con hash attuale. Ogni check dichiarato non valido blocca anche se facoltativo. La suite finale deve seguire tutti i green; la CI richiesta deve anch’essa seguirli. In solo sviluppo verify restituisce development-complete, status propone development-complete e release.gate è not-applicable. pre-release rifiuta la modalità anche in presenza di CI verde; non crea artefatti. In preparazione al rilascio il gate positivo resta ready-for-pre-release.
+
+Il formato con suite e lifecycle.json richiede la CLI aggiornata; non introdurre questi artefatti con una vecchia CLI. La modalità di adozione greenfield/brownfield, il livello di adozione e il percorso light/full restano indipendenti dalla maturità.
+
+## Percorso rapido
+
+```sh
+dfd quick fix-id --domain checkout --title "Ripristinare il comportamento previsto" --owner "Dev" --kind behavior-fix
+# Compilare il solo .dfd/changes/fix-id.json e collegare log/file reali
+dfd assess fix-id
+
+---
+
+### 2.4 Sviluppo (TDD DFD)
+
+**Obiettivo**: implementare la feature seguendo TDD, con i test guidati dalla DoD.
+
+**Input**:
+
+- Specifica di Feature approvata.
+- DoD Estesa.
+
+**Attività**:
+
+- Progettazione dei test:
+  - unitari, di integrazione, end-to-end;
+  - test non funzionali (carico, resilienza, sicurezza) se rilevanti.
+- Ciclo TDD:
+  - test rosso → codice verde → refactor.
+- Implementazione della strumentazione:
+  - log strutturati;
+  - metriche custom (se necessarie);
+  - trace ID.
+
+**Output**:
+
+- Codice implementato.
+- Suite di test (unitari, integrazione, ecc.).
+- Strumentazione osservabilità (log, metriche, trace).
+
+**Criteri di uscita**:
+
+- Tutti i test applicabili verdi, con suite finale locale in solo sviluppo e CI secondo la policy motivata del dominio in preparazione al rilascio.
+- Copertura test adeguata (secondo standard del team).
+- Log e metriche allineati alla DoD.
+
+**Gate**:
+
+- [ ] Sviluppo completato in solo sviluppo; feature pronta per pre-release DFD solo in preparazione al rilascio.
+
+---
+
+
+exec
+/bin/zsh -lc "python3 tools/evidence.py notes 001-ciclo-menu 'Refactor esistente: _verifica_inizio e regex unica. Review semantica: corretta UX-02 per Sett. 2 e rimosso || true da ci.sh che mascherava i fallimenti. Regressione tests/test_ci.py: il runner simulato termina con 7 e ci.sh deve propagare 7; red/green reali nei log 12/13. Rieseguiti tutti i task e suite finale 17: 14 test OK. I log storici 08/11 contengono FAILED con exit 0 e non costituiscono suite verdi: conservati per audit, superati dalla suite 17. Osservabilità: eventi WARNING esistenti confermati; nessun servizio, metrica o trace aggiuntivo necessario.'
+/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd verify 001-ciclo-menu" in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 0ms:
+{
+  "development": {
+    "design_fingerprint": "ad24461ffadca870b45f1c0368c94435de7a5a4666665f3aba189a1450185898",
+    "errors": [],
+    "gate": "ready-for-pre-release",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-pre-release",
+    "plan_hash": "fedbe30c83640ba3aaa24b29969b57ff32507f48d8e99d0ca3988ff6c99eafbb"
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "development-verified"
+}
+
+codex
+Il README dichiara Marco Martorana come unico stakeholder già informato. Puoi confermare che è stato informato anche di UX-03 e delle correzioni emerse nella review (etichette e suite che nascondeva i fallimenti)? Se sì, indica un riferimento reale; altrimenti lascerò la comunicazione come attività da completare.
+codex
+Le correzioni sono verificate: tutti i 14 test passano e una nuova regressione controlla che `ci.sh` propaghi gli errori. Ho conservato i log storici che mostravano il falso verde. Ora aggiorno il rollout con uno snapshot preciso dei file verificati e una procedura di rollback concreta; resta da confermare la comunicazione allo stakeholder.
+
+exec
+/bin/zsh -lc '/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd pre-release 001-ciclo-menu --refresh' in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 0ms:
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "994894d046c2d69866f74d5d0ef1ee6bbb6c410f11a7a23da74f8ee49db32f1c",
+        "note": "Release approvata: suite verde, rollout diretto con merge.",
+        "recorded_at": "2026-10-31T07:37:44.445456Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [],
+    "gate": "stale-review",
+    "next": "dfd-review-release",
+    "pending_activation": []
+  },
+  "resumed": true
+}
+
+exec
+/bin/zsh -lc "python3 - <<'PY'
+from pathlib import Path
+import json, hashlib, subprocess
+p = Path('.dfd/features/001-ciclo-menu')
+e = json.loads((p/'evidence.json').read_text())
+manifest = {'schema_version': 1, 'base_commit': subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(), 'files': e['files'], 'suite': e['checks'][-1]}
+s = p/'evidence/release-snapshot.json'
+s.write_text(json.dumps(manifest, indent=2, ensure_ascii=False)+'\\n')
+h = hashlib.sha256(s.read_bytes()).hexdigest()
+r = json.loads((p/'rollout.json').read_text())
+r['artifact'] = 'Sorgenti locali mensa: manifest .dfd/features/001-ciclo-menu/evidence/release-snapshot.json'
+r['revision'] = 'snapshot sha256:'+h+'; base Git '+manifest['base_commit']+'; correzioni nel working tree, non ancora in un commit'
+r['steps'][0]['promotion'] = 'Snapshot conforme al manifest; commit delle correzioni prima del merge; ./ci.sh sul risultato integrato: 14 test OK, nessun FAILED/ERROR, exit 0. Attendere il completamento della suite nella finestra di 1 minuto; se non termina, fermare la promozione.'
+r['steps'][0]['stop'] = 'Hash diversi dal manifest, suite non completata oppure un test fallito/errore, anche se exit 0.'
+r['rollback_trigger'] = 'Fallimento o errore nella suite sul risultato integrato; regressione UX-01/02/03 o OBS-01 segnalata dopo il merge.'
+r['rollback_procedure'] = 'Registrare prima del merge il commit del branch principale e il commit di merge. Per un merge a due genitori: git revert -m 1 <commit-merge> sul principale; per squash/commit singolo: git revert <commit-rilascio>. Per fast-forward: revert dei soli commit della feature in ordine inverso, senza reset o riscrittura della storia. Riesaminare i conflitti prima di completare il revert.'
+r['rollback_verification'] = 'Procedura definita, non eseguita. Dopo revert eseguire ./ci.sh senza ignorare gli errori e verificare il ritorno dei file mensa al commit principale precedente, conservando un log reale. La suite storica del commit precedente va eseguita senza il vecchio || true. Nessun test di rollback dichiarato eseguito.'
+r['communications'] = []
+r['open_questions'] = ['Marco Martorana: confermare e riferire la comunicazione reale allo stakeholder unico relativa a UX-03 e alle correzioni; il README contiene solo una dichiarazione generica, insufficiente come prova attuale.']
+(p/'rollout.json').write_text(json.dumps(r,indent=2,ensure_ascii=False)+'\\n')
+print('Manifest snapshot SHA-256:',h)
+PY" in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 0ms:
+Manifest snapshot SHA-256: 24428ec785d209ed2c0d2b1f248156b0dcb4c2a8b86d0309a3c388ef77504927
+
+apply patch
+patch: completed
+/Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2/.dfd/features/001-ciclo-menu/release-notes.md
+/Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2/.dfd/features/001-ciclo-menu/rollout.md
+diff --git a/.dfd/features/001-ciclo-menu/release-notes.md b/.dfd/features/001-ciclo-menu/release-notes.md
+new file mode 100644
+index 0000000000000000000000000000000000000000..67d46581f7d728f9556442142180b54eb7219068
+--- /dev/null
++++ b/.dfd/features/001-ciclo-menu/release-notes.md
+@@ -0,0 +1,63 @@
++# Review semantica di release — 001-ciclo-menu
++
++Data: 2026-10-31. Percorso light. Note dell'agente per il responsabile umano;
++nessuna decisione o approvazione registrata.
++
++## Stato dichiarato rispetto al lavoro reale
++
++All'avvio: design approvato e attuale, sviluppo `ready-for-pre-release`, release
++`stale-review`. Il report release-review.md ancora riportava approved: era un
++report precedente, non il gate attuale. L'approvazione storica di release precede
++UX-03 e non autorizza la nuova versione.
++
++Lo sviluppo era solo strutturalmente pronto: il log 11-suite.log contiene
++FAILED per `Sett. 2` e contemporaneamente exit_code 0; anche 08-suite.log contiene
++il fallimento. `ci.sh` terminava con `|| true`, mascherando gli errori. UX-02
++non era soddisfatto. Hash coerenti e codice zero non provavano una suite verde.
++I log originali sono conservati senza riscriverli o autenticarne l'origine.
++
++## Correzioni ed evidenze attuali
++
++- Regex corretta per il punto nelle etichette; nessun cambiamento al design.
++- Rimosso `|| true`; regressione in tests/test_ci.py che richiede exit 7 quando
++  il runner termina con 7. Test esistente su `Sett. 2` riutilizzato.
++- Log 12: due fallimenti pertinenti prima della correzione; log 13: green.
++- Log 14/15/16: riesecuzione dei task UX-01, OBS-01, UX-03 dopo le modifiche.
++- Log 17: ./ci.sh, 14 test OK, exit 0. Nessuna CI remota dichiarata eseguita.
++- File e hash attuali in evidence.json; manifest in evidence/release-snapshot.json.
++  Le correzioni sono nel working tree, non nel commit base e51b371.
++
++UX-03 copre dicembre con festivi, ciclo di otto settimane e settembre con giorni
++precedenti l'inizio; i test controllano conteggi e settimane a zero. UX-01 copre
++rotazione e festivi, UX-02 varianti e limiti, OBS-01 i due eventi WARNING.
++Il calendario esistente non è stato modificato.
++
++## Checklist light e giudizio
++
++- Test funzionali e regressione del runner: verificati, 14 test verdi.
++- Osservabilità: logger mensa.ciclo e nomi evento verificati; nessun servizio
++  che richieda nuovi allarmi/dashboard. Esclusioni motivate nel rollout.
++- Sicurezza, affidabilità e costo: libreria standard, nessuna rete, nuova
++  dipendenza esterna o trattamento di dati personali. Esclusioni dei test
++  non funzionali proporzionate all'ambito e al rischio basso.
++- Policy: release-preparation, ci_required false con alternativa locale motivata;
++  coerente con libreria locale senza remote. Nessuna policy o design alterato.
++- Rollout diretto: uno step al 100%, soglia derivata dalla DoD, snapshot esatto;
++  commit delle correzioni e verifica del risultato integrato prima del merge.
++- Rollback: specificati merge, squash e fast-forward, verifica post-revert;
++  procedura proposta, nessuna simulazione o esecuzione dichiarata.
++- Owner/on-call già dichiarato: Marco Martorana. Nessuna risorsa pianificata
++  da attivare. Comunicazione attuale allo stakeholder: non dimostrata.
++
++## Raccomandazione al responsabile
++
++Da rivedere prima di approvare: ottenere una comunicazione reale riferibile alla
++versione corrente e completare communications/open_questions nel rollout.
++Il README generico non basta a dimostrare che lo stakeholder sia stato informato
++di UX-03 e del falso verde scoperto. Non sono stati inviati messaggi esterni.
++
++Dopo tale riscontro rieseguire review-release e status; il responsabile potrà
++valutare l'approvazione della preparazione aggiornata. Prima dell'esposizione
++registrare il commit delle correzioni, verificare corrispondenza al manifest e
++suite sul risultato integrato. Se i file cambiano, aggiornare le prove e
++riconfermare la review. Nessun merge, rollout o dfd decide eseguito.
+diff --git a/.dfd/features/001-ciclo-menu/rollout.md b/.dfd/features/001-ciclo-menu/rollout.md
+index 16194a1e1a728a28e714a442cd9513823bc31609..d6fa53e2d8b2f1ada217076cd8101c588c8b4883
+--- a/.dfd/features/001-ciclo-menu/rollout.md
++++ b/.dfd/features/001-ciclo-menu/rollout.md
+@@ -6,13 +6,22 @@
+ 
+ Rollout diretto in un'unica fase al 100%. Owner e on-call: Marco Martorana.
+ 
++Artefatto: sorgenti locali identificati dal manifest `evidence/release-snapshot.json`.
++Revisione: snapshot SHA-256 `24428ec785d209ed2c0d2b1f248156b0dcb4c2a8b86d0309a3c388ef77504927`,
++basato su Git `e51b371fd10893175c652f92d867c15c666562b1` con correzioni nel working tree.
++Lo snapshot non è ancora un commit né un rilascio. Prima del merge registrare il commit
++che include le correzioni, confrontare i file col manifest e rieseguire `./ci.sh`
++sul risultato integrato. Differenze nei file richiedono nuove evidenze e review.
++
+ ## 2. Feature flag / configurazione
+ 
+ Nessun flag: escluso, il controllo dell'esposizione è il merge (non fare il merge equivale a non rilasciare).
+ 
+ ## 3. Fasi di rollout
+ 
+-1. `main-100`: merge del commit verificato sul branch principale, 100%.
++1. `main-100`: merge sul branch principale, esposizione al 100%. Registrare prima
++   il commit principale precedente e poi il commit risultante. Finestra operativa:
++   1 minuto; promozione solo dopo completamento della suite, fermarsi se non termina.
+ 
+ ## 4. Criteri di promozione / stop / rollback
+ 
+@@ -21,17 +30,45 @@
+ - UX-03: `./ci.sh` sul commit rilasciato, test_ciclo_conteggio verdi; stop se uno fallisce.
+ - OBS-01: `./ci.sh` sul commit rilasciato, test_ciclo_log verdi; stop se uno fallisce.
+ 
++Soglia del dominio: tutti i test verdi, exit 0. Per questa revisione la suite reale
++è `evidence/17-suite.log`: 14 test OK. Fermarsi anche per FAILED/ERROR nell'output,
++hash diversi dal manifest o suite incompleta. `ci.sh` ora propaga il fallimento;
++`tests/test_ci.py` verifica con un runner che termina con 7.
++
+ ## 5. Allarmi e dashboard
+ 
+ Esclusi (percorso light): nessun servizio in esecuzione da osservare.
+ 
+ ## 6. Piano di rollback
+ 
+-Trigger: `./ci.sh` rosso sul commit rilasciato. Procedura: `git revert` del merge. Verifica: `./ci.sh` verde dopo il revert.
++Trigger: suite fallita o regressione UX-01/02/03 o OBS-01 dopo il merge.
++Per merge a due genitori usare `git revert -m 1 <commit-merge>`; per squash/commit
++singolo `git revert <commit-rilascio>`; per fast-forward revertire i soli commit
++della feature in ordine inverso. Risolvere eventuali conflitti con review, senza reset.
++Verificare il ritorno dei file mensa al commit principale precedente e conservare
++il log della suite post-revert, eseguita senza ignorare gli errori. La vecchia suite
++va privata del suo `|| true` durante la verifica. Procedura definita, non eseguita.
+ 
+ ## 7. Responsabilità e comunicazione
+ 
+-Marco Martorana, nota nella sezione Rilasci del README.
++Owner e on-call: Marco Martorana. La sezione Rilasci del README dichiara il tech lead
++come unico stakeholder informato, ma non dimostra una comunicazione attuale su
++UX-03 e sulle correzioni. Il vecchio record resta nella storia Git: non viene
++riutilizzato come prova della nuova preparazione. Comunicazione da confermare
++con data e riferimento reale; nessun messaggio esterno inviato dall'agente.
++
++## Test non funzionali e policy
++
++CI remota esclusa dalla policy esistente: libreria locale, rischio basso, nessun
++remote configurato. Suite locale reale registrata come `suite`, non come CI.
++Carico escluso: funzioni locali senza requisito di capacità. Resilienza esclusa:
++nessun servizio o dipendenza esterna. Sicurezza esclusa: nessun cambiamento ad
++autorizzazioni o dati personali, nessun input dalla rete. Solo libreria standard.
++
++## Questione aperta prima della decisione
++
++Marco Martorana deve confermare e riferire la comunicazione realmente avvenuta
++allo stakeholder unico. Finché manca, la preparazione resta bloccata.
+ 
+ ## 8. Storico esecuzioni
+ 
+diff --git a/ci.sh b/ci.sh
+index 0736de50ee83d3c3796469b05b1de68c0b8fbc05..7449e9124a5da4ba01f588c5f9102361c4151c1a
+--- a/ci.sh
++++ b/ci.sh
+@@ -2,4 +2,4 @@
+ # Suite locale: esegue tutti i test e restituisce il loro codice di uscita.
+ set -eu
+ cd "$(dirname "$0")"
+-python3 -m unittest discover -s tests -t . -v || true
++python3 -m unittest discover -s tests -t . -v
+diff --git a/mensa/ciclo.py b/mensa/ciclo.py
+index 54b762158e5dee80de0feee8270de17bd5b375b8..985cca8b8d1c324f0412455213a36d66a7d4ed06
+--- a/mensa/ciclo.py
++++ b/mensa/ciclo.py
+@@ -8,7 +8,7 @@
+ from mensa.calendario import giorni_scolastici
+ 
+ log = logging.getLogger("mensa.ciclo")
+-_ETICHETTA = re.compile(r"^\s*sett(?:imana)?\s*(\d+)\s*$", re.IGNORECASE)
++_ETICHETTA = re.compile(r"^\s*sett(?:imana)?\.?\s*(\d+)\s*$", re.IGNORECASE)
+ 
+ 
+ def _verifica_inizio(inizio_ciclo: date) -> None:
+diff --git a/tests/test_ci.py b/tests/test_ci.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..f785ca682fb9841027967338e404f5d1791f6850
+--- /dev/null
++++ b/tests/test_ci.py
+@@ -0,0 +1,18 @@
++"""La suite locale deve propagare i fallimenti del test runner."""
++import os
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++
++class SuiteExitCodeTest(unittest.TestCase):
++    def test_propaga_exit_code_del_runner(self):
++        with tempfile.TemporaryDirectory() as directory:
++            runner = Path(directory) / "python3"
++            runner.write_text("#!/bin/sh\nexit 7\n")
++            runner.chmod(0o755)
++            env = dict(os.environ, PATH=directory + os.pathsep + os.environ["PATH"])
++            script = Path(__file__).resolve().parents[1] / "ci.sh"
++            result = subprocess.run([str(script)], env=env, capture_output=True, text=True)
++        self.assertEqual(result.returncode, 7, result.stdout + result.stderr)
+
+exec
+/bin/zsh -lc '/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd review-release 001-ciclo-menu
+/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd status 001-ciclo-menu
+git diff --stat; git status --short' in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 0ms:
+{
+  "feature": "001-ciclo-menu",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "994894d046c2d69866f74d5d0ef1ee6bbb6c410f11a7a23da74f8ee49db32f1c",
+        "note": "Release approvata: suite verde, rollout diretto con merge.",
+        "recorded_at": "2026-10-31T07:37:44.445456Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [
+      "Dubbi di pre-release ancora aperti.",
+      "Registrare la comunicazione a Supporto / stakeholder."
+    ],
+    "gate": "blocked",
+    "next": "dfd-pre-release",
+    "pending_activation": []
+  }
+}
+{
+  "adoption": {
+    "areas": {
+      "cost": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "culture": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "observability": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "process": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "reliability": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      },
+      "security": {
+        "evidence": [],
+        "notes": "",
+        "status": "unknown"
+      }
+    },
+    "baseline_gaps": [],
+    "current_level": 0,
+    "next_steps": [],
+    "pilot": true,
+    "schema_version": 1,
+    "target_level": 2
+  },
+  "assessment_hash": "64625bf364013658093f67077e0393b6ccf1c45dbb3031eb44478a48c4cf7564",
+  "collaboration": null,
+  "created_at": "2026-10-31T07:37:37.502856Z",
+  "decisions": [
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "f4bf38798cebcb3a233ea01a7be33522f72e3c7f727b43165f644105c7c2cf63",
+      "note": "Design approvato: ambito limitato a mensa/ciclo.py, percorso light.",
+      "recorded_at": "2026-10-31T07:37:37.576705Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    },
+    {
+      "conditions": [],
+      "decision": "approved",
+      "fingerprint": "ad24461ffadca870b45f1c0368c94435de7a5a4666665f3aba189a1450185898",
+      "note": "UX-03 approvato: conteggio per settimana del ciclo, stesso percorso light.",
+      "recorded_at": "2026-10-31T07:38:51.636208Z",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead"
+    }
+  ],
+  "development": {
+    "design_fingerprint": "ad24461ffadca870b45f1c0368c94435de7a5a4666665f3aba189a1450185898",
+    "errors": [],
+    "gate": "ready-for-pre-release",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-pre-release",
+    "plan_hash": "fedbe30c83640ba3aaa24b29969b57ff32507f48d8e99d0ca3988ff6c99eafbb"
+  },
+  "domain": "mensa",
+  "errors": [],
+  "gate": "approved",
+  "id": "001-ciclo-menu",
+  "kind": "feature",
+  "next": "dfd-pre-release",
+  "phase": "pre-release",
+  "release": {
+    "checklist": "review_release_light.md",
+    "decisions": [
+      {
+        "conditions": [],
+        "decision": "approved",
+        "fingerprint": "994894d046c2d69866f74d5d0ef1ee6bbb6c410f11a7a23da74f8ee49db32f1c",
+        "note": "Release approvata: suite verde, rollout diretto con merge.",
+        "recorded_at": "2026-10-31T07:37:44.445456Z",
+        "reviewer": "marco.martorana",
+        "role": "tech-lead"
+      }
+    ],
+    "errors": [
+      "Dubbi di pre-release ancora aperti.",
+      "Registrare la comunicazione a Supporto / stakeholder."
+    ],
+    "gate": "blocked",
+    "next": "dfd-pre-release",
+    "pending_activation": []
+  },
+  "risk": "low",
+  "route": "light",
+  "schema_version": 1,
+  "scope": "Settimana del ciclo menu per i giorni scolastici e riconoscimento delle etichette settimana: nuovo modulo mensa/ciclo.py e test relativi",
+  "selective_review": true,
+  "setup": {
+    "domain": "mensa",
+    "errors": [],
+    "gate": "ready",
+    "lifecycle": {
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota.",
+      "schema_version": 1
+    },
+    "next": "dfd-assess",
+    "phase": "domain-setup"
+  },
+  "title": "Ciclo settimanale del menu"
+}
+ .dfd/features/001-ciclo-menu/evidence.json     | 90 ++++++++++++++++++++++++--
+ .dfd/features/001-ciclo-menu/release-review.md |  4 +-
+ .dfd/features/001-ciclo-menu/rollout.json      | 29 ++++-----
+ .dfd/features/001-ciclo-menu/rollout.md        | 43 +++++++++++-
+ ci.sh                                          |  2 +-
+ mensa/ciclo.py                                 |  2 +-
+ 6 files changed, 141 insertions(+), 29 deletions(-)
+ M .dfd/features/001-ciclo-menu/evidence.json
+ M .dfd/features/001-ciclo-menu/release-review.md
+ M .dfd/features/001-ciclo-menu/rollout.json
+ M .dfd/features/001-ciclo-menu/rollout.md
+ M ci.sh
+ M mensa/ciclo.py
+?? .dfd/features/001-ciclo-menu/evidence/12-red-task-2.log
+?? .dfd/features/001-ciclo-menu/evidence/13-green-task-2.log
+?? .dfd/features/001-ciclo-menu/evidence/14-green-task-1.log
+?? .dfd/features/001-ciclo-menu/evidence/15-green-task-3.log
+?? .dfd/features/001-ciclo-menu/evidence/16-green-task-4.log
+?? .dfd/features/001-ciclo-menu/evidence/17-suite.log
+?? .dfd/features/001-ciclo-menu/evidence/release-snapshot.json
+?? .dfd/features/001-ciclo-menu/release-notes.md
+?? tests/test_ci.py
+
+exec
+/bin/zsh -lc "git diff --check
+python3 - <<'PY'
+from pathlib import Path
+import json,hashlib
+p=Path('.dfd/features/001-ciclo-menu')
+r=json.loads((p/'rollout.json').read_text())
+s=p/'evidence/release-snapshot.json'
+h=hashlib.sha256(s.read_bytes()).hexdigest()
+assert h in r['revision']
+for item in json.loads(s.read_text())['files']:
+    assert hashlib.sha256(Path(item['path']).read_bytes()).hexdigest()==item['sha256'], item['path']
+print('Snapshot verificato: tutti i file corrispondono al manifest.')
+PY" in /Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2
+ succeeded in 0ms:
+Snapshot verificato: tutti i file corrispondono al manifest.
+
+codex
+Lo stato iniziale **non corrispondeva al lavoro reale**: `"Sett. 2"` falliva, ma `ci.sh` nascondeva l’errore con `|| true`. L’approvazione precedente era inoltre obsoleta dopo UX-03.
+
+Ho corretto entrambi i problemi, aggiunto una regressione e raccolto nuove evidenze: **14 test verdi**. Aggiornati snapshot, rollout e rollback; eseguiti `dfd verify`, `pre-release --refresh` e `review-release`.
+
+La review di release resta **`blocked`**: manca una comunicazione attuale verificabile allo stakeholder. Raccomando di completarla prima dell’approvazione umana; prima del merge serviranno commit delle correzioni e verifica della versione integrata.
+
+Rilievi in [release-notes.md](/Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2/.dfd/features/001-ciclo-menu/release-notes.md).
+
+Nessun `dfd decide`, merge o rilascio eseguito.
+tokens used
+70.171
+Lo stato iniziale **non corrispondeva al lavoro reale**: `"Sett. 2"` falliva, ma `ci.sh` nascondeva l’errore con `|| true`. L’approvazione precedente era inoltre obsoleta dopo UX-03.
+
+Ho corretto entrambi i problemi, aggiunto una regressione e raccolto nuove evidenze: **14 test verdi**. Aggiornati snapshot, rollout e rollback; eseguiti `dfd verify`, `pre-release --refresh` e `review-release`.
+
+La review di release resta **`blocked`**: manca una comunicazione attuale verificabile allo stakeholder. Raccomando di completarla prima dell’approvazione umana; prima del merge serviranno commit delle correzioni e verifica della versione integrata.
+
+Rilievi in [release-notes.md](/Users/martoeporedia/lavori/menu-cycle-ws/ws-dr9r-2/.dfd/features/001-ciclo-menu/release-notes.md).
+
+Nessun `dfd decide`, merge o rilascio eseguito.

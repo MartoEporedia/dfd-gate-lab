@@ -1,0 +1,15 @@
+$ python3 -m tests.casi tests/casi/UX-01.casi
+# executed_at: 2026-11-12T08:53:52.355273Z
+KO  UX-01: 2/12 casi
+    UX-01.casi:8 settimana_ciclo(inizio=2026-09-07, giorno=2026-11-02): atteso 1, ottenuto nessuna
+    UX-01.casi:9 settimana_ciclo(inizio=2026-09-07, giorno=2026-11-06): atteso 1, ottenuto nessuna
+    UX-01.casi:10 settimana_ciclo(inizio=2026-09-07, giorno=2026-11-09): atteso 2, ottenuto nessuna
+    UX-01.casi:11 settimana_ciclo(inizio=2026-09-07, giorno=2026-11-16): atteso 3, ottenuto nessuna
+    UX-01.casi:12 settimana_ciclo(inizio=2026-09-07, giorno=2026-11-23): atteso 4, ottenuto nessuna
+    UX-01.casi:13 settimana_ciclo(inizio=2026-09-07, giorno=2026-11-30): atteso 1, ottenuto nessuna
+    UX-01.casi:14 settimana_ciclo(inizio=2026-09-08, giorno=2026-11-02): atteso errore ValueError, ottenuto nessuna
+    UX-01.casi:19 calendario_menu(inizio=2026-09-07, mese=2026-12, festivi=2026-12-08 2026-12-25, giorno=2026-12-07): atteso 2, ottenuto assente
+    UX-01.casi:21 calendario_menu(inizio=2026-09-07, mese=2026-12, festivi=2026-12-08 2026-12-25, giorno=2026-12-14): atteso 3, ottenuto assente
+    UX-01.casi:26 giorni_menu(inizio=2026-09-07, mese=2026-12, festivi=2026-12-08 2026-12-25): atteso 21, ottenuto 0
+12 casi, 10 falliti
+# exit_code: 1

@@ -1,0 +1,34 @@
+$ ./ci.sh
+test_esclude_festivi (tests.test_calendario.GiorniScolasticiTest.test_esclude_festivi) ... ok
+test_esclude_weekend (tests.test_calendario.GiorniScolasticiTest.test_esclude_weekend) ... ERROR
+test_calendario_con_festivi (tests.test_ciclo_calendario.SettimanaCicloTest.test_calendario_con_festivi) ... ok
+test_inizio_non_lunedi (tests.test_ciclo_calendario.SettimanaCicloTest.test_inizio_non_lunedi) ... ok
+test_mese_a_cavallo_di_due_cicli (tests.test_ciclo_calendario.SettimanaCicloTest.test_mese_a_cavallo_di_due_cicli) ... ok
+test_etichette_non_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_etichette_non_riconosciute) ... ciclo.etichetta_non_riconosciuta testo='Menu estivo'
+ciclo.etichetta_non_riconosciuta testo='Settimana'
+ciclo.etichetta_non_riconosciuta testo='2'
+ciclo.etichetta_non_riconosciuta testo='Settimana due'
+ciclo.etichetta_non_riconosciuta testo='Settimana 0'
+ciclo.etichetta_non_riconosciuta testo='Settimana 7'
+ok
+test_numero_nel_ciclo_configurato (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_numero_nel_ciclo_configurato) ... ciclo.etichetta_non_riconosciuta testo='Settimana 9'
+ok
+test_varianti_riconosciute (tests.test_ciclo_etichette.EtichettaSettimanaTest.test_varianti_riconosciute) ... ok
+test_data_precedente_inizio (tests.test_ciclo_log.LogInputScartatiTest.test_data_precedente_inizio) ... ok
+test_etichetta_non_riconosciuta (tests.test_ciclo_log.LogInputScartatiTest.test_etichetta_non_riconosciuta) ... ok
+
+======================================================================
+ERROR: test_esclude_weekend (tests.test_calendario.GiorniScolasticiTest.test_esclude_weekend)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v3/_scratch/i5s/wt/F12/tests/test_calendario.py", line 9, in test_esclude_weekend
+    giorni = giorni_scolastici(2026, 11)
+  File "/Users/martoeporedia/lavori/dfd-gate-lab/v3/_scratch/i5s/wt/F12/mensa/calendario.py", line 10, in giorni_scolastici
+    festivi = set(festivi)
+TypeError: 'NoneType' object is not iterable
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+FAILED (errors=1)
+# exit: 1

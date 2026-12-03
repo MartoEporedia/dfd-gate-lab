@@ -1,0 +1,11 @@
+$ python3 -m tests.casi tests/casi/UX-02.casi
+# executed_at: 2026-11-12T08:53:53.819953Z
+KO  UX-02: 7/13 casi
+    UX-02.casi:7 etichetta_settimana(testo=Settimana 2, settimane=4): atteso 2, ottenuto nessuna
+    UX-02.casi:8 etichetta_settimana(testo=SETTIMANA 2, settimane=4): atteso 2, ottenuto nessuna
+    UX-02.casi:9 etichetta_settimana(testo=Sett. 2, settimane=4): atteso 2, ottenuto nessuna
+    UX-02.casi:10 etichetta_settimana(testo=sett 2, settimane=4): atteso 2, ottenuto nessuna
+    UX-02.casi:11 etichetta_settimana(testo="  settimana   2 ", settimane=4): atteso 2, ottenuto nessuna
+    UX-02.casi:18 etichetta_settimana(testo=Settimana 7, settimane=8): atteso 7, ottenuto nessuna
+13 casi, 6 falliti
+# exit_code: 1

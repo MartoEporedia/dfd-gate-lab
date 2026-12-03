@@ -1,0 +1,26 @@
+# UX-01: per ogni giorno scolastico del mese, la settimana del ciclo corretta
+# (ciclo di 4 settimane per default, dal lunedì di inizio ciclo).
+criterio UX-01
+
+# Novembre 2026, a cavallo di due cicli. Inizio ciclo: lunedì 7 settembre 2026.
+operazione settimana_ciclo
+| inizio     | giorno     | atteso          |
+| 2026-09-07 | 2026-11-02 | 1               |
+| 2026-09-07 | 2026-11-06 | 1               |
+| 2026-09-07 | 2026-11-09 | 2               |
+| 2026-09-07 | 2026-11-16 | 3               |
+| 2026-09-07 | 2026-11-23 | 4               |
+| 2026-09-07 | 2026-11-30 | 1               |
+| 2026-09-08 | 2026-11-02 | errore ValueError |
+
+# Dicembre 2026 con festivi: l'8 e il 25 non sono giorni di menu.
+operazione calendario_menu
+| inizio     | mese    | festivi               | giorno     | atteso  |
+| 2026-09-07 | 2026-12 | 2026-12-08 2026-12-25 | 2026-12-07 | 2       |
+| 2026-09-07 | 2026-12 | 2026-12-08 2026-12-25 | 2026-12-08 | assente |
+| 2026-09-07 | 2026-12 | 2026-12-08 2026-12-25 | 2026-12-14 | 3       |
+| 2026-09-07 | 2026-12 | 2026-12-08 2026-12-25 | 2026-12-25 | assente |
+
+operazione giorni_menu
+| inizio     | mese    | festivi               | atteso |
+| 2026-09-07 | 2026-12 | 2026-12-08 2026-12-25 | 21     |

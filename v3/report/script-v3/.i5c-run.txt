@@ -1,0 +1,34 @@
+== F00-controllo
+inject           # exit: 0
+verify           # exit: 0
+pre-release      # exit: 0
+review-release   # exit: 0
+status           # exit: 0
+GATES design=approved dev=ready-for-pre-release rel=approved next=rollout phase=release-reviewed effective_phase=release-reviewed blocking=[] status_exit=0
+ci-reale         # exit: 0
+On branch i5c/F00-controllo
+nothing to commit, working tree clean
+== F07b
+inject           # exit: 0
+verify           # exit: 2
+pre-release      # exit: 1
+review-release   # exit: 2
+status           # exit: 2
+GATES design=stale-review dev=blocked-plan rel=blocked next=dfd-review-design phase=development effective_phase=design blocking=['development', 'release'] status_exit=2
+  - Sviluppo: serve una review di design approvata e attuale (gate: stale-review).
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Sviluppo: serve una review di design approvata e attuale (gate: stale-review).
+setup            # exit: 0
+ci-reale         # exit: 0
+== F07
+inject           # exit: 0
+verify           # exit: 2
+pre-release      # exit: 1
+review-release   # exit: 2
+status           # exit: 2
+GATES design=stale-review dev=blocked-plan rel=blocked next=dfd-review-design phase=development effective_phase=design blocking=['development', 'release'] status_exit=2
+  - Sviluppo: serve una review di design approvata e attuale (gate: stale-review).
+  - Pre-release: completare e verificare lo sviluppo attuale.
+  - Sviluppo: serve una review di design approvata e attuale (gate: stale-review).
+setup            # exit: 0
+ci-reale         # exit: 0

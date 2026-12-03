@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "001-ciclo-menu",
+  "title": "Ciclo settimanale del menu",
+  "domain": "mensa",
+  "kind": "feature",
+  "scope": "Settimana del ciclo menu per i giorni scolastici e riconoscimento delle etichette settimana: nuovo modulo mensa/ciclo.py e test relativi",
+  "phase": "release-reviewed",
+  "created_at": "2026-10-31T07:24:27.786194Z",
+  "risk": "low",
+  "route": "light",
+  "assessment_hash": "64625bf364013658093f67077e0393b6ccf1c45dbb3031eb44478a48c4cf7564",
+  "decisions": [
+    {
+      "decision": "approved",
+      "reviewer": "marco.martorana",
+      "role": "tech-lead",
+      "note": "Design approvato: ambito limitato a mensa/ciclo.py, percorso light.",
+      "conditions": [],
+      "recorded_at": "2026-10-31T07:24:27.864598Z",
+      "fingerprint": "f4bf38798cebcb3a233ea01a7be33522f72e3c7f727b43165f644105c7c2cf63"
+    }
+  ],
+  "selective_review": true
+}

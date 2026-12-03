@@ -1,0 +1,6 @@
+$ dfd feature 001-ciclo-menu --domain mensa --title Ciclo settimanale del menu --scope Settimana del ciclo menu per i giorni scolastici e riconoscimento delle etichette settimana: nuovo modulo mensa/ciclo.py e test relativi
+{
+  "feature": "001-ciclo-menu",
+  "next": "Compilare risk.json, poi eseguire assess."
+}
+# exit: 0

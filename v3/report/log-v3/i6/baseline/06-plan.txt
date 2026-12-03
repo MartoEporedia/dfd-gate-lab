@@ -1,0 +1,8 @@
+$ dfd plan 001-ciclo-menu
+{
+  "feature": "001-ciclo-menu",
+  "next": "dfd-implement",
+  "phase": "development",
+  "resumed": false
+}
+# exit: 0

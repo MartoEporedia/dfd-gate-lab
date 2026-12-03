@@ -1,0 +1,3 @@
+$ dfd pre-release 001-ciclo-menu --refresh  (cwd: _scratch/r2/wt/F11c)
+DFD: Pre-release: completare e verificare lo sviluppo attuale.; Suite finale locale/CI non verde o non valida.; Suite eseguita su una versione diversa dei file: mensa/ciclo.py; rieseguire la suite.
+# exit: 1

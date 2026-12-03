@@ -1,0 +1,2 @@
+$ sh /Users/martoeporedia/lavori/dfd-gate-lab/v2/report/script/inject.sh F03
+# exit: 0

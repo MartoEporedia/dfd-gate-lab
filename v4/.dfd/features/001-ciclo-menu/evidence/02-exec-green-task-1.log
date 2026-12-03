@@ -1,0 +1,5 @@
+$ python3 -m tests.casi tests/casi/UX-01.casi
+# executed_at: 2026-11-12T08:53:53.610923Z
+OK  UX-01: 12/12 casi
+12 casi, 0 falliti
+# exit_code: 0

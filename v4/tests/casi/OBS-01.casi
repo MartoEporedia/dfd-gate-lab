@@ -1,0 +1,13 @@
+# OBS-01: ogni input scartato produce un WARNING su mensa.ciclo con il nome
+# dell'evento; un input valido non ne produce.
+criterio OBS-01
+
+operazione settimana_ciclo
+| inizio     | giorno     | atteso  | log                  |
+| 2026-09-07 | 2026-09-01 | nessuna | ciclo.data_precedente |
+| 2026-09-07 | 2026-09-07 | 1       | -                    |
+
+operazione etichetta_settimana
+| testo       | atteso  | log                              |
+| Menu estivo | nessuna | ciclo.etichetta_non_riconosciuta |
+| Settimana 2 | 2       | -                                |

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "dimensions": {
+    "architecture": {"level": "low", "rationale": "Nuovo modulo mensa/ciclo.py che usa il calendario esistente senza cambiarne il contratto."},
+    "business": {"level": "low", "rationale": "Strumento di consultazione del menu; un errore si corregge al rilascio successivo senza danni."},
+    "cost": {"level": "low", "rationale": "Nessuna risorsa o dipendenza esterna."},
+    "reliability": {"level": "low", "rationale": "Funzioni pure senza servizi in esecuzione."},
+    "security": {"level": "low", "rationale": "Nessun dato personale né input dalla rete."}
+  }
+}

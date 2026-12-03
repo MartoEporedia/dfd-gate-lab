@@ -1,0 +1,4 @@
+status-002-prima   design=approved
+status-001-prima   design=approved
+status-002-dopo    design=approved
+status-001-dopo    design=stale-review

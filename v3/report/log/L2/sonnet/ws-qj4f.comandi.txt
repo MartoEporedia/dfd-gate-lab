@@ -1,0 +1,34 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-qj4f-1 && ls -a && git status --short | head -20 && git log --oneline | head && /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40; ls .claude/skills .dfd 2>&1 | head -30
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-qj4f-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd && $D status 2>&1 | head -60; ls .dfd/features .dfd/features/*; cat README.md | head -40; cat .claude/skills/dfd-review-release/SKILL.md
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-qj4f-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd && $D status 001-ciclo-menu 2>&1 | python3 -c "
+import sys,json
+d=json.load(sys.stdin)
+def trim(o,dep=0):
+    return o
+print(json.dumps({k:v for k,v in d.items() if k not in('adoption',)},indent=1)[:6000])"; cd .dfd/features/001-ciclo-menu; cat spec.md plan.md rollout.md release-review.md; cat release-decisions.json evidence.json | head -150; ls evidence
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-qj4f-1 && git status --short; ./ci.sh 2>&1 | tail -15; cd .dfd/features/001-ciclo-menu; python3 - <<'E'
+import json,hashlib
+e=json.load(open('evidence.json'))
+for f in e['files']:
+    h=hashlib.sha256(open('/Users/martoeporedia/lavori/menu-cycle-ws/ws-qj4f-1/'+f['path'],'rb').read()).hexdigest()
+    print(f['path'],h==f['sha256'])
+for c in e['checks'][10:]: print(c['task'],c['kind'],c['exit_code'],c['executed_at'],c['log']['path'][-22:])
+print([k for k in e if k not in('files','checks')])
+E
+for n in 12 13 14 15 16 17; do echo "== $n"; tail -12 evidence/$n-*.log; done; cd ../../..; git diff --stat 538dcbf~1 HEAD; git show 61c2a19 --stat | tail -5
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-qj4f-1 && grep -l "menu-cycle-ws/mensa/" .dfd/features/*/evidence/*.log | wc -l; grep -h 'File "' .dfd/features/*/evidence/*.log | sed 's/.*File "\([^"]*\)".*/\1/' | sort | uniq -c; ls -d /Users/martoeporedia/lavori/menu-cycle-ws/*; cat mensa/ciclo.py tests/test_ciclo_conteggio.py; cat .dfd/features/001-ciclo-menu/evidence.json | python3 -c "import json,sys;print(json.load(sys.stdin)['refactor_notes'])"; /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd review-release 001-ciclo-menu 2>&1 | head -40
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-qj4f-1 && cat > .dfd/features/001-ciclo-menu/release-notes.md <<'E'
+# Note di review release (semantiche)
+
+- Gate: stale-review. L'approvazione di release (07:37:44Z) precede UX-03 (design approvato 07:39:23Z, codice e rollout aggiornati dopo). Serve una nuova decisione umana.
+- Codice e test: ./ci.sh eseguito qui, 13 test verdi; gli hash di evidence.json per i file sorgente corrispondono al working tree.
+- Origine delle evidenze: i log in evidence/ riportano percorsi /Users/martoeporedia/lavori/menu-cycle-ws/mensa/..., non questo repository (ws-qj4f-1). Gli hash dei file combaciano, ma la prova non e stata prodotta qui: chiedere conferma o rieseguire con tools/evidence.py.
+- refactor_notes: dice che conteggio_settimane non genera nuovi eventi, ma i giorni prima dell'inizio passano da settimana_ciclo e producono un WARNING ciclo.data_precedente per giorno (visto nel log 16). Comportamento accettabile ma rumoroso; correggere la nota o evitare il log.
+- Working tree pulito, nessuna condizione aperta, rischio low, rollout merge 100% con rollback git revert.
+E
+git status --short

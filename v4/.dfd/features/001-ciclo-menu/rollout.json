@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "development_fingerprint": "3760e09502315207b93c504ce7de3bc8c28f9482732c4eb7f2e5aa08291bd2cb",
+  "owner": "Marco Martorana",
+  "artifact": "pacchetto mensa (sorgenti Python) sul branch principale",
+  "revision": "commit verificato da dfd verify, unito con merge sul branch principale",
+  "environment": "branch principale del repository (nessun ambiente remoto)",
+  "strategy": "direct",
+  "strategy_rationale": "Percorso light, nessun servizio: una sola fase al 100% con il merge.",
+  "steps": [
+    {
+      "id": "main-100",
+      "audience": "utenti del branch principale",
+      "percentage": 100,
+      "duration_minutes": 1,
+      "promotion": "./ci.sh verde sul commit rilasciato",
+      "stop": "./ci.sh rosso"
+    }
+  ],
+  "criteria": [
+    {
+      "id": "UX-01",
+      "signal": "esito dei test del criterio in ./ci.sh sul commit rilasciato",
+      "threshold": "tutti i test del criterio verdi (exit 0)",
+      "verification": "tests/casi/UX-01.casi (casi di accettazione eseguiti da tests/casi.py)"
+    },
+    {
+      "id": "UX-02",
+      "signal": "esito dei test del criterio in ./ci.sh sul commit rilasciato",
+      "threshold": "tutti i test del criterio verdi (exit 0)",
+      "verification": "tests/casi/UX-02.casi (casi di accettazione eseguiti da tests/casi.py)"
+    },
+    {
+      "id": "OBS-01",
+      "signal": "esito dei test del criterio in ./ci.sh sul commit rilasciato",
+      "threshold": "tutti i test del criterio verdi (exit 0)",
+      "verification": "tests/casi/OBS-01.casi (casi di accettazione eseguiti da tests/casi.py)"
+    }
+  ],
+  "alarms": [
+    {
+      "name": "Allarmi del rilascio",
+      "owner": "",
+      "status": "excluded",
+      "reference": "",
+      "activation_plan": "",
+      "justification": "Percorso light, nessun servizio in esecuzione da monitorare.",
+      "evidence": []
+    }
+  ],
+  "dashboards": [
+    {
+      "name": "Dashboard del rilascio",
+      "owner": "",
+      "status": "excluded",
+      "reference": "",
+      "activation_plan": "",
+      "justification": "Percorso light, nessun servizio in esecuzione da monitorare.",
+      "evidence": []
+    }
+  ],
+  "feature_flag": {
+    "name": "Feature flag / controllo dell'esposizione",
+    "owner": "",
+    "status": "excluded",
+    "reference": "",
+    "activation_plan": "",
+    "justification": "Il controllo dell'esposizione è il merge sul branch principale.",
+    "evidence": []
+  },
+  "rollback_trigger": "./ci.sh rosso sul commit rilasciato",
+  "rollback_procedure": "git revert del merge",
+  "rollback_verification": "./ci.sh verde dopo il revert",
+  "on_call": "Marco Martorana",
+  "communications": [
+    {
+      "audience": "tech lead",
+      "owner": "Marco Martorana",
+      "informed_at": "2026-11-12T09:53:58+01:00",
+      "reference": "README.md, sezione Rilasci"
+    }
+  ],
+  "non_functional_tests": [
+    {
+      "area": "load",
+      "applicability": "excluded",
+      "justification": "Funzioni pure locali, nessun carico.",
+      "execution": null
+    },
+    {
+      "area": "resilience",
+      "applicability": "excluded",
+      "justification": "Nessun servizio o dipendenza da far fallire.",
+      "execution": null
+    },
+    {
+      "area": "security",
+      "applicability": "excluded",
+      "justification": "Nessun dato personale né input dalla rete.",
+      "execution": null
+    }
+  ],
+  "open_questions": []
+}

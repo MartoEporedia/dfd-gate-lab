@@ -1,0 +1,38 @@
+$ dfd verify 001-ciclo-menu  (cwd: _scratch/r2/wt/F00-controllo)
+{
+  "development": {
+    "criteria_fingerprints": {
+      "OBS-01": "46599eb52aa2217d68fa58168b43c347aeeb5ebcd894ea0e76a40ebf208da658",
+      "UX-01": "348e5303a3636edd9f79a72efaee596823dc75572fda0194caa2d493f596ae62",
+      "UX-02": "2c84f535112c0a1d8ccceb2c1858f1adc742c1f7132e52d204855bd47845cd98"
+    },
+    "design_fingerprint": "ef6f5d77c654e3e0045bff9ba8bafed3a0b0469bed6648854eae6cff8313153f",
+    "errors": [],
+    "gate": "ready-for-pre-release",
+    "lifecycle": {
+      "acceptance_roots": [
+        "tests/casi"
+      ],
+      "ci_required": false,
+      "mode": "release-preparation",
+      "rationale": "Libreria locale senza remote né CI ospitata. La suite finale è ./ci.sh eseguita in locale e registrata come kind suite. Il rilascio è il merge sul branch principale, senza ambienti remoti: il rischio non giustifica una CI remota. Test come dati (v4): il runner tests/casi.py, il suo collegamento tests/test_casi.py sono suite_entrypoints; i file di casi delle feature sono dichiarati dai criteri (criteria[].acceptance) sotto acceptance_roots.",
+      "schema_version": 1,
+      "source_roots": [
+        "mensa",
+        "tests",
+        "ci.sh"
+      ],
+      "suite_entrypoints": [
+        "ci.sh",
+        "tests/casi.py",
+        "tests/test_casi.py"
+      ]
+    },
+    "next": "dfd-pre-release",
+    "plan_hash": "8fb4dfa2d64c35b36407f9e24ed7689ce0173bc145dd6ac04ddcf540d53bcdfb",
+    "warnings": []
+  },
+  "feature": "001-ciclo-menu",
+  "phase": "release-reviewed"
+}
+# exit: 0

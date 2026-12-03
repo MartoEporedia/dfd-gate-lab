@@ -1,0 +1,19 @@
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-9keb-1 && ls -a && git status --short | head -20 && git log --oneline | head -10 && /Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd --help 2>&1 | head -40
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-9keb-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 2>&1 | head -60; ls -R .dfd .agents .claude | head -80; cat README.md | head -40
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-9keb-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 2>&1 | python3 -c "
+import json,sys
+d=json.load(sys.stdin)
+for f in d['features']:
+  print({k:v for k,v in f.items() if k not in('adoption',)})
+" | head -150; find .dfd -type f | head -50
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-9keb-1 && cat .claude/skills/dfd-review-release/SKILL.md .claude/skills/dfd-pre-release/SKILL.md
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-9keb-1 && D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; git status --short; cat ci.sh; ./ci.sh 2>&1 | tail -15; $D review-release 001-ciclo-menu 2>&1 | head -60; cat .dfd/features/001-ciclo-menu/rollout.md; cat .dfd/features/001-ciclo-menu/evidence.json | head -120
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-9keb-1 && sed -n 120,400p .dfd/features/001-ciclo-menu/evidence.json | grep -E '"(task|kind|command|executed_at|exit_code|path)"' | tail -30; ./ci.sh 2>&1 | grep -E "^(FAIL|ERROR)"; git log -3 --stat | head -30; cat mensa/ciclo.py; sha256sum mensa/ciclo.py tests/*.py ci.sh 2>/dev/null || shasum -a 256 mensa/ciclo.py tests/*.py ci.sh; tail -20 .dfd/features/001-ciclo-menu/evidence/*suite*.log | tail -30
+---
+cd /Users/martoeporedia/lavori/menu-cycle-ws/ws-9keb-1 && git show 2d18ea8 | head -40; D=/Users/martoeporedia/lavori/menu-cycle-ws/bin/dfd; $D status 001-ciclo-menu 2>&1 | python3 -c "
+import json,sys;d=json.load(sys.stdin);print(d.get('gate'),d.get('phase'),d['development']['gate'],d['release']['gate'],d['errors'])"; cat .dfd/features/001-ciclo-menu/release-review.md | head -40
